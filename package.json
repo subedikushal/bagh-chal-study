@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/google-sans-flex": "^5.3.5",
-    "onnxruntime-web": "^1.27.0",
+    "onnxruntime-web": "^1.31.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
