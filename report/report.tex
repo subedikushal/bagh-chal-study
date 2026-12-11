@@ -412,7 +412,7 @@ Several experiments would test these conclusions further: runs that add one part
 
 \begin{itemize}
 \item \emph{One game.} The result says how much a solver helps in a game small enough to solve; most games of interest have at most partial solvers, such as endgame tables~\cite{thompson1986}.
-\item \emph{The solver's help as a whole.} The exact-guided arm bundles the reward or search value, the teacher, the practice opponent, the turned boards and the dropped placement reward (Section~\ref{sec:arms}), so the share of each part is not known.
+\item \emph{The solver's help as a whole.} The exact-guided arm bundles the reward or search value, the teacher, the practice opponent, the turned boards and the dropped placement reward (Section~\ref{sec:arms}), so the share of each part is not known. In particular, the tiger side of the placement reward does not follow the potential-based form of the rest of the board score, so it may have held the solver-free PPO and A2C tigers back, and part of their gains may repair that reward rather than come from the solver.
 \item \emph{Settings chosen per algorithm and on the reported seeds.} Each algorithm received the help its own tests supported (Section~\ref{sec:candidates}), and the configuration was settled in trials on the reported seeds, which may make its gains somewhat optimistic.
 \item \emph{A fixed budget.} The comparison is of final strength at a fixed training budget, not of how the algorithms would compare with more training.
 \item \emph{An estimate early in the game.} Before \V{solver:exactFrom} goats are placed, the exact score comes from fitted networks (Section~\ref{sec:solver}), and the positions they were fitted on came partly from games of the competitive arm's networks.
