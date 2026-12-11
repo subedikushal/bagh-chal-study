@@ -1,0 +1,40 @@
+{
+  "question": "On a ladder-free set of positions where some move gives up value (quality.py), the imitation tiger with a 512-wide network and symmetry augmentation drops the class on 9.1% (late placement 16.0%) against 11.9% (20.8%) at 128 wide, while the best RL tigers drop 18-22% (late placement 27-30%). Do PPO and A2C with the exact teaching setup improve with 512-wide actor and critic networks?",
+  "base": "runs/competitive/source (the competitive campaign that finished 2026-12-04)",
+  "change": "As exact-teach-full, with --hidden=512.",
+  "algorithms": [
+    "ppo",
+    "a2c"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103
+  ],
+  "steps_per_role": 2000000,
+  "options": [
+    "exact_fit=runs/experiments/potential/fit1",
+    "tie=0.1",
+    "scale=0.9",
+    "reply=0.1",
+    "rescue=none",
+    "teach=1",
+    "teach_set=score",
+    "teach_margin=0.02",
+    "oracle_eps=0.1",
+    "--teaching=targeted",
+    "--teaching-coefficient=1.0",
+    "--withdrawal-fraction=0",
+    "--anchor-depths=0",
+    "--anchor-weight=0.25",
+    "arm=exact-teach-wide",
+    "teach_updates=4",
+    "--teaching-candidates=256",
+    "--teaching-batch-size=128",
+    "--hidden=512"
+  ],
+  "workers": 8,
+  "evaluation": "training.evaluation.arena --final-only --modes greedy --games 200 --opening-namespace competitive",
+  "baseline": "exact-teach-full seeds 100-103 (paired), plus quality.py drop rates"
+}

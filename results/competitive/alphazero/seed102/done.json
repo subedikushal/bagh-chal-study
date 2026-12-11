@@ -1,0 +1,14 @@
+{
+  "status": "ok",
+  "finished_at": "2026-12-03T08:54:33.622529+00:00",
+  "wall_time_s": 19709.98,
+  "steps": {
+    "goat": 316700,
+    "tiger": 300104
+  },
+  "teaching": null,
+  "rl_updates": 40325,
+  "cpu_time_s": 19706.300000664,
+  "training_wall_time_s": 19710.65016102791,
+  "max_rss_kib": 741268
+}

@@ -1,0 +1,288 @@
+.board-frame {
+  --board-border: clamp(8px, 1.4vw, 14px);
+  --coord-size: 18px;
+  --coord-gap: 6px;
+  display: grid;
+  grid-template-columns: var(--coord-size) minmax(0, 1fr);
+  gap: var(--coord-gap);
+  align-items: stretch;
+}
+
+.board-frame__files {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: var(--coord-size);
+  line-height: var(--coord-size);
+  padding: 0 var(--board-border);
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 650;
+  color: var(--muted);
+  user-select: none;
+}
+
+.board-frame__ranks {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  align-items: center;
+  justify-items: center;
+  padding: var(--board-border) 0;
+  font-size: 0.76rem;
+  font-weight: 650;
+  color: var(--muted);
+  user-select: none;
+}
+
+.board-frame > .board {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border: var(--board-border, clamp(8px, 1.4vw, 14px)) solid #344e40;
+  border-radius: 16px;
+  background: linear-gradient(125deg, #f8eacb, #ecd5a9);
+  touch-action: manipulation;
+  box-shadow:
+    inset 0 0 0 2px #c4ab7c,
+    0 4px 0 #25392f,
+    0 14px 30px -14px #35433766;
+}
+
+@media (max-width: 680px) {
+  .board-frame {
+    --coord-size: 14px;
+    --coord-gap: 4px;
+  }
+  .board-frame__files,
+  .board-frame__ranks {
+    font-size: 0.7rem;
+  }
+}
+
+.board__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.board__lines line {
+  stroke: var(--board-line);
+  stroke-width: 0.52;
+  stroke-linecap: round;
+}
+
+.board__dot {
+  fill: #897049;
+}
+
+.board__lines .board__last-line {
+  fill: none;
+  stroke: var(--focus);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.65;
+}
+
+.board__lines .board__last-origin {
+  fill: var(--focus);
+  opacity: 0.72;
+}
+
+.board__lines .board__last-ring {
+  fill: none;
+  stroke: var(--focus);
+  stroke-width: 1.5;
+  opacity: 0.88;
+}
+
+.board__lines .board__last-move--capture .board__last-line,
+.board__lines .board__last-move--capture .board__last-ring {
+  stroke: var(--danger);
+}
+
+.board__lines .board__last-move--capture .board__last-origin {
+  fill: var(--danger);
+}
+
+.board__lines .board__last-capture line {
+  stroke: var(--danger);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+/* ---------- Pieces ---------- */
+
+.board__pieces,
+.board__hints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.piece {
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid #814b20;
+  border-radius: 50%;
+  background: #ebbb7f;
+  box-shadow:
+    inset 0 0 0 3px #ffffff48,
+    0 2px 0 #955e32,
+    0 4px 5px #4a351c36;
+  transform: translate(-50%, -50%);
+  transition:
+    left 200ms ease,
+    top 200ms ease;
+}
+
+.piece--goat {
+  background: #faf1df;
+  border-color: #9b896c;
+  box-shadow:
+    inset 0 0 0 3px #fff9,
+    0 2px 0 #a28f6e,
+    0 4px 5px #4a351c36;
+}
+
+.piece .animal-avatar {
+  width: 86%;
+  height: 86%;
+}
+
+.piece--selected {
+  z-index: 2;
+}
+
+.piece--selected::after {
+  content: '';
+  position: absolute;
+  inset: -8%;
+  border: 3px solid var(--focus);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #26775425;
+}
+
+.piece--selectable {
+  box-shadow:
+    inset 0 0 0 3px #ffffff55,
+    0 2px 0 #955e32,
+    0 0 0 2px rgba(34, 116, 86, 0.25);
+}
+
+.piece--trapped {
+  filter: saturate(0.72) brightness(0.95);
+}
+
+.piece--trapped::before {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  border: 2px dashed rgba(94, 70, 48, 0.68);
+  border-radius: 50%;
+}
+
+/* ---------- Destination hints ---------- */
+
+.hint {
+  position: absolute;
+  width: 16%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+
+.hint::before {
+  content: '';
+  border-radius: 50%;
+}
+
+.hint--move::before {
+  width: 26%;
+  height: 26%;
+  background: rgba(46, 125, 50, 0.6);
+  border: 2px solid rgba(27, 94, 32, 0.95);
+}
+
+.hint--place::before {
+  width: 15%;
+  height: 15%;
+  background: rgba(46, 125, 50, 0.35);
+  border: 1px solid rgba(27, 94, 32, 0.5);
+}
+
+.hint--capture::before {
+  width: 58%;
+  height: 58%;
+  border: 3px solid var(--danger);
+  box-shadow:
+    inset 0 0 0 3px rgba(192, 57, 43, 0.25),
+    0 0 10px rgba(192, 57, 43, 0.55);
+}
+
+/* ---------- Intersection buttons ---------- */
+
+.board__controls {
+  position: absolute;
+  inset: 0;
+}
+
+.intersection {
+  position: absolute;
+  width: 19%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: default;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease;
+}
+
+/* Hover feedback only on clickable intersections (selectable pieces or legal destinations). */
+.intersection--clickable {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .intersection--clickable:hover {
+    background: rgba(107, 63, 29, 0.14);
+  }
+}
+
+.intersection--clickable:active {
+  background: rgba(107, 63, 29, 0.22);
+}
+
+.intersection--disabled {
+  cursor: default;
+}
+
+.intersection:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(58, 28, 8, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece,
+  .intersection {
+    transition: none;
+    animation: none;
+  }
+}

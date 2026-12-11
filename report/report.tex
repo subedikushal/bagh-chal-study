@@ -1,0 +1,431 @@
+% The report on the two training arms of Bagh-Chal. Every number comes from generated/numbers.tex (\V{key}), written by
+% scripts/report_figures.py from the repository's tracked results; the concept figures are built from diagrams/*.tex.
+% Build: latexmk -pdf report.tex (after building the diagrams: cd diagrams && for f in *.tex; do pdflatex $f; done).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+% Let figures and tables sit next to the text that first refers to them.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlist{nosep, leftmargin=1.5em}
+
+\input{generated/numbers}
+\makeatletter
+\newcommand{\V}[1]{\ifcsname v:#1\endcsname\csname v:#1\endcsname\else{\color{red}??}\PackageWarning{data}{missing value #1}\fi}
+\makeatother
+\newcommand{\CI}[1]{\V{#1:mean}~[\V{#1:lo},~\V{#1:hi}]}
+\newcommand{\Gain}[1]{+\V{gain:#1}~[+\V{gain:#1:lo},~+\V{gain:#1:hi}]}
+\newcommand{\yes}{yes}
+\newcommand{\no}{--}
+
+\title{The Training Signal Matters More Than the Learner:\\Four Algorithms Trained With and Without a Solved Game in Bagh-Chal}
+\author{Kushal Subedi}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bagh-Chal is a board game from Nepal in which four tigers play against twenty goats; the two sides have different pieces and goals, and with perfect play the game is a draw. We trained four well-known learning algorithms, PPO, A2C, AlphaZero and MuZero, eight times each in two arms with the same seeds, budgets and evaluation. In the first arm, training saw the game's result and a hand-made score of the board. In the second, training could also consult a solver, a program that gives the result perfect play reaches from a position (exactly once \V{solver:exactFrom} goats are placed, and as a close estimate before). Depending on the algorithm, the solver scored positions, marked good moves for the network to prefer, and played as a practice opponent; it was never used during play. We rated every network separately as goat and as tiger against fixed reference players. With the solver, every algorithm improved in both roles, by \V{gain:goat:min} to \V{gain:goat:max} Elo points as goat and by \V{gain:tiger:min} to \V{gain:tiger:max} as tiger, and in all eight pairs of algorithm and role the weakest run with the solver was rated above the strongest run without it. The gap between the best and the worst algorithm shrank from \V{spread:competitive:goat} to \V{spread:exact-guided:goat} points as goat and from \V{spread:competitive:tiger} to \V{spread:exact-guided:tiger} as tiger, and A2C, the cheapest algorithm, came within \V{gap:alphazero:a2c:goat} points of AlphaZero as goat and matched it as tiger at about a third of its computing time. What the algorithms learned from mattered more than which algorithm did the learning. The solver also showed where the trained networks still lose, and extra lessons aimed at those mistakes lifted one goat per algorithm above the strongest reference player.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Board games are a common test of learning algorithms~\cite{samuel1959,tesauro1995,silver2017,silver2018}, because their rules are exact and a player's strength can be measured by play. Bagh-Chal, the ``tiger-moving game'' of Nepal, adds a feature that most test games lack: its two sides are unequal. Four tigers try to capture goats by jumping over them, and twenty goats try to surround the tigers so that none of them can move (Figure~\ref{fig:board}). A player that is strong as one side can be weak as the other, so strength has to be measured for each side separately, and the same help need not serve both sides equally. The game is also solved. Lim and Nievergelt computed the result of every position after all goats are placed~\cite{lim2004} and showed that the whole game is a draw when both sides play perfectly~\cite{lim2009}. A solved game offers what most games cannot: the exact answer, to train with and to judge each move against.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{diagrams/board.pdf}
+\caption{The Bagh-Chal board. (a)~The start: four tigers on the corners and twenty goats still to be placed. (b)~A capture: a tiger jumps over goat~a to the empty point behind it; it cannot jump goat~b, because goat~c fills the point behind b. (c)~A goat win: no tiger can step or jump.}
+\label{fig:board}
+\end{figure}
+
+Comparisons of learning algorithms usually fix what the algorithms learn from and ask which one learns best. The three recent studies of Bagh-Chal do the same, mostly by how often each algorithm wins against random play or against the others~\cite{luitel2024,thapa2024,raut2026}. In the closest study we know of, a solver's answers were used in training with AlphaZero alone and judged by how often the trained network agrees with the solver~\cite{kong2026}; how much each kind of learner gains in playing strength is not known. This report asks how much it matters what an algorithm learns from: its training signal, everything training tells the learner about how good a position or a move is. Without a solver, the signal is the result of each game and a hand-made score of the board. A solver, which gives for any position the result that perfect play reaches from it, adds its own score of each position, the good moves it marks and its play as an opponent. We trained four well-known algorithms, PPO, A2C, AlphaZero and MuZero, in two arms with the same seeds, budgets and evaluation, one without the solver and one with it (Section~\ref{sec:arms} lists every difference). The solver was used during training only; the trained networks play on their own.
+
+Figure~\ref{fig:headline} shows the answer. With the solver, every algorithm became stronger as goat and as tiger, and the four became much more alike: their goats lay within \V{spread:exact-guided:goat} points of each other, against \V{spread:competitive:goat} without it. The cheapest algorithm in the study, A2C, went from the weakest goat to the second strongest. In this game, the training signal decided more of the final strength than the choice of algorithm.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figs/headline.pdf}
+\caption{Strength of each algorithm trained without the solver (light grey bars) and with it (green bars), as goat (left) and as tiger (right). Each bar is the mean Elo rating of eight training runs at the end of training, with its value above it; the vertical lines are 95\% confidence intervals of the mean. Dashed lines mark four of the reference players of the rating scale, alpha-beta search looking one, two, four and six moves ahead (ab1, ab2, ab4 and ab6; Section~\ref{sec:elo}). With the solver every algorithm improves in both roles, and the four algorithms end much closer together.}
+\label{fig:headline}
+\end{figure}
+
+This matters for how learning algorithms are compared, because a ranking made under one training signal can change under another (Section~\ref{sec:implications}). The report makes five contributions:
+\begin{enumerate}
+\item A controlled comparison of four learning algorithms trained with and without a solved game, eight runs each with the same seeds, budgets and evaluation, showing that on average the solver's help outweighs the differences between algorithms (Section~\ref{sec:results}).
+\item A rating scale for an unequal game that rates each role separately against fixed reference players, and evidence that win rates against random play, the measure most earlier Bagh-Chal studies report, cannot rank players (Section~\ref{sec:elo}).
+\item The computing cost of every algorithm in both arms, measured in CPU hours, set against its strength (Section~\ref{sec:cost}).
+\item A move-by-move diagnosis of the trained networks against the solver, which names the mistakes that still lose games (Section~\ref{sec:diagnosis}).
+\item Extra lessons aimed at those mistakes, each accepted or rejected by a rule fixed before its result was known, which lifted the goat of one network per algorithm above the strongest reference player (Section~\ref{sec:lessons}).
+\end{enumerate}
+
+\section{The game, the solver and the learners}
+\label{sec:background}
+
+\subsection{The game}
+
+Bagh-Chal is played on a board of 25 points joined by lines (Figure~\ref{fig:board})~\cite{lim2004}. A piece moves along a line to a neighbouring empty point; we count one turn of one side as one move. The four tigers start on the corners. The goats enter the game one at a time: in the first part of the game, the placement phase, the goat side places one new goat on any empty point each turn. Once all twenty goats are on the board the movement phase begins, and the goats move too. On its turn the tiger side moves one tiger, either a step to a neighbouring point or a jump over a goat to the empty point directly behind it, which captures that goat. The tigers win by capturing five goats. The goats win when no tiger can move or jump. The game is drawn if the goats have no legal move. We also call a game drawn when a position occurs for the third time, as chess does, and stop evaluation games at a fixed length (Section~\ref{sec:elo}).
+
+The two sides need different skills. Goats are many and slow; a single careless placement can leave a goat where a tiger can jump it, and each capture weakens the goats for the rest of the game. Tigers are few and mobile; they win by creating threats faster than the goats can answer them. Because of this, a network's strength as goat says little about its strength as tiger, and we measure the two separately throughout.
+
+\subsection{The solver}
+\label{sec:solver}
+
+A solver is a program that knows, for a position, how the game ends if both sides play perfectly from there on. It is built by working backwards from the end (Figure~\ref{fig:solver}a). A finished game has a known result. A position one move before the end takes the best result the side to move can reach: if some goat move wins, the position is a win for the goats; if every goat move loses, it is a loss. Repeating this step backwards gives every position a result, win, draw or loss, and every won or lost position also the number of moves to the end. This backward method, called retrograde analysis, builds the endgame tables of chess~\cite{thompson1986}; on its own it solved Awari~\cite{romein2003}, and together with a forward search it solved checkers~\cite{schaeffer2007}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{diagrams/solver.pdf}
+\caption{What the solver is. (a)~Working backwards from the end of the game: each position takes the best result its side to move can reach; W, D and L are results for the goats. (b)~Where the solver's score comes from at each stage of the game (Section~\ref{sec:solver}). The solver's parts are drawn in green and the stages of the game in tan.}
+\label{fig:solver}
+\end{figure}
+
+For Bagh-Chal we built the answer table for the movement phase: every way to arrange the four tigers and 16 to 20 goats on the board, with either side to move, \V{table:positions} positions in all, each with its result and its distance to the end. Building it took \V{solver:build:cpuMinutes} CPU minutes. The placement phase has far more positions, because each placement adds a goat on any empty point. Once \V{solver:exactFrom} goats are placed, an exact search can look ahead through the remaining placements and read the results from the table. Before that point the search would take too long, so we trained small networks to estimate the score instead, one for each number of placed goats from 0 to \V{solver:fittedTo}. Each of them learns from the scores of the positions one placement later, which the next network or the exact search already gives. On positions kept out of their training, they predict the same result as these targets in \V{solver:agree:min} to \V{solver:agree:max} percent of cases. Figure~\ref{fig:solver}b summarises the three sources.
+
+\paragraph{The exact score.} Training needs one number per position, so we combine these answers into a single score between $-1$ (the tigers win) and $+1$ (the goats win), which we call the exact score. A won position scores higher the sooner the win comes. Most positions of a well-played game are draws, and on their own all draws would score the same, so the score adds two small tie-breaks: a tenth of the hand-made board score of Section~\ref{sec:arms}, which favours draws where the goats are safer and the tigers more confined, and, in drawn positions, a tenth of the average result of the moves available, which favours draws where the opponent can go wrong. The exact part is scaled down to 0.9, so that no position still in play scores as much as a finished game.
+
+\subsection{The learning algorithms}
+
+A learning algorithm turns experience into a better player. All four algorithms we study train a neural network: a function with many adjustable numbers that takes the board as input and gives a score to every possible move. They differ in how the network is used to choose a move and in how it learns (Figure~\ref{fig:learners}). We chose two of each kind: two that choose a move from the network alone, and two that search, one with the true rules of the game and one that learns them.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{diagrams/learners.pdf}
+\caption{The two kinds of learning algorithm. (a)~PPO and A2C choose a move from one look of the network at the position. (b)~AlphaZero and MuZero search first and play the move the search chose. Blue circles are networks; the purple box is the search program, and the tan boxes are positions and moves.}
+\label{fig:learners}
+\end{figure}
+
+PPO~\cite{schulman2017} and A2C, the synchronous form of the actor-critic method of Mnih et al.~\cite{mnih2016}, are model-free: the network picks a move from one look at the position. They learn by trial and error from a reward, a number that training gives after each move to say how well the game is going. After each stretch of play, moves that were followed by better results than the network expected become more likely, and moves followed by worse results less likely. They are cheap, because each move costs a single pass through the network.
+
+AlphaZero~\cite{silver2018} and MuZero~\cite{schrittwieser2020} add a search, a form of Monte Carlo tree search~\cite{coulom2006,kocsis2006,browne2012}. Before each move they explore a tree of possible continuations, asking the network at each new position which moves seem worth trying and how good the position is, a number we call its value, and they play the move the search explored most. The network learns to predict the moves its own search prefers and the results of its games. AlphaZero searches with the real rules of the game; MuZero learns its own model of the rules and searches inside that model. In both, one network plays both sides. Search makes every move many times more expensive, but it lets the player check its first impression before committing.
+
+\subsection{Measuring strength}
+\label{sec:elo}
+
+To compare players we need a scale. We use Elo ratings~\cite{elo1978}, the system used to rank chess players, fitted to all games at once as a Bradley-Terry model~\cite{bradley1952}. The difference between two ratings predicts the score between the two players, counting a win as 1 and a draw as one half: a player rated 100 points higher is expected to score about 64\%, and one rated 400 points higher about 91\% (Figure~\ref{fig:ladder}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{diagrams/ladder.pdf}
+\caption{The rating scale: the seven reference players at the ratings the fit gives them, with random play set to 0. The alpha-beta players are purple, the colour of search programs in the other diagrams.}
+\label{fig:ladder}
+\end{figure}
+
+A rating needs fixed points. Ours are seven reference players that never change: a player that moves at random, whose rating we set to 0, and alpha-beta search~\cite{knuth1975}, a classic game-playing program, looking one to six moves ahead, which we call ab1 to ab6. Search programs give a ladder of repeatable strength from weak to strong. We never use them as training opponents, so that no network is rated against players it practised on.
+
+Each trained network plays \V{eval:games} games against every reference player, separately as goat and as tiger. A trained network always plays the move it rates highest, and alpha-beta always plays the same move in the same position, so two such players would play the same game every time. Each game therefore starts from a random opening of \V{eval:openingPlies} moves chosen by the game's seed number alone, so that every network meets exactly the same openings, and a game that reaches \V{eval:maxPlies} moves is stopped as a draw. A network's rating for a role is the rating under which its results in that role are most likely. The fit also learns one number, the tiger-side constant, for how much easier it is to win as the tiger, in the way chess ratings can allow for the advantage of moving first~\cite{coulom2005}. Goat and tiger ratings therefore share one scale, but we compare networks only within a role.
+
+\paragraph{Why not win rates?} Earlier Bagh-Chal studies report how often a player wins, mostly against random play. Figure~\ref{fig:random} shows why this cannot rank players. Every trained tiger in both arms wins \V{random:competitive:ppo:tiger} to 100\% of its games against a random goat, yet their ratings differ by hundreds of points: PPO's tigers are rated \V{competitive:ppo:tiger:mean} without the solver and \V{exact-guided:ppo:tiger:mean} with it. A test that every player passes cannot tell them apart. For goats the win rate against random play does vary, but it orders the algorithms differently from their ratings: with the solver, A2C's goats win most often against random play (\V{random:exact-guided:a2c:goat}\%) while AlphaZero's are rated highest, and MuZero's goats win only \V{random:exact-guided:muzero:goat}\% of these games yet are rated above PPO's, which win \V{random:exact-guided:ppo:goat}\%.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figs/random_vs_elo.pdf}
+\caption{Win rates against random play cannot rank tigers. (a)~Percentage of games each algorithm's tigers win against a random goat, trained without the solver (light grey) and with it (green), over \V{random:competitive:ppo:tiger:games} games per algorithm and arm (eight runs of \V{eval:games}); the rates are written inside the bars. (b)~The same tigers' Elo ratings, means of the eight runs with 95\% confidence intervals.}
+\label{fig:random}
+\end{figure}
+
+\section{How the solver was used in training}
+\label{sec:method}
+
+\subsection{The two arms}
+\label{sec:arms}
+
+Both arms train the same four algorithms, each eight times with seeds 100 to 107, the numbers from which all of a run's randomness follows, so that differences can be judged against the spread between runs~\cite{henderson2018,colas2018,agarwal2021}. They use the same network sizes, the same number of training decisions and the same evaluation (Table~\ref{tab:setup}). PPO and A2C train one network per role, and in each game the learner meets the other role's newest network, an earlier saved copy of it~\cite{bansal2018}, or random play. AlphaZero and MuZero play themselves, except that in \V{mix:competitive:search:random}\% of games one side plays random moves, so that the learner also sees positions its own play avoids. Every run is reported at its final checkpoint, the network at the end of training, so that no run is helped by a choice made with its own results.
+
+\begin{table}[!htbp]
+\centering
+\caption{How each algorithm was trained. Training decisions are the moves the learner chose (for AlphaZero and MuZero, chosen by search); width is the number of units in each hidden layer of the network; a simulation is one path the search explores. Opponent shares are percentages of training games; the opponents are described in Section~\ref{sec:arms}.}
+\label{tab:setup}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+ & PPO & A2C & AlphaZero & MuZero \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Both arms}} \\
+Training decisions per role & \V{budget:modelFree:steps} & \V{budget:modelFree:steps} & \V{budget:search:steps} & \V{budget:search:steps} \\
+Network width & \V{budget:modelFree:width} & \V{budget:modelFree:width} & \V{budget:search:width} & \V{budget:search:width} \\
+Search per move & none & none & \V{budget:search:sims} simulations & \V{budget:search:sims} simulations \\
+Runs (seeds 100--107) & \V{budget:seeds} & \V{budget:seeds} & \V{budget:seeds} & \V{budget:seeds} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Competitive arm only}} \\
+Opponents (\%) & newest rival \V{mix:competitive:modelFree:latest} & newest rival \V{mix:competitive:modelFree:latest} & itself \V{mix:competitive:search:self} & itself \V{mix:competitive:search:self} \\
+ & earlier copies \V{mix:competitive:modelFree:snapshot} & earlier copies \V{mix:competitive:modelFree:snapshot} & one side random \V{mix:competitive:search:random} & one side random \V{mix:competitive:search:random} \\
+ & random play \V{mix:competitive:modelFree:random} & random play \V{mix:competitive:modelFree:random} & & \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Exact-guided arm only}} \\
+Exact score used as & reward & reward & search value & search value \\
+Teacher & both roles & both roles & both roles & \no \\
+Turned or mirrored boards & marked positions & marked positions & every position & every position \\
+Opponents (\%) & newest rival \V{mix:ppo:latest} & newest rival \V{mix:a2c:latest} & itself \V{mix:alphazero:self} & itself \V{mix:muzero:self} \\
+ & earlier copies \V{mix:ppo:snapshot} & earlier copies \V{mix:a2c:snapshot} & one side random \V{mix:alphazero:random} & one side random \V{mix:muzero:random} \\
+ & random play \V{mix:ppo:random} & random play \V{mix:a2c:random} & trap player \V{mix:alphazero:trap} & \\
+ & exact player \V{mix:ppo:exact} & exact player \V{mix:a2c:exact} & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Without the solver.} In the first arm, which we call the competitive arm, the reward is the result of the game plus a hand-made board score, the best training signal we designed without a solver. The score rewards the goats for keeping their goats out of reach of a jump and for boxing the tigers in, and rewards the tigers for the opposite; a small extra reward also grades each goat placement by whether it blocks a capture. Rewarding the change in such a score after every move, and not only the final result, is called reward shaping~\cite{ng1999}. It gives the learner feedback long before the game ends, and when the reward is the change of a score from one position to the next, it does not change which play is best. The search algorithms add the same board score to the network's value inside their search.
+
+\paragraph{With the solver.} In the second arm, which we call the exact-guided arm, the solver helps in three ways (Figure~\ref{fig:training}); Table~\ref{tab:setup} lists which algorithm uses which.
+\begin{enumerate}
+\item \emph{Reward and search value.} The exact score replaces the hand-made board score: PPO and A2C are rewarded after each move by how much the exact score improved, and AlphaZero and MuZero add the exact score to the network's value inside their search. The reward keeps the form that leaves the best play unchanged, now with a score close to the game's true value (Section~\ref{sec:solver} says where it differs).
+\item \emph{Teacher.} In positions the learner reached in its own games, the solver marks the moves whose exact score is within \V{teacher:margin} of the best one, and an extra training term pushes the network's choice toward the marked moves. This is learning from an expert's choices in the positions the learner itself reached~\cite{ross2011}; a similar extra term has been studied for AlphaZero~\cite{kong2026}. MuZero has no teacher, for the reason given in Section~\ref{sec:candidates}.
+\item \emph{Practice opponent.} PPO and A2C meet the exact player, which plays the move with the best exact score, in \V{opponent:share}\% of their training games; it plays a random move \V{opponent:random}\% of the time so that its games vary. AlphaZero plays \V{trap:share}\% of its training games against the trap player, a variant that, among the moves that keep its best result, picks the one that leaves the other side the fewest replies keeping theirs, which steers games into narrow positions where a single wrong move loses.
+\end{enumerate}
+Besides the solver, the arms differ in two ways that need no solver. A board looks the same after it is turned or mirrored, in eight ways, so one position stands for eight. In the exact-guided arm, PPO and A2C see each marked position in a random one of these orientations, and AlphaZero and MuZero train on every position in a random orientation; the competitive arm does not use them. And the exact-guided reward of PPO and A2C drops the small placement reward of the competitive arm. The comparison therefore measures the solver's help together with these two changes.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{diagrams/training.pdf}
+\caption{How the solver is used. During training (left), the solver scores positions for the reward, marks good moves for the teacher, and plays as a practice opponent. During play (right), the trained network chooses moves on its own, with no solver and, for PPO and A2C, no search. The solver and what it supplies are drawn in green, the network in blue, and positions, moves and games in tan.}
+\label{fig:training}
+\end{figure}
+
+\subsection{The teacher at work}
+
+Figure~\ref{fig:teacher} shows the teacher on a position after one move by each side. The goats placed their first goat on C1, a tiger stepped from A1 to B1, and the goats are now to place their second goat; the tiger on B1 threatens to jump the goat on C1 and land on D1. The solver rates every one of the \V{teacher:moves} placements as a draw, so a teacher that looked only at win, draw or loss would accept every move. The exact score separates them. Placing on D1 fills the landing point and protects the goat, and it scores \V{teacher:best}; the next best placement scores \V{teacher:next} and the worst \V{teacher:worst}. Only D1 lies within \V{teacher:margin} of the best, so the teacher marks D1 alone, and the extra training term moves the network's choice toward it.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.3\linewidth}\centering\includegraphics{diagrams/teacher.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{0.66\linewidth}
+\caption{The teacher on one position. The goats are to place their second goat; the tiger on B1 can jump the goat on C1 (dashed red ring) and land on D1 (red arrow). Each disc marked D is a placement the solver rates as a draw. The teacher marks only D1 (green ring), the one placement within \V{teacher:margin} of the best exact score.}
+\label{fig:teacher}
+\end{minipage}
+\end{figure}
+
+\subsection{How the settings were chosen}
+\label{sec:candidates}
+
+We reached the arm's configuration in steps. The three uses of the solver, the teacher's margin and the opponent's share were settled in earlier trials on the same seeds as the reported runs; those trials are not part of this report. Some remaining settings could plausibly help one algorithm and hurt another, such as wider networks, the trap player or the teacher for MuZero. To keep these choices from following the results, we fixed a rule before running them. Each candidate setting was trained with \V{candidates:seeds} seeds (100 to 103) next to the same configuration without it, and the two were compared seed by seed. A candidate was kept if at least one role improved, with a 95\% paired confidence interval above zero (a range of changes that, computed this way in many studies, would hold the true change 95 times in 100), and no role became worse, with an interval entirely below zero; otherwise the simpler configuration stayed. Table~\ref{tab:candidates} lists these candidates and the rule's decisions. Only the trap player for AlphaZero was kept. MuZero's teacher improved its tiger but cost its goat, so the rule left it out; in MuZero one network plays both sides, so teaching one side can disturb the other.
+
+\begin{table}[!htbp]
+\centering
+\caption{Settings tried for the exact-guided arm. Each column gives the change in Elo rating from adding the setting, the mean over \V{candidates:seeds} paired seeds with its 95\% confidence interval. ``No role better'' means that no interval lies above zero; ``goat worse'' means that the goat's interval lies entirely below zero.}
+\label{tab:candidates}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Algorithm & Setting & Goat change & Tiger change & Decision \\
+\midrule
+\csname @@input\endcsname generated/candidates.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The training signal mattered more than the algorithm}
+\label{sec:results}
+
+\subsection{Every algorithm improved, in both roles}
+
+Table~\ref{tab:main} gives the mean rating of each algorithm in each arm. With the solver, the goats improved by \V{gain:goat:min} (AlphaZero) to \V{gain:goat:max} points (A2C), and the tigers by \V{gain:tiger:min} (AlphaZero) to \V{gain:tiger:max} points (A2C). Every gain is clearly above zero: even the smallest, AlphaZero's tiger, has a 95\% confidence interval of \V{gain:alphazero:tiger:lo} to \V{gain:alphazero:tiger:hi} points.
+
+\begin{table}[!htbp]
+\centering
+\caption{Elo rating of each algorithm without and with the solver: mean of eight runs with its 95\% confidence interval, and the change with its 95\% confidence interval by Welch's method~\cite{welch1947}, which does not assume that the two arms vary equally. The last column gives the lowest run with the solver and the highest run without it.}
+\label{tab:main}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Role & Algorithm & Without the solver & With the solver & Change & Lowest with / highest without \\
+\midrule
+Goat & PPO & \CI{competitive:ppo:goat} & \CI{exact-guided:ppo:goat} & \Gain{ppo:goat} & \V{exact-guided:ppo:goat:min} / \V{competitive:ppo:goat:max} \\
+ & A2C & \CI{competitive:a2c:goat} & \CI{exact-guided:a2c:goat} & \Gain{a2c:goat} & \V{exact-guided:a2c:goat:min} / \V{competitive:a2c:goat:max} \\
+ & AlphaZero & \CI{competitive:alphazero:goat} & \CI{exact-guided:alphazero:goat} & \Gain{alphazero:goat} & \V{exact-guided:alphazero:goat:min} / \V{competitive:alphazero:goat:max} \\
+ & MuZero & \CI{competitive:muzero:goat} & \CI{exact-guided:muzero:goat} & \Gain{muzero:goat} & \V{exact-guided:muzero:goat:min} / \V{competitive:muzero:goat:max} \\
+\midrule
+Tiger & PPO & \CI{competitive:ppo:tiger} & \CI{exact-guided:ppo:tiger} & \Gain{ppo:tiger} & \V{exact-guided:ppo:tiger:min} / \V{competitive:ppo:tiger:max} \\
+ & A2C & \CI{competitive:a2c:tiger} & \CI{exact-guided:a2c:tiger} & \Gain{a2c:tiger} & \V{exact-guided:a2c:tiger:min} / \V{competitive:a2c:tiger:max} \\
+ & AlphaZero & \CI{competitive:alphazero:tiger} & \CI{exact-guided:alphazero:tiger} & \Gain{alphazero:tiger} & \V{exact-guided:alphazero:tiger:min} / \V{competitive:alphazero:tiger:max} \\
+ & MuZero & \CI{competitive:muzero:tiger} & \CI{exact-guided:muzero:tiger} & \Gain{muzero:tiger} & \V{exact-guided:muzero:tiger:min} / \V{competitive:muzero:tiger:max} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The improvement does not depend on how the intervals are computed. In every one of the eight algorithm-and-role pairs, the weakest of the eight runs trained with the solver is rated above the strongest of the eight runs trained without it (Table~\ref{tab:main}, last column). If the solver made no difference, the sixteen runs of a pair would fall in a random order, and the chance that the eight runs with the solver take the top eight places would be 1 in \V{separation:odds}, an exact rank test~\cite{mann1947}.
+
+\subsection{The algorithms became alike}
+
+The solver also removed most of the differences between algorithms. Without it, the order of the algorithms depended on the role and the gaps were wide: the goats spanned \V{spread:competitive:goat} points, from A2C to AlphaZero, and the tigers \V{spread:competitive:tiger} points, from PPO to AlphaZero. With the solver, the four goats lay within \V{spread:exact-guided:goat} points of each other and the four tigers within \V{spread:exact-guided:tiger} (Table~\ref{tab:main}). Without the solver, no algorithm reached ab2 (\V{anchor:ab2}) in either role. With it, three of the four goats were rated above ab4 (\V{anchor:ab4}), and PPO's fell \V{gap:ab4:ppo:goat} points short; three of the four tigers were rated above ab2, and MuZero's was not.
+
+Set side by side, the two effects favour the training signal on average but not everywhere. Averaged over the four algorithms, the solver added \V{effect:arm:goat} points as goat and \V{effect:arm:tiger} as tiger, while the best and the worst algorithm, each averaged over the two arms, differed by \V{effect:alg:goat} and \V{effect:alg:tiger}. But the tigers of AlphaZero and MuZero gained only \V{gain:alphazero:tiger} and \V{gain:muzero:tiger} points, less than the \V{spread:competitive:tiger} points that separated the tigers without the solver.
+
+\subsection{The cheap algorithms caught up}
+\label{sec:cost}
+
+Figure~\ref{fig:cost} shows the computing time of one training run, both roles together, in CPU hours; every run used one processor thread and no graphics card, so the hours compare directly. With the solver, an AlphaZero run took about \V{cpu:exact-guided:alphazero:ratio} times as long as a PPO or A2C run, and a MuZero run \V{cpu:exact-guided:muzero:ratio} times as long. Without the solver the model-free runs were cheaper still, as they did not query the solver for rewards, teaching labels and opponent moves, while MuZero's runs took longer. The 32 runs of each arm took \V{cpu:competitive:total} CPU hours without the solver and \V{cpu:exact-guided:total} with it.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figs/cost.pdf}
+\caption{Computing time of one training run, both roles together: median CPU hours of the eight runs of each algorithm, without the solver (light grey) and with it (green); the vertical lines span the fastest and the slowest run.}
+\label{fig:cost}
+\end{figure}
+
+Set against these costs, the solver changed which algorithm is worth running. Without it, AlphaZero bought a goat \V{spread:competitive:goat} points stronger than A2C's for \V{cpu:competitive:alphazero:ratio} times the computing time of a PPO or A2C run. With the solver, A2C's goat came within \V{gap:alphazero:a2c:goat} points of AlphaZero's at about a third of its time, and A2C's tigers were rated as high as AlphaZero's, with overlapping intervals. A2C with the solver was even stronger in both roles than AlphaZero without it (goat \V{exact-guided:a2c:goat:mean} against \V{competitive:alphazero:goat:mean}, tiger \V{exact-guided:a2c:tiger:mean} against \V{competitive:alphazero:tiger:mean}) in less than half the computing time (\V{cpu:exact-guided:a2c:median} against \V{cpu:competitive:alphazero:median} hours). These hours leave out building the solver's table and fitted networks, done once before training (Section~\ref{sec:solver}).
+
+\subsection{Goats gained more than tigers}
+
+The gains were not the same in the two roles. For every algorithm, the goat gained more than the tiger (Figure~\ref{fig:gains}), and the search algorithms gained least as tigers (AlphaZero \V{gain:alphazero:tiger}, MuZero \V{gain:muzero:tiger} points). Each gain compares ratings within one role, so it does not depend on the tiger-side constant. One reading, which our design does not test, is that the solver's move-by-move feedback helps most in the goats' long series of placements, where one careless move loses a goat for good. AlphaZero and MuZero already look ahead for captures when they play tiger, which may leave the solver less to add for them.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figs/gains.pdf}
+\caption{Elo rating gained with the solver, for the goats (green) and the tigers (orange): difference of the eight-run means with its 95\% confidence interval (Welch's method). Every algorithm gains more as goat than as tiger.}
+\label{fig:gains}
+\end{figure}
+
+\section{Where the networks still lose: diagnosis and extra lessons}
+\label{sec:diagnosis}
+
+A rating says how strong a player is but not why it loses. The solver can answer the second question move by move: for any move a network plays, it tells whether the move kept the best result the position allowed, or turned a draw into a loss, or a win into a draw. We grade each network on a fixed set of positions, taken from games between players of different kinds and chosen so that at least one move gives up the best result, and call the share of these positions in which the network keeps the best result its move accuracy. From here on we study one network per algorithm, the published network: the run closest to the median of its eight in mean rating over the two roles, which is the network we release (seeds \V{lesson:ppo:seed}, \V{lesson:a2c:seed}, \V{lesson:alphazero:seed} and \V{lesson:muzero:seed} for PPO, A2C, AlphaZero and MuZero). Before the extra lessons, these networks kept the best result in \V{accuracy:ppo:goatBefore} to \V{accuracy:alphazero:goatBefore}\% of the graded goat positions and \V{accuracy:muzero:tiger:before} to \V{accuracy:a2c:tiger:before}\% of the tiger ones (Table~\ref{tab:accuracy}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Move accuracy of the published networks: the percentage of graded positions in which the network's move keeps the best result the position allows, as the solver judges it. Start is the network before any lesson; the goats had two lessons and the tigers one, so only the goats have a column after the first lesson.}
+\label{tab:accuracy}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Goat} & \multicolumn{2}{c}{Tiger} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Algorithm & Start & Lesson 1 & Published & Start & Published \\
+\midrule
+PPO & \V{accuracy:ppo:goatBefore} & \V{accuracy:ppo:goatLesson1} & \V{accuracy:ppo:goatAfter} & \V{accuracy:ppo:tiger:before} & \V{accuracy:ppo:tiger:after} \\
+A2C & \V{accuracy:a2c:goatBefore} & \V{accuracy:a2c:goatLesson1} & \V{accuracy:a2c:goatAfter} & \V{accuracy:a2c:tiger:before} & \V{accuracy:a2c:tiger:after} \\
+AlphaZero & \V{accuracy:alphazero:goatBefore} & \V{accuracy:alphazero:goatLesson1} & \V{accuracy:alphazero:goatAfter} & \V{accuracy:alphazero:tiger:before} & \V{accuracy:alphazero:tiger:after} \\
+MuZero & \V{accuracy:muzero:goatBefore} & \V{accuracy:muzero:goatLesson1} & \V{accuracy:muzero:goatAfter} & \V{accuracy:muzero:tiger:before} & \V{accuracy:muzero:tiger:after} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Grading the losing moves showed two recurring goat mistakes. The first was leaving a goat where a tiger could jump it although a safe move existed: against the strongest opponents, the goats did this in \V{hang:before:min} to \V{hang:before:max}\% of the placements that had a safe alternative. The second was walking into a double threat, a fork: a tiger move after which every goat move leaves some goat open to capture. The tigers had their own weaknesses, among them missing the goats' traps late in the placement phase, taking captures that gave away the result, and repeating moves in won positions until the game was drawn.
+
+\subsection{Extra lessons}
+\label{sec:lessons}
+
+Once the mistakes are known, a network can be taught to avoid them. Each lesson follows the loop of Figure~\ref{fig:lessonloop}. The network plays several thousand games against training opponents: for the goats, a random player, a tiger that captures whenever it can, the exact player and the trap player, and the published tigers; never the reference players. The solver marks, in the positions those games reached, the moves the network should learn, and the network trains on them. After a few rounds, the new network is compared with the starting one on identical seeded games, including openings held out from the lesson, and a rule fixed before the result decides whether the new network is published or the old one kept. A new goat must not be rated clearly lower (nor, for AlphaZero and MuZero, whose one network also plays tiger, may its tiger), must give up the best result at most one percentage point more often, and must leave goats open to capture less often after the first lesson and at most 0.5 percentage points more often after the second, which must also raise its score against the exact player. A new tiger must be rated clearly higher, with no more trap captures or missed winning captures and no loss of move accuracy.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{diagrams/lesson.pdf}
+\caption{An extra lesson. The network plays games, the solver marks the moves to learn in the positions they reached, the network trains on them, and a check fixed in advance decides whether the new network is published. The solver is drawn in green, the networks and their training in blue, the check in purple and the games in tan.}
+\label{fig:lessonloop}
+\end{figure}
+
+The goats received two lessons. The first taught them not to leave goats to be captured: the solver marked its best move among those that leave no goat open to an immediate jump. The second, which started from the first lesson's network, taught them to avoid forks: the marked moves also give the tiger no fork. The tigers received one lesson, whose marked moves keep the best result, refuse captures that give it away, win by the shortest route and, in drawn positions, create forks. In each lesson the other role's network was left unchanged.
+
+The lessons raised every published network (Figure~\ref{fig:lessons} and Table~\ref{tab:lessons}). Every goat rose above ab6 (\V{anchor:ab6}), the strongest reference player, to between \V{lesson:ppo:goat:after:mean} (PPO) and \V{lesson:alphazero:goat:after:mean} (AlphaZero). The first lesson cut the share of goats left open against the strongest opponents to between \V{hang:muzero:lesson1} and \V{hang:ppo:lesson1}\%. The second lesson raised the goats' score against the exact player as tiger (a perfect goat scores 0.5, because the game is a draw) and cut the games they lost by more than half, mostly those lost to a fork (Table~\ref{tab:lessons}). This score is measured on openings the lessons did not see, but the lessons practised against this kind of player; the rating against the reference players is the independent measure. The tigers rose to between \V{lesson:a2c:tiger:after:mean} (A2C) and \V{lesson:alphazero:tiger:after:mean} (AlphaZero), between ab3 (\V{anchor:ab3}) and ab4 (\V{anchor:ab4}). Move accuracy rose with every lesson (Table~\ref{tab:accuracy}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics{figs/lessons.pdf}
+\caption{Elo rating of the published network of each algorithm before the extra lessons (light bars) and after them (full colour), with 95\% confidence intervals from the games of each network. Goats are on the left in green and tigers on the right in orange. Each bar is a single network, one run per algorithm.}
+\label{fig:lessons}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{The goat lessons of each published network. Goat Elo before any lesson (start), after the first lesson, after both (published) and, for reference, of the starting network allowed only moves that leave no goat open to an immediate jump (safety rule); the 95\% confidence intervals are $\pm$\V{lesson:goat:ci:min} to $\pm$\V{lesson:goat:ci:max} points. Score and games lost: \V{exact:games} games against the exact player as tiger, after the first lesson $\to$ published, with the losses whose first losing goat move allowed a fork in brackets. CPU hours cover both lessons.}
+\label{tab:lessons}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrccr@{}}
+\toprule
+ & \multicolumn{4}{c}{Goat Elo} & Score vs exact player & Games lost (by a fork) & CPU \\
+\cmidrule(lr){2-5}
+Algorithm & Start & Lesson 1 & Published & Safety rule & lesson 1 $\to$ published & lesson 1 $\to$ published & hours \\
+\midrule
+PPO & \V{lesson:ppo:goat:before:mean} & \V{lesson:ppo:goat:lesson1:mean} & \V{lesson:ppo:goat:after:mean} & \V{lesson:ppo:goat:rule:mean} & \V{exact:ppo:before:score} $\to$ \V{exact:ppo:after:score} & \V{exact:ppo:before:losses} (\V{exact:ppo:before:forks}) $\to$ \V{exact:ppo:after:losses} (\V{exact:ppo:after:forks}) & \V{lesson:ppo:goat:hours} \\
+A2C & \V{lesson:a2c:goat:before:mean} & \V{lesson:a2c:goat:lesson1:mean} & \V{lesson:a2c:goat:after:mean} & \V{lesson:a2c:goat:rule:mean} & \V{exact:a2c:before:score} $\to$ \V{exact:a2c:after:score} & \V{exact:a2c:before:losses} (\V{exact:a2c:before:forks}) $\to$ \V{exact:a2c:after:losses} (\V{exact:a2c:after:forks}) & \V{lesson:a2c:goat:hours} \\
+AlphaZero & \V{lesson:alphazero:goat:before:mean} & \V{lesson:alphazero:goat:lesson1:mean} & \V{lesson:alphazero:goat:after:mean} & \V{lesson:alphazero:goat:rule:mean} & \V{exact:alphazero:before:score} $\to$ \V{exact:alphazero:after:score} & \V{exact:alphazero:before:losses} (\V{exact:alphazero:before:forks}) $\to$ \V{exact:alphazero:after:losses} (\V{exact:alphazero:after:forks}) & \V{lesson:alphazero:goat:hours} \\
+MuZero & \V{lesson:muzero:goat:before:mean} & \V{lesson:muzero:goat:lesson1:mean} & \V{lesson:muzero:goat:after:mean} & \V{lesson:muzero:goat:rule:mean} & \V{exact:muzero:before:score} $\to$ \V{exact:muzero:after:score} & \V{exact:muzero:before:losses} (\V{exact:muzero:before:forks}) $\to$ \V{exact:muzero:after:losses} (\V{exact:muzero:after:forks}) & \V{lesson:muzero:goat:hours} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three qualifications belong with these numbers. First, the lessons were not cheap: the two goat lessons took \V{lesson:ppo:goat:hours} (PPO) to \V{lesson:muzero:goat:hours} (MuZero) CPU hours, about as much as or more than a whole training run of the same algorithm, while the tiger lesson took \V{lesson:a2c:tiger:hours} to \V{lesson:muzero:tiger:hours} hours. Second, each lesson was applied to one run per algorithm, the published one, so the gains are measured on single networks rather than on eight runs. Third, AlphaZero's second goat lesson failed one condition of its rule: its rate of goats left open against the strongest tigers rose by \V{hang:alphazero:rise} percentage points, where the rule allowed 0.5, while its rating, its score against the exact player and its move accuracy all improved. The rule's fallback would have kept the first lesson's network; the author chose after seeing the results to publish the new one, and we report it as a departure from the rule. Even the best published goat still loses \V{exact:alphazero:after:losses} of \V{exact:games} games to the exact player, where a perfect goat would lose none.
+
+\section{How this compares with earlier work}
+\label{sec:related}
+
+Table~\ref{tab:protocols} sets the study beside the closest earlier work. The difference lies less in any single method than in what is measured and how.
+
+\begin{table}[!htbp]
+\centering
+\caption{How the closest studies measure their learners. ``Fixed reference players'' means a rating against programs that do not change during the study.}
+\label{tab:protocols}
+\small
+\begin{tabular}{@{}>{\raggedright}p{2.6cm}>{\raggedright}p{1.9cm}>{\raggedright}p{2.6cm}>{\raggedright}p{1.6cm}>{\raggedright}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Study & Game & Algorithms & Runs per setting & Strength measured as & Use of a solver \\
+\midrule
+Luitel et al.~\cite{luitel2024} & Bagh-Chal & Q-learning & not reported & win rates & none \\
+Thapa \& Poudel~\cite{thapa2024} & Bagh-Chal & heuristics with AlphaZero-style search & not reported & win rates & none \\
+Raut et al.~\cite{raut2026} & Bagh-Chal & DQN, REINFORCE, PPO, MuZero & several, not reported separately & win rates & none \\
+Lees \& Matiisen~\cite{lees2026} & Tablut & AlphaZero & one & rating against its own earlier networks and a random start & none \\
+Kong et al.~\cite{kong2026} & Connect Four, Chomp & AlphaZero & three & agreement with the solver's moves & extra training term \\
+This report & Bagh-Chal & PPO, A2C, AlphaZero, MuZero & eight, same seeds in both arms & Elo per role against fixed reference players & reward or search value, teacher, opponent; diagnosis \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Bagh-Chal.} The value of the game is Lim and Nievergelt's~\cite{lim2009}; our answer table re-derives their table of the movement phase~\cite{lim2004} independently, with the distance to the end of every won or lost position. Raut et al.\ report MuZero as the best of four algorithms, with 86\% wins as tiger and 62\% as goat~\cite{raut2026}. On our rating scale, MuZero's order relative to PPO depends on the role: with the solver, its goat is rated above PPO's and its tiger below (Table~\ref{tab:main}).
+
+\paragraph{Learning with a solver.} Kong et al.\ add to AlphaZero an extra training term toward the solver's best moves in Connect Four and Chomp and find that it raises how often AlphaZero agrees with the solver~\cite{kong2026}; our teacher for AlphaZero is close to their term. Haque et al.\ found that Leela Chess Zero still errs in endgames that a table solves~\cite{haque2021}, and Zhou and Riis show that AlphaZero-style learners play impartial games such as Nim almost perfectly on small boards but not on large ones~\cite{zhou2022}. Outside board games, a teacher or critic that sees more than the player during training is an established idea, in driving~\cite{chen2019}, robotics~\cite{pinto2018} and a card game~\cite{yang2022}. Our study differs in what it measures (Table~\ref{tab:protocols}): two kinds of learner, a control arm without the solver, and playing strength per role rather than agreement with the solver.
+
+\paragraph{Ratings in unequal games.} A rating system can allow for the advantage of one side, as BayesElo does for the first mover~\cite{coulom2005}, and Wise proposes a rating system for games whose sides are unequal~\cite{wise2021}. The Tablut study rates AlphaZero with BayesElo against its own earlier networks and a random start, without a rating per role~\cite{lees2026}. Our scale rates each role against fixed outside programs, which lets networks from different algorithms and different arms be placed on one scale.
+
+\paragraph{Comparisons of algorithms and their cost.} Model-free and search algorithms have not, to our knowledge, been placed on one rating scale with matched runs and measured computing time in an unequal game. MiniZero and LightZero compare AlphaZero with MuZero on games with equal sides and on Atari~\cite{wu2023minizero,niu2023lightzero}, and Jones shows, for AlphaZero in Hex, how training and search computing can be traded against each other~\cite{jones2021}.
+
+\section{What this means beyond Bagh-Chal}
+\label{sec:implications}
+
+For studies that compare learning algorithms, a ranking holds only for the training signal under which it was made: with the solver, the cheapest algorithm came close to AlphaZero and passed MuZero, the most expensive, which was the strongest in neither role nor arm. A comparison should report the training signal as carefully as the algorithm and, where it can, test whether the ranking survives a better signal. In games whose sides are unequal, each role needs its own rating against opponents that do not change during the study, not a win rate against random play.
+
+For training with a solver, a partial solver such as an endgame table, or a simulator that sees more than the player, the study suggests three things. The same exact answer can enter training as a reward, a search value, a teacher and an opponent, and which forms help differs by algorithm: the teacher cost MuZero's goat (Table~\ref{tab:candidates}), yet that goat gained \V{gain:muzero:goat} points without it. A rule fixed before the tests keeps the choice of forms from following the results. And after training, the same solver can grade every move a network plays, which finds the mistakes that still lose games and aims further training at them.
+
+Several experiments would test these conclusions further: runs that add one part of the solver's help at a time, AlphaZero and MuZero trained on turned boards without the solver, the extra lessons repeated on all eight runs, the same study in a game with only an endgame table, and a game with equal sides as a control for the unequal roles.
+
+\section{Limits}
+\label{sec:limits}
+
+\begin{itemize}
+\item \emph{One game.} The result says how much a solver helps in a game small enough to solve; most games of interest have at most partial solvers, such as endgame tables~\cite{thompson1986}.
+\item \emph{The solver's help as a whole.} The exact-guided arm bundles the reward or search value, the teacher, the practice opponent, the turned boards and the dropped placement reward (Section~\ref{sec:arms}), so the share of each part is not known.
+\item \emph{Settings chosen per algorithm and on the reported seeds.} Each algorithm received the help its own tests supported (Section~\ref{sec:candidates}), and the configuration was settled in trials on the reported seeds, which may make its gains somewhat optimistic.
+\item \emph{A fixed budget.} The comparison is of final strength at a fixed training budget, not of how the algorithms would compare with more training.
+\item \emph{An estimate early in the game.} Before \V{solver:exactFrom} goats are placed, the exact score comes from fitted networks (Section~\ref{sec:solver}), and the positions they were fitted on came partly from games of the competitive arm's networks.
+\item \emph{Ratings above the top reference player.} The published goats are rated above ab6, the strongest reference player, so their ratings rest on fewer informative games than ratings inside the ladder.
+\item \emph{One run per lesson.} The extra lessons were applied to one run per algorithm, and one of them departed from its rule (Section~\ref{sec:lessons}).
+\item \emph{Unequal roles.} We did not train on a game with equal sides, so the report does not claim that the unequal roles are what makes the game hard to learn.
+\end{itemize}
+
+\section{Conclusion}
+
+In Bagh-Chal, what the algorithms learned from mattered more than which algorithm did the learning. With a solver in their training, four algorithms became much stronger in both roles and much more alike, and A2C, the cheapest, came within \V{gap:alphazero:a2c:goat} points of AlphaZero as goat and matched it as tiger at about a third of its computing time. The same solver showed where the trained networks still lose, and lessons aimed at those mistakes lifted the published goats above the strongest reference player. A comparison of learning algorithms holds only for the training signal it was made under.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

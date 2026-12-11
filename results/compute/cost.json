@@ -1,0 +1,4074 @@
+{
+  "schema": "baghchal-compute-cost/1",
+  "arms_requested": [
+    "competitive",
+    "exact-guided"
+  ],
+  "machine_for_latency": {
+    "cpu_model": "Intel(R) Xeon(R) w7-2595X",
+    "logical_cores": 52,
+    "usable_cores": 52,
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "onnxruntime": "1.28.0",
+    "threads_used": 1,
+    "execution_provider": "CPUExecutionProvider",
+    "load_average_at_start": [
+      1.38,
+      4.6,
+      6.55
+    ]
+  },
+  "latency_positions": {
+    "per_role": 300,
+    "sha256": "0ffb9ff4aac3b417afe3aa4fe2909c8d7287de70bc26416dce7b181423a19178"
+  },
+  "method": {
+    "role_split": {
+      "ppo": "model-free: the chain's CPU and wall time are split by the time its 'phase' events cover for each role (phases alternate 50k decisions per role; events.jsonl)",
+      "a2c": "same as ppo",
+      "alphazero": "search: one network is trained for both roles from one stream of games, so the chain's total is split in proportion to each role's searched decisions (done.json steps). This is an approximation: goat and tiger decisions are assumed to cost the same, and games with a random side are not told apart.",
+      "muzero": "same as alphazero"
+    },
+    "cpu_hours": "processor time of the whole chain process (done.json cpu_time_s), one BLAS thread; includes the exact-score reward and teacher in the exact-guided arm. Chains shared the machine with others, so times carry contention noise.",
+    "peak_rss_mib": "per chain (done.json max_rss_kib), not per role",
+    "decisions": "model-free: the learner's sampled decisions (done.json steps). Search: searched decisions of the role (done.json steps); moves of a random side are not searched and not counted.",
+    "network_evaluations": "decisions x network_evaluations per decision. A search leaf that ends the game needs no evaluation, so these are upper bounds; the opponent's moves (model-free pools) and the learner's gradient updates are not included.",
+    "play_time": "the published policy network as the browser plays it: one forward pass for a batch of one, no search. Multiply-adds are dense Gemm/MatMul counts of the ONNX graph (parameters: float initializers). For AlphaZero and MuZero the published file holds the policy head only.",
+    "latency": "onnxruntime CPU provider, 1 intra-op thread, batch 1, session.run only; 300 positions per role (role to move) from seeded uniformly random games; each position 5 runs, median per position; median and p95 over positions",
+    "denormals": "The exporter sets every nonzero weight smaller than 1e-30 in magnitude to exactly zero (training.export.flush_small_weights), because arithmetic on denormal numbers (nonzero values below the smallest normal float32) is very slow on x86 and a weight that small times an activation below 1 is denormal even when the weight itself is not. The AlphaZero and MuZero networks had tens of thousands of such weights and PPO and A2C none. 'denormal_weights' counts the denormal weights and 'small_weights' those below the limit (denormal ones included) in the file measured; 'latency' is that file as it is, 'latency_denormals_flushed' the same file with the thread's flush-to-zero flags set, kept as a check: the two should agree when the file has no small weights left. The competitive arm's networks are exported by the same exporter for this measurement, so they carry the same zeroing. Why those weights are small was not established. How a browser's WebAssembly engine treats denormals depends on the engine and the CPU and was not measured.",
+    "medians": "over the seeds of the arm (the mean of the middle two for an even count); only computed for a complete algorithm",
+    "strength": "final greedy rating of each chain and role from runs/<arm>/ratings.json (Elo on the anchor ladder)"
+  },
+  "arms": {
+    "competitive": {
+      "status": "complete",
+      "problems": [],
+      "algorithms": {
+        "ppo": {
+          "status": "complete",
+          "problems": [],
+          "family": "model-free",
+          "seeds": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "chain": {
+            "split_basis": "phase-time",
+            "per_seed": {
+              "100": {
+                "cpu_hours": 0.8590791246638888,
+                "wall_hours": 0.859162530236774,
+                "peak_rss_mib": 358.82421875,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5223273338831487,
+                  "tiger": 0.47767266611685144
+                }
+              },
+              "101": {
+                "cpu_hours": 0.831055541516111,
+                "wall_hours": 0.8311420044634077,
+                "peak_rss_mib": 359.84375,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5107751559606034,
+                  "tiger": 0.4892248440393966
+                }
+              },
+              "102": {
+                "cpu_hours": 0.8708255296277778,
+                "wall_hours": 0.870922256509463,
+                "peak_rss_mib": 361.51953125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5230701004351763,
+                  "tiger": 0.4769298995648237
+                }
+              },
+              "103": {
+                "cpu_hours": 0.8902023533947221,
+                "wall_hours": 0.8902884667449528,
+                "peak_rss_mib": 358.50390625,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5315614203185322,
+                  "tiger": 0.46843857968146785
+                }
+              },
+              "104": {
+                "cpu_hours": 0.8384825249052779,
+                "wall_hours": 0.8386000117990706,
+                "peak_rss_mib": 364.32421875,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5098936416951066,
+                  "tiger": 0.4901063583048934
+                }
+              },
+              "105": {
+                "cpu_hours": 0.8524965912330555,
+                "wall_hours": 0.852657494544983,
+                "peak_rss_mib": 361.6015625,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5189560332129776,
+                  "tiger": 0.48104396678702255
+                }
+              },
+              "106": {
+                "cpu_hours": 0.8823238316994444,
+                "wall_hours": 0.8825450570053525,
+                "peak_rss_mib": 358.91796875,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5172690636609785,
+                  "tiger": 0.4827309363390215
+                }
+              },
+              "107": {
+                "cpu_hours": 1.0285906449091666,
+                "wall_hours": 1.0295639269881778,
+                "peak_rss_mib": 360.17578125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5445671475838098,
+                  "tiger": 0.45543285241619025
+                }
+              }
+            },
+            "median": {
+              "cpu_hours": 0.8649523271458333,
+              "wall_hours": 0.8650423933731185,
+              "peak_rss_mib": 360.009765625
+            }
+          },
+          "work_per_decision": {
+            "network_evaluations": 1,
+            "root_evaluations": 0,
+            "meaning": "one look at the board: the policy (and critic) forward pass for the learner's own decision",
+            "simulations": null
+          },
+          "roles": {
+            "goat": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 0.44872050878035813,
+                    "wall_hours": 0.44876407379087424,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "101": {
+                    "cpu_hours": 0.42448252382981544,
+                    "wall_hours": 0.42452668695520557,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "102": {
+                    "cpu_hours": 0.45550279724391735,
+                    "wall_hours": 0.45555339218363516,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "103": {
+                    "cpu_hours": 0.4731972273413984,
+                    "wall_hours": 0.4732430018761553,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "104": {
+                    "cpu_hours": 0.42753690812166006,
+                    "wall_hours": 0.4275968139417875,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "105": {
+                    "cpu_hours": 0.4424082493138917,
+                    "wall_hours": 0.4424917510583803,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "106": {
+                    "cpu_hours": 0.4563988222689384,
+                    "wall_hours": 0.45651325527578357,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "107": {
+                    "cpu_hours": 0.5601366735295762,
+                    "wall_hours": 0.5606666909751377,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  }
+                },
+                "median": {
+                  "cpu_hours": 0.45211165301213774,
+                  "wall_hours": 0.45215873298725473,
+                  "decisions": 2000000.0,
+                  "network_evaluations": 2000000.0,
+                  "network_evaluations_with_root": 2000000.0
+                },
+                "exact_teacher_median": null
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 204.59625309872877,
+                    "ci_lo": 178.9284550260756,
+                    "ci_hi": 228.4034027403872,
+                    "step": 2000000
+                  },
+                  "101": {
+                    "rating": 150.27518904415047,
+                    "ci_lo": 129.91694223210618,
+                    "ci_hi": 168.95421825892853,
+                    "step": 2000000
+                  },
+                  "102": {
+                    "rating": 172.61797280201574,
+                    "ci_lo": 147.37079517139966,
+                    "ci_hi": 196.8888701201785,
+                    "step": 2000000
+                  },
+                  "103": {
+                    "rating": 154.0605185024259,
+                    "ci_lo": 125.96099903238597,
+                    "ci_hi": 183.55930439480693,
+                    "step": 2000000
+                  },
+                  "104": {
+                    "rating": 173.53029513436118,
+                    "ci_lo": 154.95502546302842,
+                    "ci_hi": 189.75593600557215,
+                    "step": 2000000
+                  },
+                  "105": {
+                    "rating": 169.87233893624705,
+                    "ci_lo": 144.4495240248732,
+                    "ci_hi": 195.2117553553121,
+                    "step": 2000000
+                  },
+                  "106": {
+                    "rating": 173.5302951343612,
+                    "ci_lo": 145.4585655513952,
+                    "ci_hi": 196.80646236777918,
+                    "step": 2000000
+                  },
+                  "107": {
+                    "rating": 160.62442320223252,
+                    "ci_lo": 127.00318074305535,
+                    "ci_hi": 193.29175287821488,
+                    "step": 2000000
+                  }
+                },
+                "median": 171.2451558691314
+              },
+              "play_time": {
+                "network": "seed 101: exported from the representative chain's final checkpoints (the registry does not hold this arm)",
+                "parameters": 107402,
+                "multiply_adds_per_move": 106496,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 2
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 0,
+                  "below_limit": 0,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.0078755,
+                  "p95_ms": 0.00801005,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.007938,
+                  "p95_ms": 0.008114,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                }
+              }
+            },
+            "tiger": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 0.41035861588353073,
+                    "wall_hours": 0.41039845644589984,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "101": {
+                    "cpu_hours": 0.4065730176862957,
+                    "wall_hours": 0.4066153175082021,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "102": {
+                    "cpu_hours": 0.41532273238386047,
+                    "wall_hours": 0.4153688643258278,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "103": {
+                    "cpu_hours": 0.41700512605332374,
+                    "wall_hours": 0.4170454648687974,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "104": {
+                    "cpu_hours": 0.4109456167836178,
+                    "wall_hours": 0.41100319785728306,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "105": {
+                    "cpu_hours": 0.4100883419191638,
+                    "wall_hours": 0.4101657434866027,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "106": {
+                    "cpu_hours": 0.42592500943050604,
+                    "wall_hours": 0.42603180172956895,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "107": {
+                    "cpu_hours": 0.46845397137959044,
+                    "wall_hours": 0.46889723601304006,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  }
+                },
+                "median": {
+                  "cpu_hours": 0.41313417458373913,
+                  "wall_hours": 0.41318603109155544,
+                  "decisions": 2000000.0,
+                  "network_evaluations": 2000000.0,
+                  "network_evaluations_with_root": 2000000.0
+                },
+                "exact_teacher_median": null
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 300.47606878106,
+                    "ci_lo": 279.67913817872426,
+                    "ci_hi": 317.1089986998992,
+                    "step": 2000000
+                  },
+                  "101": {
+                    "rating": 294.48851493966527,
+                    "ci_lo": 271.3549593446453,
+                    "ci_hi": 314.722019759807,
+                    "step": 2000000
+                  },
+                  "102": {
+                    "rating": 310.7950984385576,
+                    "ci_lo": 286.3724242978431,
+                    "ci_hi": 329.4743874632305,
+                    "step": 2000000
+                  },
+                  "103": {
+                    "rating": 257.0529768974501,
+                    "ci_lo": 238.35957659448758,
+                    "ci_hi": 281.792012740688,
+                    "step": 2000000
+                  },
+                  "104": {
+                    "rating": 266.6673843343524,
+                    "ci_lo": 247.80513427603097,
+                    "ci_hi": 282.8191023878207,
+                    "step": 2000000
+                  },
+                  "105": {
+                    "rating": 267.19631514222937,
+                    "ci_lo": 245.0253404120389,
+                    "ci_hi": 292.98099277852765,
+                    "step": 2000000
+                  },
+                  "106": {
+                    "rating": 273.50178713245833,
+                    "ci_lo": 253.20968206390197,
+                    "ci_hi": 293.9864850149744,
+                    "step": 2000000
+                  },
+                  "107": {
+                    "rating": 257.05297689745004,
+                    "ci_lo": 228.73608506148614,
+                    "ci_hi": 277.71414722288546,
+                    "step": 2000000
+                  }
+                },
+                "median": 270.34905113734385
+              },
+              "play_time": {
+                "network": "seed 101: exported from the representative chain's final checkpoints (the registry does not hold this arm)",
+                "parameters": 107402,
+                "multiply_adds_per_move": 106496,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 2
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 0,
+                  "below_limit": 0,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.007894,
+                  "p95_ms": 0.0084263,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.0078265,
+                  "p95_ms": 0.0079923,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                }
+              }
+            }
+          },
+          "representative_seed": 101
+        },
+        "a2c": {
+          "status": "complete",
+          "problems": [],
+          "family": "model-free",
+          "seeds": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "chain": {
+            "split_basis": "phase-time",
+            "per_seed": {
+              "100": {
+                "cpu_hours": 0.7631601653033334,
+                "wall_hours": 0.7632527640130785,
+                "peak_rss_mib": 361.53515625,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5312899338486123,
+                  "tiger": 0.46871006615138755
+                }
+              },
+              "101": {
+                "cpu_hours": 0.7316251384341667,
+                "wall_hours": 0.7317050080829196,
+                "peak_rss_mib": 361.453125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5158782603411869,
+                  "tiger": 0.48412173965881317
+                }
+              },
+              "102": {
+                "cpu_hours": 0.8283887378388888,
+                "wall_hours": 0.8284682823552025,
+                "peak_rss_mib": 358.91015625,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.547930502448514,
+                  "tiger": 0.45206949755148584
+                }
+              },
+              "103": {
+                "cpu_hours": 0.8124947643194445,
+                "wall_hours": 0.8125865726338493,
+                "peak_rss_mib": 363.83984375,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5506073705233785,
+                  "tiger": 0.44939262947662145
+                }
+              },
+              "104": {
+                "cpu_hours": 0.7620888638977779,
+                "wall_hours": 0.762165234486262,
+                "peak_rss_mib": 361.98046875,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5243794843376302,
+                  "tiger": 0.47562051566236985
+                }
+              },
+              "105": {
+                "cpu_hours": 0.7319057850927778,
+                "wall_hours": 0.7320440032084783,
+                "peak_rss_mib": 363.0859375,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5109355783975827,
+                  "tiger": 0.48906442160241725
+                }
+              },
+              "106": {
+                "cpu_hours": 0.7861365067611111,
+                "wall_hours": 0.7863441684510972,
+                "peak_rss_mib": 359.48828125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.5295682871065657,
+                  "tiger": 0.47043171289343444
+                }
+              },
+              "107": {
+                "cpu_hours": 0.8525743520986111,
+                "wall_hours": 0.8535094383027818,
+                "peak_rss_mib": 360.67578125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.532261320275567,
+                  "tiger": 0.46773867972443306
+                }
+              }
+            },
+            "median": {
+              "cpu_hours": 0.7746483360322223,
+              "wall_hours": 0.7747984662320879,
+              "peak_rss_mib": 361.494140625
+            }
+          },
+          "work_per_decision": {
+            "network_evaluations": 1,
+            "root_evaluations": 0,
+            "meaning": "one look at the board: the policy (and critic) forward pass for the learner's own decision",
+            "simulations": null
+          },
+          "roles": {
+            "goat": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 0.40545931373990407,
+                    "wall_hours": 0.40550851050227904,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "101": {
+                    "cpu_hours": 0.37742950363729794,
+                    "wall_hours": 0.3774707066527507,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "102": {
+                    "cpu_hours": 0.45389945734675274,
+                    "wall_hours": 0.45394304221354354,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "103": {
+                    "cpu_hours": 0.4473656057459415,
+                    "wall_hours": 0.44741615608052804,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "104": {
+                    "cpu_hours": 0.39962376547016715,
+                    "wall_hours": 0.399663812639975,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "105": {
+                    "cpu_hours": 0.37395670563891537,
+                    "wall_hours": 0.3740273261918058,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "106": {
+                    "cpu_hours": 0.4163129633174208,
+                    "wall_hours": 0.4164229343628843,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "107": {
+                    "cpu_hours": 0.45379235028109294,
+                    "wall_hours": 0.4542900604986963,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  }
+                },
+                "median": {
+                  "cpu_hours": 0.4108861385286624,
+                  "wall_hours": 0.41096572243258167,
+                  "decisions": 2000000.0,
+                  "network_evaluations": 2000000.0,
+                  "network_evaluations_with_root": 2000000.0
+                },
+                "exact_teacher_median": null
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 52.357484099289195,
+                    "ci_lo": 21.017852582359613,
+                    "ci_hi": 87.91738574723054,
+                    "step": 2000000
+                  },
+                  "101": {
+                    "rating": 135.84655852784834,
+                    "ci_lo": 109.83422677754139,
+                    "ci_hi": 155.94369105106279,
+                    "step": 2000000
+                  },
+                  "102": {
+                    "rating": 199.38584798185906,
+                    "ci_lo": 160.4777123495576,
+                    "ci_hi": 246.47077651915336,
+                    "step": 2000000
+                  },
+                  "103": {
+                    "rating": -19.68389703313747,
+                    "ci_lo": -69.30256672783992,
+                    "ci_hi": 26.226186620791093,
+                    "step": 2000000
+                  },
+                  "104": {
+                    "rating": 62.64393131825064,
+                    "ci_lo": 36.988635947058924,
+                    "ci_hi": 92.27935051945074,
+                    "step": 2000000
+                  },
+                  "105": {
+                    "rating": 131.9340249082008,
+                    "ci_lo": 113.9129075534418,
+                    "ci_hi": 162.5316970093387,
+                    "step": 2000000
+                  },
+                  "106": {
+                    "rating": 24.87645505380153,
+                    "ci_lo": -10.052185407838222,
+                    "ci_hi": 53.568586260077254,
+                    "step": 2000000
+                  },
+                  "107": {
+                    "rating": -22.485784240674803,
+                    "ci_lo": -76.30205861733502,
+                    "ci_hi": 21.368303424179793,
+                    "step": 2000000
+                  }
+                },
+                "median": 57.500707708769916
+              },
+              "play_time": {
+                "network": "seed 100: exported from the representative chain's final checkpoints (the registry does not hold this arm)",
+                "parameters": 107402,
+                "multiply_adds_per_move": 106496,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 2
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 0,
+                  "below_limit": 0,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.0079185,
+                  "p95_ms": 0.00963915,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.007974499999999999,
+                  "p95_ms": 0.008106,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                }
+              }
+            },
+            "tiger": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 0.35770085156342923,
+                    "wall_hours": 0.35774425351079936,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "101": {
+                    "cpu_hours": 0.3541956347968688,
+                    "wall_hours": 0.354234301430169,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "102": {
+                    "cpu_hours": 0.37448928049213603,
+                    "wall_hours": 0.37452524014165894,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "103": {
+                    "cpu_hours": 0.365129158573503,
+                    "wall_hours": 0.36517041655332116,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "104": {
+                    "cpu_hours": 0.36246509842761065,
+                    "wall_hours": 0.362501421846287,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "105": {
+                    "cpu_hours": 0.35794907945386245,
+                    "wall_hours": 0.3580166770166725,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "106": {
+                    "cpu_hours": 0.3698235434436905,
+                    "wall_hours": 0.36992123408821304,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  },
+                  "107": {
+                    "cpu_hours": 0.3987820018175183,
+                    "wall_hours": 0.3992193778040856,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000
+                  }
+                },
+                "median": {
+                  "cpu_hours": 0.3637971285005568,
+                  "wall_hours": 0.36383591919980407,
+                  "decisions": 2000000.0,
+                  "network_evaluations": 2000000.0,
+                  "network_evaluations_with_root": 2000000.0
+                },
+                "exact_teacher_median": null
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 342.9245183512899,
+                    "ci_lo": 319.48508526407574,
+                    "ci_hi": 361.0399729777527,
+                    "step": 2000000
+                  },
+                  "101": {
+                    "rating": 271.9325798562731,
+                    "ci_lo": 246.70614090436334,
+                    "ci_hi": 292.0230385636139,
+                    "step": 2000000
+                  },
+                  "102": {
+                    "rating": 313.7073096269144,
+                    "ci_lo": 294.4631873625211,
+                    "ci_hi": 330.41412160815304,
+                    "step": 2000000
+                  },
+                  "103": {
+                    "rating": 253.2651392832108,
+                    "ci_lo": 233.8671000324222,
+                    "ci_hi": 275.09205173373573,
+                    "step": 2000000
+                  },
+                  "104": {
+                    "rating": 271.408456544665,
+                    "ci_lo": 248.26886972237645,
+                    "ci_hi": 289.47169757642166,
+                    "step": 2000000
+                  },
+                  "105": {
+                    "rating": 296.99154760378394,
+                    "ci_lo": 272.9528408857441,
+                    "ci_hi": 322.3510887569521,
+                    "step": 2000000
+                  },
+                  "106": {
+                    "rating": 267.7247067666164,
+                    "ci_lo": 244.44464094097947,
+                    "ci_hi": 288.45755301621546,
+                    "step": 2000000
+                  },
+                  "107": {
+                    "rating": 277.14497983064314,
+                    "ci_lo": 257.53684947023874,
+                    "ci_hi": 300.97199816786826,
+                    "step": 2000000
+                  }
+                },
+                "median": 274.5387798434581
+              },
+              "play_time": {
+                "network": "seed 100: exported from the representative chain's final checkpoints (the registry does not hold this arm)",
+                "parameters": 107402,
+                "multiply_adds_per_move": 106496,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 2
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 0,
+                  "below_limit": 0,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.007890999999999999,
+                  "p95_ms": 0.0095892,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.007865500000000001,
+                  "p95_ms": 0.007965,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                }
+              }
+            }
+          },
+          "representative_seed": 100
+        },
+        "alphazero": {
+          "status": "complete",
+          "problems": [],
+          "family": "search",
+          "seeds": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "chain": {
+            "split_basis": "searched-decisions",
+            "per_seed": {
+              "100": {
+                "cpu_hours": 5.5122593271663884,
+                "wall_hours": 5.513509507046805,
+                "peak_rss_mib": 724.6875,
+                "rl_updates": 37625,
+                "cpu_share": {
+                  "goat": 0.5139204577671861,
+                  "tiger": 0.4860795422328139
+                }
+              },
+              "101": {
+                "cpu_hours": 5.431687617106389,
+                "wall_hours": 5.4330137468046615,
+                "peak_rss_mib": 725.625,
+                "rl_updates": 42475,
+                "cpu_share": {
+                  "goat": 0.5166060570937347,
+                  "tiger": 0.48339394290626525
+                }
+              },
+              "102": {
+                "cpu_hours": 5.473972222406666,
+                "wall_hours": 5.47518060028553,
+                "peak_rss_mib": 723.89453125,
+                "rl_updates": 40325,
+                "cpu_share": {
+                  "goat": 0.5134532201477293,
+                  "tiger": 0.48654677985227074
+                }
+              },
+              "103": {
+                "cpu_hours": 5.405958956941944,
+                "wall_hours": 5.407000002529886,
+                "peak_rss_mib": 725.08203125,
+                "rl_updates": 41750,
+                "cpu_share": {
+                  "goat": 0.5142276620201726,
+                  "tiger": 0.48577233797982744
+                }
+              },
+              "104": {
+                "cpu_hours": 5.502410286140277,
+                "wall_hours": 5.503729976879226,
+                "peak_rss_mib": 728.859375,
+                "rl_updates": 41575,
+                "cpu_share": {
+                  "goat": 0.5171848084652613,
+                  "tiger": 0.48281519153473873
+                }
+              },
+              "105": {
+                "cpu_hours": 5.436093691441111,
+                "wall_hours": 5.437438780731625,
+                "peak_rss_mib": 727.75390625,
+                "rl_updates": 39575,
+                "cpu_share": {
+                  "goat": 0.5164906323543388,
+                  "tiger": 0.4835093676456612
+                }
+              },
+              "106": {
+                "cpu_hours": 5.446701426601666,
+                "wall_hours": 5.4479350073470005,
+                "peak_rss_mib": 724.93359375,
+                "rl_updates": 43100,
+                "cpu_share": {
+                  "goat": 0.5159579186403392,
+                  "tiger": 0.4840420813596608
+                }
+              },
+              "107": {
+                "cpu_hours": 5.307736282046944,
+                "wall_hours": 5.308551141222318,
+                "peak_rss_mib": 721.8203125,
+                "rl_updates": 40450,
+                "cpu_share": {
+                  "goat": 0.5166180222668935,
+                  "tiger": 0.48338197773310654
+                }
+              }
+            },
+            "median": {
+              "cpu_hours": 5.4413975590213886,
+              "wall_hours": 5.442686894039313,
+              "peak_rss_mib": 725.0078125
+            }
+          },
+          "work_per_decision": {
+            "network_evaluations": 40,
+            "root_evaluations": 1,
+            "meaning": "sims network evaluations through search on the real board, plus one at the root",
+            "simulations": 40
+          },
+          "roles": {
+            "goat": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 2.8328628367487916,
+                    "wall_hours": 2.8335053297652273,
+                    "decisions": 317221,
+                    "network_evaluations": 12688840,
+                    "network_evaluations_with_root": 13006061
+                  },
+                  "101": {
+                    "cpu_hours": 2.8060427232381957,
+                    "wall_hours": 2.806727809872815,
+                    "decisions": 320910,
+                    "network_evaluations": 12836400,
+                    "network_evaluations_with_root": 13157310
+                  },
+                  "102": {
+                    "cpu_hours": 2.810628664593925,
+                    "wall_hours": 2.8112491101069828,
+                    "decisions": 316700,
+                    "network_evaluations": 12668000,
+                    "network_evaluations_with_root": 12984700
+                  },
+                  "103": {
+                    "cpu_hours": 2.779893635405267,
+                    "wall_hours": 2.7804289698440106,
+                    "decisions": 317623,
+                    "network_evaluations": 12704920,
+                    "network_evaluations_with_root": 13022543
+                  },
+                  "104": {
+                    "cpu_hours": 2.8457630099347426,
+                    "wall_hours": 2.8464455339367993,
+                    "decisions": 321555,
+                    "network_evaluations": 12862200,
+                    "network_evaluations_with_root": 13183755
+                  },
+                  "105": {
+                    "cpu_hours": 2.807691468229852,
+                    "wall_hours": 2.808386194248082,
+                    "decisions": 320641,
+                    "network_evaluations": 12825640,
+                    "network_evaluations_with_root": 13146281
+                  },
+                  "106": {
+                    "cpu_hours": 2.810268731524762,
+                    "wall_hours": 2.8109052072785996,
+                    "decisions": 319913,
+                    "network_evaluations": 12796520,
+                    "network_evaluations_with_root": 13116433
+                  },
+                  "107": {
+                    "cpu_hours": 2.7420722207453267,
+                    "wall_hours": 2.7424931916809343,
+                    "decisions": 320733,
+                    "network_evaluations": 12829320,
+                    "network_evaluations_with_root": 13150053
+                  }
+                },
+                "median": {
+                  "cpu_hours": 2.808980099877307,
+                  "wall_hours": 2.809645700763341,
+                  "decisions": 320277.0,
+                  "network_evaluations": 12811080.0,
+                  "network_evaluations_with_root": 13131357.0
+                },
+                "exact_teacher_median": null
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 594.4319421141562,
+                    "ci_lo": 567.5080723689736,
+                    "ci_hi": 625.4468812646448,
+                    "step": 300036
+                  },
+                  "101": {
+                    "rating": 541.2852369740634,
+                    "ci_lo": 518.0675853459725,
+                    "ci_hi": 568.0189534233856,
+                    "step": 300279
+                  },
+                  "102": {
+                    "rating": 608.26183095243,
+                    "ci_lo": 588.0430780873536,
+                    "ci_hi": 634.734447785946,
+                    "step": 300104
+                  },
+                  "103": {
+                    "rating": 575.4977393378628,
+                    "ci_lo": 549.5523165012607,
+                    "ci_hi": 602.0337326828,
+                    "step": 300047
+                  },
+                  "104": {
+                    "rating": 611.1573330591555,
+                    "ci_lo": 584.9272896823173,
+                    "ci_hi": 636.7435936072371,
+                    "step": 300186
+                  },
+                  "105": {
+                    "rating": 606.1856375449034,
+                    "ci_lo": 581.0647576099026,
+                    "ci_hi": 631.538599610236,
+                    "step": 300166
+                  },
+                  "106": {
+                    "rating": 567.1328026870094,
+                    "ci_lo": 549.5523165012607,
+                    "ci_hi": 598.2338899843965,
+                    "step": 300124
+                  },
+                  "107": {
+                    "rating": 591.4587121067707,
+                    "ci_lo": 563.8561986757878,
+                    "ci_hi": 612.3943232651751,
+                    "step": 300099
+                  }
+                },
+                "median": 592.9453271104635
+              },
+              "play_time": {
+                "network": "seed 105: exported from the representative chain's final checkpoints (the registry does not hold this arm)",
+                "parameters": 312714,
+                "multiply_adds_per_move": 311296,
+                "operators": {
+                  "Gemm": 4,
+                  "Relu": 3
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 66522,
+                  "below_limit": 116287,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.01786,
+                  "p95_ms": 0.01811205,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.015629,
+                  "p95_ms": 0.01610235,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                },
+                "with_training_search": {
+                  "simulations": 40,
+                  "network_forward_passes": 40,
+                  "multiply_adds_per_forward_pass": 377088,
+                  "multiply_adds_per_move": 15083520,
+                  "formula": "sims x one forward pass of the policy+value network",
+                  "root_evaluation_not_counted": 1
+                }
+              }
+            },
+            "tiger": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 2.679396490417597,
+                    "wall_hours": 2.6800041772815786,
+                    "decisions": 300036,
+                    "network_evaluations": 12001440,
+                    "network_evaluations_with_root": 12301476
+                  },
+                  "101": {
+                    "cpu_hours": 2.625644893868194,
+                    "wall_hours": 2.626285936931847,
+                    "decisions": 300279,
+                    "network_evaluations": 12011160,
+                    "network_evaluations_with_root": 12311439
+                  },
+                  "102": {
+                    "cpu_hours": 2.6633435578127416,
+                    "wall_hours": 2.6639314901785474,
+                    "decisions": 300104,
+                    "network_evaluations": 12004160,
+                    "network_evaluations_with_root": 12304264
+                  },
+                  "103": {
+                    "cpu_hours": 2.626065321536678,
+                    "wall_hours": 2.6265710326858756,
+                    "decisions": 300047,
+                    "network_evaluations": 12001880,
+                    "network_evaluations_with_root": 12301927
+                  },
+                  "104": {
+                    "cpu_hours": 2.6566472762055344,
+                    "wall_hours": 2.6572844429424265,
+                    "decisions": 300186,
+                    "network_evaluations": 12007440,
+                    "network_evaluations_with_root": 12307626
+                  },
+                  "105": {
+                    "cpu_hours": 2.62840222321126,
+                    "wall_hours": 2.629052586483543,
+                    "decisions": 300166,
+                    "network_evaluations": 12006640,
+                    "network_evaluations_with_root": 12306806
+                  },
+                  "106": {
+                    "cpu_hours": 2.636432695076904,
+                    "wall_hours": 2.6370298000684014,
+                    "decisions": 300124,
+                    "network_evaluations": 12004960,
+                    "network_evaluations_with_root": 12305084
+                  },
+                  "107": {
+                    "cpu_hours": 2.5656640613016175,
+                    "wall_hours": 2.5660579495413836,
+                    "decisions": 300099,
+                    "network_evaluations": 12003960,
+                    "network_evaluations_with_root": 12304059
+                  }
+                },
+                "median": {
+                  "cpu_hours": 2.632417459144082,
+                  "wall_hours": 2.633041193275972,
+                  "decisions": 300114.0,
+                  "network_evaluations": 12004560.0,
+                  "network_evaluations_with_root": 12304674.0
+                },
+                "exact_teacher_median": null
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 547.0302568053079,
+                    "ci_lo": 527.4797068792542,
+                    "ci_hi": 565.279321931802,
+                    "step": 300036
+                  },
+                  "101": {
+                    "rating": 564.5639276069219,
+                    "ci_lo": 542.3339474825094,
+                    "ci_hi": 581.6043895347331,
+                    "step": 300279
+                  },
+                  "102": {
+                    "rating": 584.3762326829631,
+                    "ci_lo": 563.0791943709601,
+                    "ci_hi": 605.4655693740132,
+                    "step": 300104
+                  },
+                  "103": {
+                    "rating": 575.0106858079992,
+                    "ci_lo": 554.0468277007822,
+                    "ci_hi": 595.4420208041537,
+                    "step": 300047
+                  },
+                  "104": {
+                    "rating": 584.0298850240683,
+                    "ci_lo": 565.9070705080469,
+                    "ci_hi": 602.379034104103,
+                    "step": 300186
+                  },
+                  "105": {
+                    "rating": 562.4685784467509,
+                    "ci_lo": 546.3075046774727,
+                    "ci_hi": 580.9110380558108,
+                    "step": 300166
+                  },
+                  "106": {
+                    "rating": 595.0966607344548,
+                    "ci_lo": 574.2982665387025,
+                    "ci_hi": 613.0829713391486,
+                    "step": 300124
+                  },
+                  "107": {
+                    "rating": 579.8707054123621,
+                    "ci_lo": 563.1497734579827,
+                    "ci_hi": 598.2040494404567,
+                    "step": 300099
+                  }
+                },
+                "median": 577.4406956101807
+              },
+              "play_time": {
+                "network": "seed 105: exported from the representative chain's final checkpoints (the registry does not hold this arm)",
+                "parameters": 312714,
+                "multiply_adds_per_move": 311296,
+                "operators": {
+                  "Gemm": 4,
+                  "Relu": 3
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 66522,
+                  "below_limit": 116287,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.0177615,
+                  "p95_ms": 0.017973199999999998,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.0157125,
+                  "p95_ms": 0.01611065,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                },
+                "with_training_search": {
+                  "simulations": 40,
+                  "network_forward_passes": 40,
+                  "multiply_adds_per_forward_pass": 377088,
+                  "multiply_adds_per_move": 15083520,
+                  "formula": "sims x one forward pass of the policy+value network",
+                  "root_evaluation_not_counted": 1
+                }
+              }
+            }
+          },
+          "representative_seed": 105
+        },
+        "muzero": {
+          "status": "complete",
+          "problems": [],
+          "family": "search",
+          "seeds": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "chain": {
+            "split_basis": "searched-decisions",
+            "per_seed": {
+              "100": {
+                "cpu_hours": 23.399611213544446,
+                "wall_hours": 23.402492459813754,
+                "peak_rss_mib": 780.14453125,
+                "rl_updates": 61400,
+                "cpu_share": {
+                  "goat": 0.5325410881766055,
+                  "tiger": 0.46745891182339444
+                }
+              },
+              "101": {
+                "cpu_hours": 23.339309422139998,
+                "wall_hours": 23.34212489200963,
+                "peak_rss_mib": 779.17578125,
+                "rl_updates": 61075,
+                "cpu_share": {
+                  "goat": 0.5340782400491911,
+                  "tiger": 0.4659217599508088
+                }
+              },
+              "102": {
+                "cpu_hours": 23.615175790155273,
+                "wall_hours": 23.61826385551029,
+                "peak_rss_mib": 779.4140625,
+                "rl_updates": 62325,
+                "cpu_share": {
+                  "goat": 0.5353016588683032,
+                  "tiger": 0.4646983411316969
+                }
+              },
+              "103": {
+                "cpu_hours": 23.246280314273054,
+                "wall_hours": 23.2490459097094,
+                "peak_rss_mib": 780.43359375,
+                "rl_updates": 61250,
+                "cpu_share": {
+                  "goat": 0.5298403260864455,
+                  "tiger": 0.4701596739135545
+                }
+              },
+              "104": {
+                "cpu_hours": 24.97958843159278,
+                "wall_hours": 24.98274593459235,
+                "peak_rss_mib": 775.80078125,
+                "rl_updates": 65900,
+                "cpu_share": {
+                  "goat": 0.5343357330299959,
+                  "tiger": 0.46566426697000407
+                }
+              },
+              "105": {
+                "cpu_hours": 22.624885721195273,
+                "wall_hours": 22.627813916272586,
+                "peak_rss_mib": 778.7109375,
+                "rl_updates": 59150,
+                "cpu_share": {
+                  "goat": 0.5281967981306442,
+                  "tiger": 0.4718032018693558
+                }
+              },
+              "106": {
+                "cpu_hours": 24.198123964705278,
+                "wall_hours": 24.201130023267535,
+                "peak_rss_mib": 779.265625,
+                "rl_updates": 64700,
+                "cpu_share": {
+                  "goat": 0.538460355231645,
+                  "tiger": 0.46153964476835496
+                }
+              },
+              "107": {
+                "cpu_hours": 21.719254395386667,
+                "wall_hours": 21.721194543573592,
+                "peak_rss_mib": 767.35546875,
+                "rl_updates": 57525,
+                "cpu_share": {
+                  "goat": 0.5331374703171051,
+                  "tiger": 0.4668625296828949
+                }
+              }
+            },
+            "median": {
+              "cpu_hours": 23.369460317842222,
+              "wall_hours": 23.37230867591169,
+              "peak_rss_mib": 779.220703125
+            }
+          },
+          "work_per_decision": {
+            "network_evaluations": 40,
+            "root_evaluations": 1,
+            "meaning": "sims steps of the learned model (dynamics+prediction), plus one representation+prediction at the root",
+            "simulations": 40
+          },
+          "roles": {
+            "goat": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 12.46125441857046,
+                    "wall_hours": 12.462788800594025,
+                    "decisions": 341877,
+                    "network_evaluations": 13675080,
+                    "network_evaluations_with_root": 14016957
+                  },
+                  "101": {
+                    "cpu_hours": 12.465017300140035,
+                    "wall_hours": 12.46652098133292,
+                    "decisions": 343956,
+                    "network_evaluations": 13758240,
+                    "network_evaluations_with_root": 14102196
+                  },
+                  "102": {
+                    "cpu_hours": 12.641242774936709,
+                    "wall_hours": 12.642895821443943,
+                    "decisions": 345731,
+                    "network_evaluations": 13829240,
+                    "network_evaluations_with_root": 14174971
+                  },
+                  "103": {
+                    "cpu_hours": 12.316816742011355,
+                    "wall_hours": 12.318282065999172,
+                    "decisions": 338098,
+                    "network_evaluations": 13523920,
+                    "network_evaluations_with_root": 13862018
+                  },
+                  "104": {
+                    "cpu_hours": 13.347486695382734,
+                    "wall_hours": 13.349173862062555,
+                    "decisions": 344319,
+                    "network_evaluations": 13772760,
+                    "network_evaluations_with_root": 14117079
+                  },
+                  "105": {
+                    "cpu_hours": 11.950392196007073,
+                    "wall_hours": 11.951938859271213,
+                    "decisions": 335902,
+                    "network_evaluations": 13436080,
+                    "network_evaluations_with_root": 13771982
+                  },
+                  "106": {
+                    "cpu_hours": 13.029730425974586,
+                    "wall_hours": 13.031349069335867,
+                    "decisions": 350059,
+                    "network_evaluations": 14002360,
+                    "network_evaluations_with_root": 14352419
+                  },
+                  "107": {
+                    "cpu_hours": 11.579348345530114,
+                    "wall_hours": 11.58038271122653,
+                    "decisions": 342608,
+                    "network_evaluations": 13704320,
+                    "network_evaluations_with_root": 14046928
+                  }
+                },
+                "median": {
+                  "cpu_hours": 12.463135859355248,
+                  "wall_hours": 12.464654890963473,
+                  "decisions": 343282.0,
+                  "network_evaluations": 13731280.0,
+                  "network_evaluations_with_root": 14074562.0
+                },
+                "exact_teacher_median": null
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 76.00150650337501,
+                    "ci_lo": 36.98863594705891,
+                    "ci_hi": 112.94813546011312,
+                    "step": 300096
+                  },
+                  "101": {
+                    "rating": 127.99297660592204,
+                    "ci_lo": 91.06197614330128,
+                    "ci_hi": 156.92907720984684,
+                    "step": 300062
+                  },
+                  "102": {
+                    "rating": 151.2239139964041,
+                    "ci_lo": 112.9481354601131,
+                    "ci_hi": 192.36631647228032,
+                    "step": 300131
+                  },
+                  "103": {
+                    "rating": 138.76263322194035,
+                    "ci_lo": 103.65459616165512,
+                    "ci_hi": 165.26702060233242,
+                    "step": 300015
+                  },
+                  "104": {
+                    "rating": 156.88293113415298,
+                    "ci_lo": 123.9719906260439,
+                    "ci_hi": 197.72367160425574,
+                    "step": 300068
+                  },
+                  "105": {
+                    "rating": 182.57557628751442,
+                    "ci_lo": 139.68198057728702,
+                    "ci_hi": 215.92738655336746,
+                    "step": 300039
+                  },
+                  "106": {
+                    "rating": 195.00844602709645,
+                    "ci_lo": 160.4777123495576,
+                    "ci_hi": 228.4034027403872,
+                    "step": 300052
+                  },
+                  "107": {
+                    "rating": 142.62679109402657,
+                    "ci_lo": 95.05745546049788,
+                    "ci_hi": 181.84605850178062,
+                    "step": 300018
+                  }
+                },
+                "median": 146.92535254521533
+              },
+              "play_time": {
+                "network": "seed 103: exported from the representative chain's final checkpoints (the registry does not hold this arm)",
+                "parameters": 246922,
+                "multiply_adds_per_move": 245760,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 1,
+                  "ReduceMin": 1,
+                  "ReduceMax": 1,
+                  "Sub": 2,
+                  "Constant": 1,
+                  "Add": 1,
+                  "Div": 1
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 63649,
+                  "below_limit": 111283,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.015661500000000002,
+                  "p95_ms": 0.01591355,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.013388,
+                  "p95_ms": 0.0155595,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                },
+                "with_training_search": {
+                  "simulations": 40,
+                  "network_forward_passes": 41,
+                  "root_multiply_adds": 311552,
+                  "step_multiply_adds": 529920,
+                  "multiply_adds_per_move": 21508352,
+                  "formula": "representation+prediction once, plus sims x (dynamics+prediction); the dynamics input is counted dense (latent and the 650-way one-hot action)"
+                }
+              }
+            },
+            "tiger": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 10.938356794973984,
+                    "wall_hours": 10.93970365921973,
+                    "decisions": 300096,
+                    "network_evaluations": 12003840,
+                    "network_evaluations_with_root": 12303936
+                  },
+                  "101": {
+                    "cpu_hours": 10.874292121999964,
+                    "wall_hours": 10.87560391067671,
+                    "decisions": 300062,
+                    "network_evaluations": 12002480,
+                    "network_evaluations_with_root": 12302542
+                  },
+                  "102": {
+                    "cpu_hours": 10.973933015218565,
+                    "wall_hours": 10.975368034066348,
+                    "decisions": 300131,
+                    "network_evaluations": 12005240,
+                    "network_evaluations_with_root": 12305371
+                  },
+                  "103": {
+                    "cpu_hours": 10.9294635722617,
+                    "wall_hours": 10.930763843710231,
+                    "decisions": 300015,
+                    "network_evaluations": 12000600,
+                    "network_evaluations_with_root": 12300615
+                  },
+                  "104": {
+                    "cpu_hours": 11.632101736210045,
+                    "wall_hours": 11.633572072529796,
+                    "decisions": 300068,
+                    "network_evaluations": 12002720,
+                    "network_evaluations_with_root": 12302788
+                  },
+                  "105": {
+                    "cpu_hours": 10.6744935251882,
+                    "wall_hours": 10.675875057001374,
+                    "decisions": 300039,
+                    "network_evaluations": 12001560,
+                    "network_evaluations_with_root": 12301599
+                  },
+                  "106": {
+                    "cpu_hours": 11.16839353873069,
+                    "wall_hours": 11.169780953931667,
+                    "decisions": 300052,
+                    "network_evaluations": 12002080,
+                    "network_evaluations_with_root": 12302132
+                  },
+                  "107": {
+                    "cpu_hours": 10.13990604985655,
+                    "wall_hours": 10.14081183234706,
+                    "decisions": 300018,
+                    "network_evaluations": 12000720,
+                    "network_evaluations_with_root": 12300738
+                  }
+                },
+                "median": {
+                  "cpu_hours": 10.933910183617842,
+                  "wall_hours": 10.935233751464981,
+                  "decisions": 300057.0,
+                  "network_evaluations": 12002280.0,
+                  "network_evaluations_with_root": 12302337.0
+                },
+                "exact_teacher_median": null
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 450.75100134597625,
+                    "ci_lo": 433.89375460398077,
+                    "ci_hi": 467.6802915017949,
+                    "step": 300096
+                  },
+                  "101": {
+                    "rating": 444.13236917924354,
+                    "ci_lo": 425.4544822280921,
+                    "ci_hi": 464.201605533901,
+                    "step": 300062
+                  },
+                  "102": {
+                    "rating": 455.38861795749244,
+                    "ci_lo": 435.0626440300789,
+                    "ci_hi": 474.050850528644,
+                    "step": 300131
+                  },
+                  "103": {
+                    "rating": 460.3818265792636,
+                    "ci_lo": 445.28498435578047,
+                    "ci_hi": 480.4851422661479,
+                    "step": 300015
+                  },
+                  "104": {
+                    "rating": 472.54307341050793,
+                    "ci_lo": 451.1385377028419,
+                    "ci_hi": 491.6321065315534,
+                    "step": 300068
+                  },
+                  "105": {
+                    "rating": 456.92835949106103,
+                    "ci_lo": 437.05950829353867,
+                    "ci_hi": 475.19866974900367,
+                    "step": 300039
+                  },
+                  "106": {
+                    "rating": 448.03271318180526,
+                    "ci_lo": 431.8880136248001,
+                    "ci_hi": 469.15959494171403,
+                    "step": 300052
+                  },
+                  "107": {
+                    "rating": 435.0825502343168,
+                    "ci_lo": 419.04345256672366,
+                    "ci_hi": 455.4077885925481,
+                    "step": 300018
+                  }
+                },
+                "median": 453.0698096517343
+              },
+              "play_time": {
+                "network": "seed 103: exported from the representative chain's final checkpoints (the registry does not hold this arm)",
+                "parameters": 246922,
+                "multiply_adds_per_move": 245760,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 1,
+                  "ReduceMin": 1,
+                  "ReduceMax": 1,
+                  "Sub": 2,
+                  "Constant": 1,
+                  "Add": 1,
+                  "Div": 1
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 63649,
+                  "below_limit": 111283,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.014984500000000001,
+                  "p95_ms": 0.015540450000000008,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.0132215,
+                  "p95_ms": 0.013610200000000001,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                },
+                "with_training_search": {
+                  "simulations": 40,
+                  "network_forward_passes": 41,
+                  "root_multiply_adds": 311552,
+                  "step_multiply_adds": 529920,
+                  "multiply_adds_per_move": 21508352,
+                  "formula": "representation+prediction once, plus sims x (dynamics+prediction); the dynamics input is counted dense (latent and the 650-way one-hot action)"
+                }
+              }
+            }
+          },
+          "representative_seed": 103
+        }
+      }
+    },
+    "exact-guided": {
+      "status": "complete",
+      "problems": [],
+      "algorithms": {
+        "ppo": {
+          "status": "complete",
+          "problems": [],
+          "family": "model-free",
+          "seeds": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "chain": {
+            "split_basis": "phase-time",
+            "per_seed": {
+              "100": {
+                "cpu_hours": 2.3765104828383334,
+                "wall_hours": 2.376801385217243,
+                "peak_rss_mib": 2226.58984375,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.462169089844394,
+                  "tiger": 0.537830910155606
+                }
+              },
+              "101": {
+                "cpu_hours": 2.418229968242778,
+                "wall_hours": 2.4185277340809503,
+                "peak_rss_mib": 2232.10546875,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.46493593911171605,
+                  "tiger": 0.535064060888284
+                }
+              },
+              "102": {
+                "cpu_hours": 2.390672198441111,
+                "wall_hours": 2.391040224896537,
+                "peak_rss_mib": 2229.046875,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.46018220413322863,
+                  "tiger": 0.5398177958667714
+                }
+              },
+              "103": {
+                "cpu_hours": 2.3949462396969445,
+                "wall_hours": 2.3952477333943047,
+                "peak_rss_mib": 2226.98046875,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.4637077880203579,
+                  "tiger": 0.5362922119796422
+                }
+              },
+              "104": {
+                "cpu_hours": 2.378795610629722,
+                "wall_hours": 2.379309548272027,
+                "peak_rss_mib": 2222.01953125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.46659700046119773,
+                  "tiger": 0.5334029995388022
+                }
+              },
+              "105": {
+                "cpu_hours": 2.3643093441522223,
+                "wall_hours": 2.3646168531974157,
+                "peak_rss_mib": 2222.05859375,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.46564039785049816,
+                  "tiger": 0.5343596021495018
+                }
+              },
+              "106": {
+                "cpu_hours": 3.5328589610416667,
+                "wall_hours": 3.5467953058746127,
+                "peak_rss_mib": 2223.91015625,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.46639268891384833,
+                  "tiger": 0.5336073110861518
+                }
+              },
+              "107": {
+                "cpu_hours": 2.997966288678333,
+                "wall_hours": 3.0076190692186358,
+                "peak_rss_mib": 2227.76953125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.4706204022213436,
+                  "tiger": 0.5293795977786564
+                }
+              }
+            },
+            "median": {
+              "cpu_hours": 2.3928092190690275,
+              "wall_hours": 2.393143979145421,
+              "peak_rss_mib": 2226.78515625
+            }
+          },
+          "work_per_decision": {
+            "network_evaluations": 1,
+            "root_evaluations": 0,
+            "meaning": "one look at the board: the policy (and critic) forward pass for the learner's own decision",
+            "simulations": null
+          },
+          "roles": {
+            "goat": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 1.0983496868590539,
+                    "wall_hours": 1.0984841329467478,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1855.7694544464728,
+                      "auxiliary_cpu_seconds": 54.425341924989084,
+                      "candidate_states": 1003520,
+                      "informative_states": 873218,
+                      "transition_queries": 11780249,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "101": {
+                    "cpu_hours": 1.1243220212730514,
+                    "wall_hours": 1.1244604633126574,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1935.6024562610978,
+                      "auxiliary_cpu_seconds": 54.26019181905147,
+                      "candidate_states": 1003520,
+                      "informative_states": 877779,
+                      "transition_queries": 11810461,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "102": {
+                    "cpu_hours": 1.100144801638662,
+                    "wall_hours": 1.1003141608640992,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1886.1715604668823,
+                      "auxiliary_cpu_seconds": 54.44654072395769,
+                      "candidate_states": 1003520,
+                      "informative_states": 879460,
+                      "transition_queries": 11823868,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "103": {
+                    "cpu_hours": 1.110555223237544,
+                    "wall_hours": 1.110695028213049,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1890.7343249319306,
+                      "auxiliary_cpu_seconds": 54.32070009298014,
+                      "candidate_states": 1003520,
+                      "informative_states": 874331,
+                      "transition_queries": 11744678,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "104": {
+                    "cpu_hours": 1.1099388966300916,
+                    "wall_hours": 1.1101786983924151,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1891.789896117022,
+                      "auxiliary_cpu_seconds": 54.6732748129623,
+                      "candidate_states": 1003520,
+                      "informative_states": 878383,
+                      "transition_queries": 11790078,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "105": {
+                    "cpu_hours": 1.100917943652691,
+                    "wall_hours": 1.1010611322868376,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1866.252695488131,
+                      "auxiliary_cpu_seconds": 54.35402242104759,
+                      "candidate_states": 1003520,
+                      "informative_states": 872995,
+                      "transition_queries": 11770941,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "106": {
+                    "cpu_hours": 1.6476995903936076,
+                    "wall_hours": 1.6541993997338758,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 2724.6486500820924,
+                      "auxiliary_cpu_seconds": 82.6015925318857,
+                      "candidate_states": 1003520,
+                      "informative_states": 875255,
+                      "transition_queries": 11822011,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "107": {
+                    "cpu_hours": 1.4109041006238259,
+                    "wall_hours": 1.4154468960842574,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 2391.3187252407574,
+                      "auxiliary_cpu_seconds": 69.45572201302681,
+                      "candidate_states": 1003520,
+                      "informative_states": 876966,
+                      "transition_queries": 11765402,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  }
+                },
+                "median": {
+                  "cpu_hours": 1.1102470599338177,
+                  "wall_hours": 1.110436863302732,
+                  "decisions": 2000000.0,
+                  "network_evaluations": 2000000.0,
+                  "network_evaluations_with_root": 2000000.0
+                },
+                "exact_teacher_median": {
+                  "oracle_cpu_seconds": 1891.2621105244762,
+                  "auxiliary_cpu_seconds": 54.43594132447339,
+                  "candidate_states": 1003520.0,
+                  "informative_states": 876110.5,
+                  "transition_queries": 11785163.5,
+                  "auxiliary_examples": 2007040.0,
+                  "auxiliary_updates": 15680.0
+                }
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 764.3815021492674,
+                    "ci_lo": 739.6425857894317,
+                    "ci_hi": 790.1904902698607,
+                    "step": 2000000
+                  },
+                  "101": {
+                    "rating": 742.5535317901613,
+                    "ci_lo": 725.0130733258285,
+                    "ci_hi": 760.9147577521494,
+                    "step": 2000000
+                  },
+                  "102": {
+                    "rating": 767.8767976976956,
+                    "ci_lo": 748.5506040547679,
+                    "ci_hi": 791.5749375036033,
+                    "step": 2000000
+                  },
+                  "103": {
+                    "rating": 739.3590654343006,
+                    "ci_lo": 716.0125687016473,
+                    "ci_hi": 766.2507454142338,
+                    "step": 2000000
+                  },
+                  "104": {
+                    "rating": 738.2926076172506,
+                    "ci_lo": 714.9437695768846,
+                    "ci_hi": 763.6816918168568,
+                    "step": 2000000
+                  },
+                  "105": {
+                    "rating": 705.4942045530443,
+                    "ci_lo": 682.0927837308602,
+                    "ci_hi": 731.5716730848279,
+                    "step": 2000000
+                  },
+                  "106": {
+                    "rating": 701.8295352722971,
+                    "ci_lo": 681.7751630553755,
+                    "ci_hi": 731.1965471809362,
+                    "step": 2000000
+                  },
+                  "107": {
+                    "rating": 748.5682996882891,
+                    "ci_lo": 729.7299237785192,
+                    "ci_hi": 774.9190485156308,
+                    "step": 2000000
+                  }
+                },
+                "median": 740.956298612231
+              },
+              "play_time": {
+                "network": "seed 104: published (public/models, matches the registry's checksums)",
+                "parameters": 107402,
+                "multiply_adds_per_move": 106496,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 2
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 0,
+                  "below_limit": 0,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.0078335,
+                  "p95_ms": 0.0080151,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.0078685,
+                  "p95_ms": 0.008020099999999999,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                }
+              }
+            },
+            "tiger": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 1.2781607959792798,
+                    "wall_hours": 1.2783172522704946,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1096.5426354068788,
+                      "auxiliary_cpu_seconds": 55.564398730992906,
+                      "candidate_states": 1003520,
+                      "informative_states": 773811,
+                      "transition_queries": 10090140,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "101": {
+                    "cpu_hours": 1.2939079469697268,
+                    "wall_hours": 1.294067270768293,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1101.4521931960157,
+                      "auxiliary_cpu_seconds": 55.45329926101385,
+                      "candidate_states": 1003520,
+                      "informative_states": 785893,
+                      "transition_queries": 10138524,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "102": {
+                    "cpu_hours": 1.290527396802449,
+                    "wall_hours": 1.2907260640324378,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1108.6450330634802,
+                      "auxiliary_cpu_seconds": 55.28058437104018,
+                      "candidate_states": 1003520,
+                      "informative_states": 785010,
+                      "transition_queries": 10193000,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "103": {
+                    "cpu_hours": 1.2843910164594008,
+                    "wall_hours": 1.284552705181256,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1089.4477650055974,
+                      "auxiliary_cpu_seconds": 56.73321324903371,
+                      "candidate_states": 1003520,
+                      "informative_states": 779561,
+                      "transition_queries": 10144769,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "104": {
+                    "cpu_hours": 1.2688567139996305,
+                    "wall_hours": 1.2691308498796119,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1109.0561813446502,
+                      "auxiliary_cpu_seconds": 56.25360534498071,
+                      "candidate_states": 1003520,
+                      "informative_states": 785643,
+                      "transition_queries": 10174678,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "105": {
+                    "cpu_hours": 1.263391400499531,
+                    "wall_hours": 1.2635557209105779,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1082.5387156386928,
+                      "auxiliary_cpu_seconds": 54.98776757302856,
+                      "candidate_states": 1003520,
+                      "informative_states": 789298,
+                      "transition_queries": 10155060,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "106": {
+                    "cpu_hours": 1.8851593706480596,
+                    "wall_hours": 1.8925959061407371,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1568.104370429092,
+                      "auxiliary_cpu_seconds": 84.47639705400636,
+                      "candidate_states": 1003520,
+                      "informative_states": 780302,
+                      "transition_queries": 10129688,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "107": {
+                    "cpu_hours": 1.587062188054507,
+                    "wall_hours": 1.592172173134378,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1333.0423198293706,
+                      "auxiliary_cpu_seconds": 69.80796892600276,
+                      "candidate_states": 1003520,
+                      "informative_states": 782616,
+                      "transition_queries": 10107352,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  }
+                },
+                "median": {
+                  "cpu_hours": 1.287459206630925,
+                  "wall_hours": 1.2876393846068468,
+                  "decisions": 2000000.0,
+                  "network_evaluations": 2000000.0,
+                  "network_evaluations_with_root": 2000000.0
+                },
+                "exact_teacher_median": {
+                  "oracle_cpu_seconds": 1105.048613129748,
+                  "auxiliary_cpu_seconds": 55.90900203798681,
+                  "candidate_states": 1003520.0,
+                  "informative_states": 783813.0,
+                  "transition_queries": 10141646.5,
+                  "auxiliary_examples": 2007040.0,
+                  "auxiliary_updates": 15680.0
+                }
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 629.2286513658607,
+                    "ci_lo": 612.6522357302131,
+                    "ci_hi": 648.3466181500722,
+                    "step": 2000000
+                  },
+                  "101": {
+                    "rating": 647.8784154133201,
+                    "ci_lo": 628.797828107646,
+                    "ci_hi": 672.9553165265432,
+                    "step": 2000000
+                  },
+                  "102": {
+                    "rating": 626.8153696634206,
+                    "ci_lo": 604.7069276425091,
+                    "ci_hi": 645.4736503405915,
+                    "step": 2000000
+                  },
+                  "103": {
+                    "rating": 614.4096495916767,
+                    "ci_lo": 593.3001632188083,
+                    "ci_hi": 632.3497016397296,
+                    "step": 2000000
+                  },
+                  "104": {
+                    "rating": 640.6168916783255,
+                    "ci_lo": 618.4583408783498,
+                    "ci_hi": 656.5963760497533,
+                    "step": 2000000
+                  },
+                  "105": {
+                    "rating": 642.690222811464,
+                    "ci_lo": 625.3849401695345,
+                    "ci_hi": 660.4007117736569,
+                    "step": 2000000
+                  },
+                  "106": {
+                    "rating": 645.802247808036,
+                    "ci_lo": 623.9719135049185,
+                    "ci_hi": 667.6972101073547,
+                    "step": 2000000
+                  },
+                  "107": {
+                    "rating": 623.3687144190673,
+                    "ci_lo": 600.9647024854264,
+                    "ci_hi": 642.7422024751206,
+                    "step": 2000000
+                  }
+                },
+                "median": 634.9227715220932
+              },
+              "play_time": {
+                "network": "seed 104: published (public/models, matches the registry's checksums)",
+                "parameters": 107402,
+                "multiply_adds_per_move": 106496,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 2
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 0,
+                  "below_limit": 0,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.0079115,
+                  "p95_ms": 0.0080661,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.007928,
+                  "p95_ms": 0.00803505,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                }
+              }
+            }
+          },
+          "representative_seed": 104
+        },
+        "a2c": {
+          "status": "complete",
+          "problems": [],
+          "family": "model-free",
+          "seeds": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "chain": {
+            "split_basis": "phase-time",
+            "per_seed": {
+              "100": {
+                "cpu_hours": 2.240583909736389,
+                "wall_hours": 2.24092649380366,
+                "peak_rss_mib": 2221.2890625,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.47133541604681145,
+                  "tiger": 0.5286645839531886
+                }
+              },
+              "101": {
+                "cpu_hours": 2.2094756701711114,
+                "wall_hours": 2.209739647242758,
+                "peak_rss_mib": 2224.859375,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.4722842792755983,
+                  "tiger": 0.5277157207244018
+                }
+              },
+              "102": {
+                "cpu_hours": 2.2150930754983333,
+                "wall_hours": 2.215332919690344,
+                "peak_rss_mib": 2228.078125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.4729805649677838,
+                  "tiger": 0.5270194350322162
+                }
+              },
+              "103": {
+                "cpu_hours": 2.2518116185438886,
+                "wall_hours": 2.2520860422319835,
+                "peak_rss_mib": 2219.69921875,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.47401065059414627,
+                  "tiger": 0.5259893494058538
+                }
+              },
+              "104": {
+                "cpu_hours": 2.2594630902055557,
+                "wall_hours": 2.259765231874254,
+                "peak_rss_mib": 2230.953125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.47826359554871506,
+                  "tiger": 0.521736404451285
+                }
+              },
+              "105": {
+                "cpu_hours": 2.2104028196941665,
+                "wall_hours": 2.210707379248407,
+                "peak_rss_mib": 2223.6328125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.471347768882097,
+                  "tiger": 0.5286522311179029
+                }
+              },
+              "106": {
+                "cpu_hours": 3.3675556226555554,
+                "wall_hours": 3.3813811116086114,
+                "peak_rss_mib": 2222.3359375,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.46399022026583675,
+                  "tiger": 0.5360097797341633
+                }
+              },
+              "107": {
+                "cpu_hours": 2.831923079157778,
+                "wall_hours": 2.840999133454429,
+                "peak_rss_mib": 2223.36328125,
+                "rl_updates": null,
+                "cpu_share": {
+                  "goat": 0.48003469421081923,
+                  "tiger": 0.5199653057891808
+                }
+              }
+            },
+            "median": {
+              "cpu_hours": 2.2461977641401387,
+              "wall_hours": 2.246506268017822,
+              "peak_rss_mib": 2223.498046875
+            }
+          },
+          "work_per_decision": {
+            "network_evaluations": 1,
+            "root_evaluations": 0,
+            "meaning": "one look at the board: the policy (and critic) forward pass for the learner's own decision",
+            "simulations": null
+          },
+          "roles": {
+            "goat": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 1.0560665492833925,
+                    "wall_hours": 1.0562280212872706,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1864.7665736693384,
+                      "auxiliary_cpu_seconds": 55.49578522898781,
+                      "candidate_states": 1003520,
+                      "informative_states": 871752,
+                      "transition_queries": 11847527,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "101": {
+                    "cpu_hours": 1.0435006244637328,
+                    "wall_hours": 1.0436252966847608,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1836.2565938437938,
+                      "auxiliary_cpu_seconds": 55.656208198966354,
+                      "candidate_states": 1003520,
+                      "informative_states": 871783,
+                      "transition_queries": 11830865,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "102": {
+                    "cpu_hours": 1.0476959743054275,
+                    "wall_hours": 1.047809415946869,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1826.0711976550924,
+                      "auxiliary_cpu_seconds": 55.650103687974976,
+                      "candidate_states": 1003520,
+                      "informative_states": 870749,
+                      "transition_queries": 11842657,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "103": {
+                    "cpu_hours": 1.067382690321446,
+                    "wall_hours": 1.0675127700723785,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1892.4747478300847,
+                      "auxiliary_cpu_seconds": 55.3375250590076,
+                      "candidate_states": 1003520,
+                      "informative_states": 872936,
+                      "transition_queries": 11849637,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "104": {
+                    "cpu_hours": 1.0806189415313199,
+                    "wall_hours": 1.0807634448921566,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1910.4515384657402,
+                      "auxiliary_cpu_seconds": 55.22906631102479,
+                      "candidate_states": 1003520,
+                      "informative_states": 873711,
+                      "transition_queries": 11822531,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "105": {
+                    "cpu_hours": 1.0418684373935414,
+                    "wall_hours": 1.0420119908599244,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1822.0602056827015,
+                      "auxiliary_cpu_seconds": 56.00783352101443,
+                      "candidate_states": 1003520,
+                      "informative_states": 872200,
+                      "transition_queries": 11817688,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "106": {
+                    "cpu_hours": 1.5625128751134083,
+                    "wall_hours": 1.5689277667780195,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 2679.635765607265,
+                      "auxiliary_cpu_seconds": 84.8903330059003,
+                      "candidate_states": 1003520,
+                      "informative_states": 873010,
+                      "transition_queries": 11837477,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "107": {
+                    "cpu_hours": 1.3594213293320656,
+                    "wall_hours": 1.3637781502809991,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 2416.9636569981312,
+                      "auxiliary_cpu_seconds": 67.83154144305153,
+                      "candidate_states": 1003520,
+                      "informative_states": 871359,
+                      "transition_queries": 11860296,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  }
+                },
+                "median": {
+                  "cpu_hours": 1.0617246198024193,
+                  "wall_hours": 1.0618703956798246,
+                  "decisions": 2000000.0,
+                  "network_evaluations": 2000000.0,
+                  "network_evaluations_with_root": 2000000.0
+                },
+                "exact_teacher_median": {
+                  "oracle_cpu_seconds": 1878.6206607497115,
+                  "auxiliary_cpu_seconds": 55.653155943470665,
+                  "candidate_states": 1003520.0,
+                  "informative_states": 871991.5,
+                  "transition_queries": 11840067.0,
+                  "auxiliary_examples": 2007040.0,
+                  "auxiliary_updates": 15680.0
+                }
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 817.0469820728263,
+                    "ci_lo": 795.6216201914277,
+                    "ci_hi": 838.1244554039505,
+                    "step": 2000000
+                  },
+                  "101": {
+                    "rating": 829.1075473267477,
+                    "ci_lo": 809.0326070644306,
+                    "ci_hi": 855.3727409237413,
+                    "step": 2000000
+                  },
+                  "102": {
+                    "rating": 823.2493092123441,
+                    "ci_lo": 799.4396553563926,
+                    "ci_hi": 851.217770019627,
+                    "step": 2000000
+                  },
+                  "103": {
+                    "rating": 811.8771651305556,
+                    "ci_lo": 792.198025096227,
+                    "ci_hi": 833.950980789146,
+                    "step": 2000000
+                  },
+                  "104": {
+                    "rating": 816.3577704970911,
+                    "ci_lo": 797.66043893788,
+                    "ci_hi": 840.8852227783993,
+                    "step": 2000000
+                  },
+                  "105": {
+                    "rating": 804.9799650911929,
+                    "ci_lo": 782.4264934393165,
+                    "ci_hi": 828.7628963085057,
+                    "step": 2000000
+                  },
+                  "106": {
+                    "rating": 766.8288541658075,
+                    "ci_lo": 740.0158944401804,
+                    "ci_hi": 792.5612702704191,
+                    "step": 2000000
+                  },
+                  "107": {
+                    "rating": 790.1215350608255,
+                    "ci_lo": 766.0772142374968,
+                    "ci_hi": 809.1362251078011,
+                    "step": 2000000
+                  }
+                },
+                "median": 814.1174678138234
+              },
+              "play_time": {
+                "network": "seed 104: published (public/models, matches the registry's checksums)",
+                "parameters": 107402,
+                "multiply_adds_per_move": 106496,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 2
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 0,
+                  "below_limit": 0,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.007871,
+                  "p95_ms": 0.007977099999999999,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.007819,
+                  "p95_ms": 0.00791005,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                }
+              }
+            },
+            "tiger": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 1.1845173604529966,
+                    "wall_hours": 1.1846984725163894,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1087.0622382306212,
+                      "auxiliary_cpu_seconds": 56.63757089601798,
+                      "candidate_states": 1003520,
+                      "informative_states": 784972,
+                      "transition_queries": 10498090,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "101": {
+                    "cpu_hours": 1.1659750457073785,
+                    "wall_hours": 1.1661143505579972,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1077.458739921186,
+                      "auxiliary_cpu_seconds": 56.64610729294829,
+                      "candidate_states": 1003520,
+                      "informative_states": 781716,
+                      "transition_queries": 10502040,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "102": {
+                    "cpu_hours": 1.1673971011929056,
+                    "wall_hours": 1.1675235037434752,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1072.6229917690546,
+                      "auxiliary_cpu_seconds": 55.598820102939015,
+                      "candidate_states": 1003520,
+                      "informative_states": 787898,
+                      "transition_queries": 10575715,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "103": {
+                    "cpu_hours": 1.1844289282224425,
+                    "wall_hours": 1.184573272159605,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1086.8483887144798,
+                      "auxiliary_cpu_seconds": 57.099135718990055,
+                      "candidate_states": 1003520,
+                      "informative_states": 782887,
+                      "transition_queries": 10518955,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "104": {
+                    "cpu_hours": 1.178844148674236,
+                    "wall_hours": 1.1790017869820975,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1094.5685984411957,
+                      "auxiliary_cpu_seconds": 56.66826345499965,
+                      "candidate_states": 1003520,
+                      "informative_states": 783893,
+                      "transition_queries": 10558055,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "105": {
+                    "cpu_hours": 1.168534382300625,
+                    "wall_hours": 1.1686953883884825,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1079.7904390775996,
+                      "auxiliary_cpu_seconds": 57.12622901803624,
+                      "candidate_states": 1003520,
+                      "informative_states": 785547,
+                      "transition_queries": 10471040,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "106": {
+                    "cpu_hours": 1.8050427475421473,
+                    "wall_hours": 1.8124533448305917,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1598.0550746023307,
+                      "auxiliary_cpu_seconds": 87.5678726209858,
+                      "candidate_states": 1003520,
+                      "informative_states": 785986,
+                      "transition_queries": 10483844,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  },
+                  "107": {
+                    "cpu_hours": 1.4725017498257125,
+                    "wall_hours": 1.4772209831734295,
+                    "decisions": 2000000,
+                    "network_evaluations": 2000000,
+                    "network_evaluations_with_root": 2000000,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 1337.4641605696313,
+                      "auxiliary_cpu_seconds": 68.70138532903505,
+                      "candidate_states": 1003520,
+                      "informative_states": 783949,
+                      "transition_queries": 10518386,
+                      "auxiliary_examples": 2007040,
+                      "auxiliary_updates": 15680
+                    }
+                  }
+                },
+                "median": {
+                  "cpu_hours": 1.1816365384483394,
+                  "wall_hours": 1.181787529570851,
+                  "decisions": 2000000.0,
+                  "network_evaluations": 2000000.0,
+                  "network_evaluations_with_root": 2000000.0
+                },
+                "exact_teacher_median": {
+                  "oracle_cpu_seconds": 1086.9553134725506,
+                  "auxiliary_cpu_seconds": 56.88369958699485,
+                  "candidate_states": 1003520.0,
+                  "informative_states": 784460.5,
+                  "transition_queries": 10510213.0,
+                  "auxiliary_examples": 2007040.0,
+                  "auxiliary_updates": 15680.0
+                }
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 682.744606542931,
+                    "ci_lo": 660.9922117341956,
+                    "ci_hi": 701.168210907977,
+                    "step": 2000000
+                  },
+                  "101": {
+                    "rating": 672.5703718507002,
+                    "ci_lo": 654.0804527286247,
+                    "ci_hi": 690.8797935608836,
+                    "step": 2000000
+                  },
+                  "102": {
+                    "rating": 676.7728417355775,
+                    "ci_lo": 649.8869133636762,
+                    "ci_hi": 696.9290227785501,
+                    "step": 2000000
+                  },
+                  "103": {
+                    "rating": 668.3776350632288,
+                    "ci_lo": 650.2849524493379,
+                    "ci_hi": 690.5437083540578,
+                    "step": 2000000
+                  },
+                  "104": {
+                    "rating": 665.238985150279,
+                    "ci_lo": 646.4941655617106,
+                    "ci_hi": 683.5557917503095,
+                    "step": 2000000
+                  },
+                  "105": {
+                    "rating": 682.0408690447266,
+                    "ci_lo": 658.6105939585385,
+                    "ci_hi": 706.9287838838464,
+                    "step": 2000000
+                  },
+                  "106": {
+                    "rating": 665.238985150279,
+                    "ci_lo": 647.8784154133201,
+                    "ci_hi": 686.3756647703235,
+                    "step": 2000000
+                  },
+                  "107": {
+                    "rating": 681.6891214216462,
+                    "ci_lo": 662.0187031477078,
+                    "ci_hi": 700.8653832236364,
+                    "step": 2000000
+                  }
+                },
+                "median": 674.6716067931388
+              },
+              "play_time": {
+                "network": "seed 104: published (public/models, matches the registry's checksums)",
+                "parameters": 107402,
+                "multiply_adds_per_move": 106496,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 2
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 0,
+                  "below_limit": 0,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.007882,
+                  "p95_ms": 0.008013,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.007885,
+                  "p95_ms": 0.007992200000000001,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                }
+              }
+            }
+          },
+          "representative_seed": 104
+        },
+        "alphazero": {
+          "status": "complete",
+          "problems": [],
+          "family": "search",
+          "seeds": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "chain": {
+            "split_basis": "searched-decisions",
+            "per_seed": {
+              "100": {
+                "cpu_hours": 6.658508111058889,
+                "wall_hours": 6.667975780566533,
+                "peak_rss_mib": 2622.50390625,
+                "rl_updates": 44425,
+                "cpu_share": {
+                  "goat": 0.5276892596421822,
+                  "tiger": 0.47231074035781784
+                }
+              },
+              "101": {
+                "cpu_hours": 6.225304466200833,
+                "wall_hours": 6.233011323081122,
+                "peak_rss_mib": 2624.0390625,
+                "rl_updates": 40750,
+                "cpu_share": {
+                  "goat": 0.5228975654891835,
+                  "tiger": 0.4771024345108164
+                }
+              },
+              "102": {
+                "cpu_hours": 6.381094923506667,
+                "wall_hours": 6.389455529914962,
+                "peak_rss_mib": 2625.234375,
+                "rl_updates": 41975,
+                "cpu_share": {
+                  "goat": 0.5233739853538377,
+                  "tiger": 0.4766260146461623
+                }
+              },
+              "103": {
+                "cpu_hours": 6.393035643352223,
+                "wall_hours": 6.400969216558669,
+                "peak_rss_mib": 2622.80078125,
+                "rl_updates": 41875,
+                "cpu_share": {
+                  "goat": 0.5231267697842412,
+                  "tiger": 0.4768732302157587
+                }
+              },
+              "104": {
+                "cpu_hours": 6.892625625015833,
+                "wall_hours": 6.906890662577418,
+                "peak_rss_mib": 2627.22265625,
+                "rl_updates": 44525,
+                "cpu_share": {
+                  "goat": 0.5283265531876112,
+                  "tiger": 0.4716734468123887
+                }
+              },
+              "105": {
+                "cpu_hours": 6.670769231840556,
+                "wall_hours": 6.6846008537213,
+                "peak_rss_mib": 2613.4765625,
+                "rl_updates": 41125,
+                "cpu_share": {
+                  "goat": 0.5225537059277346,
+                  "tiger": 0.4774462940722654
+                }
+              },
+              "106": {
+                "cpu_hours": 6.624759769414444,
+                "wall_hours": 6.6386709898047975,
+                "peak_rss_mib": 2624.6328125,
+                "rl_updates": 41050,
+                "cpu_share": {
+                  "goat": 0.523652761618448,
+                  "tiger": 0.4763472383815521
+                }
+              },
+              "107": {
+                "cpu_hours": 6.09174311503,
+                "wall_hours": 6.099739073514939,
+                "peak_rss_mib": 2623.52734375,
+                "rl_updates": 41225,
+                "cpu_share": {
+                  "goat": 0.5234490862033376,
+                  "tiger": 0.47655091379666237
+                }
+              }
+            },
+            "median": {
+              "cpu_hours": 6.508897706383333,
+              "wall_hours": 6.519820103181733,
+              "peak_rss_mib": 2623.783203125
+            }
+          },
+          "work_per_decision": {
+            "network_evaluations": 40,
+            "root_evaluations": 1,
+            "meaning": "sims network evaluations through search on the real board, plus one at the root",
+            "simulations": 40
+          },
+          "roles": {
+            "goat": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 3.5136232154461298,
+                    "wall_hours": 3.5186192029591554,
+                    "decisions": 335327,
+                    "network_evaluations": 13413080,
+                    "network_evaluations_with_root": 13748407,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 100.73580260690959,
+                      "auxiliary_cpu_seconds": 113.53457186102935,
+                      "candidate_states": 150016,
+                      "informative_states": 135475,
+                      "transition_queries": 1874015,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "101": {
+                    "cpu_hours": 3.255196549805357,
+                    "wall_hours": 3.2592264465056338,
+                    "decisions": 328901,
+                    "network_evaluations": 13156040,
+                    "network_evaluations_with_root": 13484941,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 93.29158790372364,
+                      "auxiliary_cpu_seconds": 114.03413441198498,
+                      "candidate_states": 150016,
+                      "informative_states": 137247,
+                      "transition_queries": 1809020,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "102": {
+                    "cpu_hours": 3.339699081036827,
+                    "wall_hours": 3.3440748049327107,
+                    "decisions": 329544,
+                    "network_evaluations": 13181760,
+                    "network_evaluations_with_root": 13511304,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 94.8609054426538,
+                      "auxiliary_cpu_seconds": 114.77511524393505,
+                      "candidate_states": 150016,
+                      "informative_states": 137065,
+                      "transition_queries": 1803375,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "103": {
+                    "cpu_hours": 3.3443680852223667,
+                    "wall_hours": 3.3485183497467017,
+                    "decisions": 329211,
+                    "network_evaluations": 13168440,
+                    "network_evaluations_with_root": 13497651,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 95.13441680400308,
+                      "auxiliary_cpu_seconds": 118.12500116291855,
+                      "candidate_states": 150016,
+                      "informative_states": 137543,
+                      "transition_queries": 1806430,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "104": {
+                    "cpu_hours": 3.6415571388772197,
+                    "wall_hours": 3.6490937370032235,
+                    "decisions": 336236,
+                    "network_evaluations": 13449440,
+                    "network_evaluations_with_root": 13785676,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 122.30830784019389,
+                      "auxiliary_cpu_seconds": 123.26335378301812,
+                      "candidate_states": 150016,
+                      "informative_states": 135782,
+                      "transition_queries": 1865386,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "105": {
+                    "cpu_hours": 3.48583518348699,
+                    "wall_hours": 3.493062948759764,
+                    "decisions": 328506,
+                    "network_evaluations": 13140240,
+                    "network_evaluations_with_root": 13468746,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 112.90991161676672,
+                      "auxiliary_cpu_seconds": 121.83480510006832,
+                      "candidate_states": 150016,
+                      "informative_states": 136556,
+                      "transition_queries": 1800007,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "106": {
+                    "cpu_hours": 3.4690737483126663,
+                    "wall_hours": 3.4763583972875574,
+                    "decisions": 329907,
+                    "network_evaluations": 13196280,
+                    "network_evaluations_with_root": 13526187,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 107.63359628800536,
+                      "auxiliary_cpu_seconds": 120.9271055549065,
+                      "candidate_states": 150016,
+                      "informative_states": 137766,
+                      "transition_queries": 1809012,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "107": {
+                    "cpu_hours": 3.1887173669479267,
+                    "wall_hours": 3.1929028441101877,
+                    "decisions": 329663,
+                    "network_evaluations": 13186520,
+                    "network_evaluations_with_root": 13516183,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 97.14314610014557,
+                      "auxiliary_cpu_seconds": 110.96270759901046,
+                      "candidate_states": 150016,
+                      "informative_states": 137109,
+                      "transition_queries": 1792174,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  }
+                },
+                "median": {
+                  "cpu_hours": 3.4067209167675165,
+                  "wall_hours": 3.4124383735171295,
+                  "decisions": 329603.5,
+                  "network_evaluations": 13184140.0,
+                  "network_evaluations_with_root": 13513743.5
+                },
+                "exact_teacher_median": {
+                  "oracle_cpu_seconds": 98.93947435352757,
+                  "auxiliary_cpu_seconds": 116.4500582034268,
+                  "candidate_states": 150016.0,
+                  "informative_states": 137087.0,
+                  "transition_queries": 1807721.0,
+                  "auxiliary_examples": 300032.0,
+                  "auxiliary_updates": 4688.0
+                }
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 860.5572241311205,
+                    "ci_lo": 834.5030565395364,
+                    "ci_hi": 875.1825376099719,
+                    "step": 300136
+                  },
+                  "101": {
+                    "rating": 877.280470428825,
+                    "ci_lo": 853.62351603809,
+                    "ci_hi": 900.9881140327224,
+                    "step": 300096
+                  },
+                  "102": {
+                    "rating": 861.5987920551199,
+                    "ci_lo": 843.5782393072778,
+                    "ci_hi": 880.8889996406119,
+                    "step": 300109
+                  },
+                  "103": {
+                    "rating": 884.9946328607236,
+                    "ci_lo": 864.3610759226245,
+                    "ci_hi": 911.2529543829482,
+                    "step": 300103
+                  },
+                  "104": {
+                    "rating": 860.2101279690957,
+                    "ci_lo": 838.7454361808008,
+                    "ci_hi": 880.4495558476491,
+                    "step": 300181
+                  },
+                  "105": {
+                    "rating": 861.9460759709916,
+                    "ci_lo": 837.365394266295,
+                    "ci_hi": 885.3637586543493,
+                    "step": 300149
+                  },
+                  "106": {
+                    "rating": 870.9936178717672,
+                    "ci_lo": 849.038840979313,
+                    "ci_hi": 897.702353293716,
+                    "step": 300104
+                  },
+                  "107": {
+                    "rating": 869.2508174415558,
+                    "ci_lo": 850.1625235270932,
+                    "ci_hi": 890.6639961835754,
+                    "step": 300127
+                  }
+                },
+                "median": 865.5984467062738
+              },
+              "play_time": {
+                "network": "seed 102: published (public/models, matches the registry's checksums)",
+                "parameters": 312714,
+                "multiply_adds_per_move": 311296,
+                "operators": {
+                  "Gemm": 4,
+                  "Relu": 3
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 67348,
+                  "below_limit": 117777,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.017835,
+                  "p95_ms": 0.0180481,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.015598,
+                  "p95_ms": 0.0160832,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                },
+                "with_training_search": {
+                  "simulations": 40,
+                  "network_forward_passes": 40,
+                  "multiply_adds_per_forward_pass": 377088,
+                  "multiply_adds_per_move": 15083520,
+                  "formula": "sims x one forward pass of the policy+value network",
+                  "root_evaluation_not_counted": 1
+                }
+              }
+            },
+            "tiger": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 3.144884895612759,
+                    "wall_hours": 3.149356577607378,
+                    "decisions": 300136,
+                    "network_evaluations": 12005440,
+                    "network_evaluations_with_root": 12305576,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 54.17172462669583,
+                      "auxiliary_cpu_seconds": 109.44259155299119,
+                      "candidate_states": 150016,
+                      "informative_states": 121834,
+                      "transition_queries": 1425735,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "101": {
+                    "cpu_hours": 2.970107916395476,
+                    "wall_hours": 2.9737848765754884,
+                    "decisions": 300096,
+                    "network_evaluations": 12003840,
+                    "network_evaluations_with_root": 12303936,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 46.46522017372126,
+                      "auxiliary_cpu_seconds": 109.78147782109299,
+                      "candidate_states": 150016,
+                      "informative_states": 119991,
+                      "transition_queries": 1289595,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "102": {
+                    "cpu_hours": 3.04139584246984,
+                    "wall_hours": 3.045380724982251,
+                    "decisions": 300109,
+                    "network_evaluations": 12004360,
+                    "network_evaluations_with_root": 12304469,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 47.77173904079578,
+                      "auxiliary_cpu_seconds": 112.21843683996761,
+                      "candidate_states": 150016,
+                      "informative_states": 120300,
+                      "transition_queries": 1288891,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "103": {
+                    "cpu_hours": 3.048667558129856,
+                    "wall_hours": 3.052450866811967,
+                    "decisions": 300103,
+                    "network_evaluations": 12004120,
+                    "network_evaluations_with_root": 12304223,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 47.407661689573594,
+                      "auxiliary_cpu_seconds": 113.06039736093578,
+                      "candidate_states": 150016,
+                      "informative_states": 120781,
+                      "transition_queries": 1303931,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "104": {
+                    "cpu_hours": 3.2510684861386134,
+                    "wall_hours": 3.2577969255741936,
+                    "decisions": 300181,
+                    "network_evaluations": 12007240,
+                    "network_evaluations_with_root": 12307421,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 56.51668069092238,
+                      "auxiliary_cpu_seconds": 114.31740351203031,
+                      "candidate_states": 150016,
+                      "informative_states": 121710,
+                      "transition_queries": 1403607,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "105": {
+                    "cpu_hours": 3.1849340483535657,
+                    "wall_hours": 3.1915379049615367,
+                    "decisions": 300149,
+                    "network_evaluations": 12005960,
+                    "network_evaluations_with_root": 12306109,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 52.46024327835326,
+                      "auxiliary_cpu_seconds": 109.92320415503741,
+                      "candidate_states": 150016,
+                      "informative_states": 120035,
+                      "transition_queries": 1301032,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "106": {
+                    "cpu_hours": 3.1556860211017783,
+                    "wall_hours": 3.16231259251724,
+                    "decisions": 300104,
+                    "network_evaluations": 12004160,
+                    "network_evaluations_with_root": 12304264,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 50.777173844591644,
+                      "auxiliary_cpu_seconds": 112.8834917921593,
+                      "candidate_states": 150016,
+                      "informative_states": 120753,
+                      "transition_queries": 1304760,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  },
+                  "107": {
+                    "cpu_hours": 2.9030257480820727,
+                    "wall_hours": 2.9068362294047505,
+                    "decisions": 300127,
+                    "network_evaluations": 12005080,
+                    "network_evaluations_with_root": 12305207,
+                    "exact_teacher": {
+                      "oracle_cpu_seconds": 46.13290585822624,
+                      "auxiliary_cpu_seconds": 104.79458868896067,
+                      "candidate_states": 150016,
+                      "informative_states": 120560,
+                      "transition_queries": 1321521,
+                      "auxiliary_examples": 300032,
+                      "auxiliary_updates": 4688
+                    }
+                  }
+                },
+                "median": {
+                  "cpu_hours": 3.0967762268713077,
+                  "wall_hours": 3.1009037222096723,
+                  "decisions": 300118.0,
+                  "network_evaluations": 12004720.0,
+                  "network_evaluations_with_root": 12304838.0
+                },
+                "exact_teacher_median": {
+                  "oracle_cpu_seconds": 49.27445644269371,
+                  "auxiliary_cpu_seconds": 111.07082049750251,
+                  "candidate_states": 150016.0,
+                  "informative_states": 120656.5,
+                  "transition_queries": 1304345.5,
+                  "auxiliary_examples": 300032.0,
+                  "auxiliary_updates": 4688.0
+                }
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 659.6705279470899,
+                    "ci_lo": 640.2714338812904,
+                    "ci_hi": 679.5979008074671,
+                    "step": 300136
+                  },
+                  "101": {
+                    "rating": 658.2805126332722,
+                    "ci_lo": 641.9472903748518,
+                    "ci_hi": 678.9667059461715,
+                    "step": 300096
+                  },
+                  "102": {
+                    "rating": 666.284664497167,
+                    "ci_lo": 645.4390611334921,
+                    "ci_hi": 685.6340678762011,
+                    "step": 300109
+                  },
+                  "103": {
+                    "rating": 647.5323000998135,
+                    "ci_lo": 620.5946780752874,
+                    "ci_hi": 666.0062343971359,
+                    "step": 300103
+                  },
+                  "104": {
+                    "rating": 676.7728417355776,
+                    "ci_lo": 654.3757491627549,
+                    "ci_hi": 697.2667650159473,
+                    "step": 300181
+                  },
+                  "105": {
+                    "rating": 636.127906418667,
+                    "ci_lo": 618.527238302783,
+                    "ci_hi": 655.8672288338211,
+                    "step": 300149
+                  },
+                  "106": {
+                    "rating": 665.5874864519262,
+                    "ci_lo": 643.0358792732256,
+                    "ci_hi": 685.9688138333732,
+                    "step": 300104
+                  },
+                  "107": {
+                    "rating": 656.8912800168077,
+                    "ci_lo": 636.0247517424011,
+                    "ci_hi": 680.7052802498315,
+                    "step": 300127
+                  }
+                },
+                "median": 658.9755202901811
+              },
+              "play_time": {
+                "network": "seed 102: published (public/models, matches the registry's checksums)",
+                "parameters": 312714,
+                "multiply_adds_per_move": 311296,
+                "operators": {
+                  "Gemm": 4,
+                  "Relu": 3
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 67503,
+                  "below_limit": 118038,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.0194495,
+                  "p95_ms": 0.021173450000000003,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.015767999999999997,
+                  "p95_ms": 0.0159995,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                },
+                "with_training_search": {
+                  "simulations": 40,
+                  "network_forward_passes": 40,
+                  "multiply_adds_per_forward_pass": 377088,
+                  "multiply_adds_per_move": 15083520,
+                  "formula": "sims x one forward pass of the policy+value network",
+                  "root_evaluation_not_counted": 1
+                }
+              }
+            }
+          },
+          "representative_seed": 102
+        },
+        "muzero": {
+          "status": "complete",
+          "problems": [],
+          "family": "search",
+          "seeds": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "chain": {
+            "split_basis": "searched-decisions",
+            "per_seed": {
+              "100": {
+                "cpu_hours": 16.25448869635139,
+                "wall_hours": 16.26976047191355,
+                "peak_rss_mib": 2655.4375,
+                "rl_updates": 35775,
+                "cpu_share": {
+                  "goat": 0.5193538623650611,
+                  "tiger": 0.48064613763493896
+                }
+              },
+              "101": {
+                "cpu_hours": 16.227276738157776,
+                "wall_hours": 16.242922695941395,
+                "peak_rss_mib": 2649.015625,
+                "rl_updates": 35800,
+                "cpu_share": {
+                  "goat": 0.5183289517187806,
+                  "tiger": 0.4816710482812194
+                }
+              },
+              "102": {
+                "cpu_hours": 16.43899037201,
+                "wall_hours": 16.453611088924937,
+                "peak_rss_mib": 2649.2890625,
+                "rl_updates": 36400,
+                "cpu_share": {
+                  "goat": 0.5197420622224498,
+                  "tiger": 0.48025793777755027
+                }
+              },
+              "103": {
+                "cpu_hours": 16.262748759021946,
+                "wall_hours": 16.279658681021797,
+                "peak_rss_mib": 2653.375,
+                "rl_updates": 36175,
+                "cpu_share": {
+                  "goat": 0.5187784731876981,
+                  "tiger": 0.48122152681230185
+                }
+              },
+              "104": {
+                "cpu_hours": 16.01517502871889,
+                "wall_hours": 16.031556293765703,
+                "peak_rss_mib": 2583.5546875,
+                "rl_updates": 35625,
+                "cpu_share": {
+                  "goat": 0.5214672760383611,
+                  "tiger": 0.47853272396163893
+                }
+              },
+              "105": {
+                "cpu_hours": 16.124604307009722,
+                "wall_hours": 16.138150083820026,
+                "peak_rss_mib": 2654.84765625,
+                "rl_updates": 36150,
+                "cpu_share": {
+                  "goat": 0.5190727314086524,
+                  "tiger": 0.4809272685913476
+                }
+              },
+              "106": {
+                "cpu_hours": 15.992524281419165,
+                "wall_hours": 16.00621595011817,
+                "peak_rss_mib": 2655.9296875,
+                "rl_updates": 36700,
+                "cpu_share": {
+                  "goat": 0.5210081886993075,
+                  "tiger": 0.4789918113006924
+                }
+              },
+              "107": {
+                "cpu_hours": 15.377602467855278,
+                "wall_hours": 15.385576505992148,
+                "peak_rss_mib": 2666.53515625,
+                "rl_updates": 35950,
+                "cpu_share": {
+                  "goat": 0.5205140327227891,
+                  "tiger": 0.47948596727721093
+                }
+              }
+            },
+            "median": {
+              "cpu_hours": 16.17594052258375,
+              "wall_hours": 16.190536389880712,
+              "peak_rss_mib": 2654.111328125
+            }
+          },
+          "work_per_decision": {
+            "network_evaluations": 40,
+            "root_evaluations": 1,
+            "meaning": "sims steps of the learned model (dynamics+prediction), plus one representation+prediction at the root",
+            "simulations": 40
+          },
+          "roles": {
+            "goat": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 8.441831485219321,
+                    "wall_hours": 8.449762940842701,
+                    "decisions": 324310,
+                    "network_evaluations": 12972400,
+                    "network_evaluations_with_root": 13296710
+                  },
+                  "101": {
+                    "cpu_hours": 8.411067340939875,
+                    "wall_hours": 8.419177093836494,
+                    "decisions": 322949,
+                    "network_evaluations": 12917960,
+                    "network_evaluations_with_root": 13240909
+                  },
+                  "102": {
+                    "cpu_hours": 8.544034756803473,
+                    "wall_hours": 8.551633758364014,
+                    "decisions": 324897,
+                    "network_evaluations": 12995880,
+                    "network_evaluations_with_root": 13320777
+                  },
+                  "103": {
+                    "cpu_hours": 8.436763971040538,
+                    "wall_hours": 8.445536474557343,
+                    "decisions": 323517,
+                    "network_evaluations": 12940680,
+                    "network_evaluations_with_root": 13264197
+                  },
+                  "104": {
+                    "cpu_hours": 8.35138969750362,
+                    "wall_hours": 8.359931991165645,
+                    "decisions": 327009,
+                    "network_evaluations": 13080360,
+                    "network_evaluations_with_root": 13407369
+                  },
+                  "105": {
+                    "cpu_hours": 8.369842400523256,
+                    "wall_hours": 8.376873643891233,
+                    "decisions": 324027,
+                    "network_evaluations": 12961080,
+                    "network_evaluations_with_root": 13285107
+                  },
+                  "106": {
+                    "cpu_hours": 8.332236108591895,
+                    "wall_hours": 8.339369580101035,
+                    "decisions": 326334,
+                    "network_evaluations": 13053360,
+                    "network_evaluations_with_root": 13379694
+                  },
+                  "107": {
+                    "cpu_hours": 8.004257874151264,
+                    "wall_hours": 8.00840847289897,
+                    "decisions": 325898,
+                    "network_evaluations": 13035920,
+                    "network_evaluations_with_root": 13361818
+                  }
+                },
+                "median": {
+                  "cpu_hours": 8.390454870731565,
+                  "wall_hours": 8.398025368863863,
+                  "decisions": 324603.5,
+                  "network_evaluations": 12984140.0,
+                  "network_evaluations_with_root": 13308743.5
+                },
+                "exact_teacher_median": null
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 784.2309811314184,
+                    "ci_lo": 757.6339197534359,
+                    "ci_hi": 801.8739546269483,
+                    "step": 300139
+                  },
+                  "101": {
+                    "rating": 784.5777999116473,
+                    "ci_lo": 761.5807025758659,
+                    "ci_hi": 805.6872131560947,
+                    "step": 300109
+                  },
+                  "102": {
+                    "rating": 767.5275434688208,
+                    "ci_lo": 742.0726607955369,
+                    "ci_hi": 792.5957347998706,
+                    "step": 300215
+                  },
+                  "103": {
+                    "rating": 774.5017116299094,
+                    "ci_lo": 743.9353958772699,
+                    "ci_hi": 796.0191686156084,
+                    "step": 300096
+                  },
+                  "104": {
+                    "rating": 773.8052897443717,
+                    "ci_lo": 748.8501081177538,
+                    "ci_hi": 794.7051643185956,
+                    "step": 300085
+                  },
+                  "105": {
+                    "rating": 783.8841206096437,
+                    "ci_lo": 764.0141017247519,
+                    "ci_hi": 806.7737019993626,
+                    "step": 300215
+                  },
+                  "106": {
+                    "rating": 770.6687123171324,
+                    "ci_lo": 742.1811730629344,
+                    "ci_hi": 795.3278311188752,
+                    "step": 300017
+                  },
+                  "107": {
+                    "rating": 787.3508932745113,
+                    "ci_lo": 766.8113534338381,
+                    "ci_hi": 806.0494110292512,
+                    "step": 300210
+                  }
+                },
+                "median": 779.1929161197766
+              },
+              "play_time": {
+                "network": "seed 101: published (public/models, matches the registry's checksums)",
+                "parameters": 246922,
+                "multiply_adds_per_move": 245760,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 1,
+                  "ReduceMin": 1,
+                  "ReduceMax": 1,
+                  "Sub": 2,
+                  "Constant": 1,
+                  "Add": 1,
+                  "Div": 1
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 63318,
+                  "below_limit": 111281,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.015345,
+                  "p95_ms": 0.01555855,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.014487,
+                  "p95_ms": 0.01541705,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                },
+                "with_training_search": {
+                  "simulations": 40,
+                  "network_forward_passes": 41,
+                  "root_multiply_adds": 311552,
+                  "step_multiply_adds": 529920,
+                  "multiply_adds_per_move": 21508352,
+                  "formula": "representation+prediction once, plus sims x (dynamics+prediction); the dynamics input is counted dense (latent and the 650-way one-hot action)"
+                }
+              }
+            },
+            "tiger": {
+              "training": {
+                "per_seed": {
+                  "100": {
+                    "cpu_hours": 7.81265721113207,
+                    "wall_hours": 7.8199975310708485,
+                    "decisions": 300139,
+                    "network_evaluations": 12005560,
+                    "network_evaluations_with_root": 12305699
+                  },
+                  "101": {
+                    "cpu_hours": 7.816209397217903,
+                    "wall_hours": 7.8237456021049026,
+                    "decisions": 300109,
+                    "network_evaluations": 12004360,
+                    "network_evaluations_with_root": 12304469
+                  },
+                  "102": {
+                    "cpu_hours": 7.894955615206527,
+                    "wall_hours": 7.901977330560923,
+                    "decisions": 300215,
+                    "network_evaluations": 12008600,
+                    "network_evaluations_with_root": 12308815
+                  },
+                  "103": {
+                    "cpu_hours": 7.825984787981407,
+                    "wall_hours": 7.834122206464453,
+                    "decisions": 300096,
+                    "network_evaluations": 12003840,
+                    "network_evaluations_with_root": 12303936
+                  },
+                  "104": {
+                    "cpu_hours": 7.663785331215268,
+                    "wall_hours": 7.671624302600058,
+                    "decisions": 300085,
+                    "network_evaluations": 12003400,
+                    "network_evaluations_with_root": 12303485
+                  },
+                  "105": {
+                    "cpu_hours": 7.754761906486466,
+                    "wall_hours": 7.761276439928791,
+                    "decisions": 300215,
+                    "network_evaluations": 12008600,
+                    "network_evaluations_with_root": 12308815
+                  },
+                  "106": {
+                    "cpu_hours": 7.660288172827269,
+                    "wall_hours": 7.666846370017136,
+                    "decisions": 300017,
+                    "network_evaluations": 12000680,
+                    "network_evaluations_with_root": 12300697
+                  },
+                  "107": {
+                    "cpu_hours": 7.373344593704014,
+                    "wall_hours": 7.377168033093177,
+                    "decisions": 300210,
+                    "network_evaluations": 12008400,
+                    "network_evaluations_with_root": 12308610
+                  }
+                },
+                "median": {
+                  "cpu_hours": 7.783709558809267,
+                  "wall_hours": 7.79063698549982,
+                  "decisions": 300124.0,
+                  "network_evaluations": 12004960.0,
+                  "network_evaluations_with_root": 12305084.0
+                },
+                "exact_teacher_median": null
+              },
+              "strength": {
+                "per_seed": {
+                  "100": {
+                    "rating": 608.8956976132968,
+                    "ci_lo": 590.932985464717,
+                    "ci_hi": 628.901104947131,
+                    "step": 300139
+                  },
+                  "101": {
+                    "rating": 550.5510424731946,
+                    "ci_lo": 534.9809764816002,
+                    "ci_hi": 568.0689251151309,
+                    "step": 300109
+                  },
+                  "102": {
+                    "rating": 549.4956033617896,
+                    "ci_lo": 528.1942540210599,
+                    "ci_hi": 563.8831449885757,
+                    "step": 300215
+                  },
+                  "103": {
+                    "rating": 553.713397415107,
+                    "ci_lo": 536.4016575930557,
+                    "ci_hi": 573.2727821211781,
+                    "step": 300096
+                  },
+                  "104": {
+                    "rating": 535.709302522585,
+                    "ci_lo": 514.1663793706799,
+                    "ci_hi": 551.9747922780925,
+                    "step": 300085
+                  },
+                  "105": {
+                    "rating": 603.0344076928989,
+                    "ci_lo": 579.1595747977946,
+                    "ci_hi": 624.402620589449,
+                    "step": 300215
+                  },
+                  "106": {
+                    "rating": 557.9210194162341,
+                    "ci_lo": 537.4123470941518,
+                    "ci_hi": 575.7228601973766,
+                    "step": 300017
+                  },
+                  "107": {
+                    "rating": 568.3999810596051,
+                    "ci_lo": 547.6459825545813,
+                    "ci_hi": 584.3762326829631,
+                    "step": 300210
+                  }
+                },
+                "median": 555.8172084156706
+              },
+              "play_time": {
+                "network": "seed 101: published (public/models, matches the registry's checksums)",
+                "parameters": 246922,
+                "multiply_adds_per_move": 245760,
+                "operators": {
+                  "Gemm": 3,
+                  "Relu": 1,
+                  "ReduceMin": 1,
+                  "ReduceMax": 1,
+                  "Sub": 2,
+                  "Constant": 1,
+                  "Add": 1,
+                  "Div": 1
+                },
+                "denormal_weights": 0,
+                "small_weights": 0,
+                "zeroed_at_export": {
+                  "denormal": 63319,
+                  "below_limit": 111282,
+                  "limit": 1e-30
+                },
+                "latency": {
+                  "median_ms": 0.015338999999999998,
+                  "p95_ms": 0.0154793,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": false
+                },
+                "latency_denormals_flushed": {
+                  "median_ms": 0.0132575,
+                  "p95_ms": 0.013609,
+                  "positions": 300,
+                  "repeats_per_position": 5,
+                  "denormals_flushed": true
+                },
+                "with_training_search": {
+                  "simulations": 40,
+                  "network_forward_passes": 41,
+                  "root_multiply_adds": 311552,
+                  "step_multiply_adds": 529920,
+                  "multiply_adds_per_move": 21508352,
+                  "formula": "representation+prediction once, plus sims x (dynamics+prediction); the dynamics input is counted dense (latent and the 650-way one-hot action)"
+                }
+              }
+            }
+          },
+          "representative_seed": 101
+        }
+      },
+      "one_time_costs": {
+        "value_fit": {
+          "layer_seconds": {
+            "13": {
+              "seconds": 133.4,
+              "positions": 148389,
+              "source": "exact search"
+            },
+            "12": {
+              "seconds": 177.8,
+              "positions": 156872,
+              "source": "backup through layer 13"
+            },
+            "11": {
+              "seconds": 244.5,
+              "positions": 165528,
+              "source": "backup through layer 12"
+            },
+            "10": {
+              "seconds": 246.3,
+              "positions": 174288,
+              "source": "backup through layer 11"
+            },
+            "9": {
+              "seconds": 248.5,
+              "positions": 182976,
+              "source": "backup through layer 10"
+            },
+            "8": {
+              "seconds": 286.9,
+              "positions": 190877,
+              "source": "backup through layer 9"
+            },
+            "7": {
+              "seconds": 309.7,
+              "positions": 196168,
+              "source": "backup through layer 8"
+            },
+            "6": {
+              "seconds": 355.9,
+              "positions": 196530,
+              "source": "backup through layer 7"
+            },
+            "5": {
+              "seconds": 338.1,
+              "positions": 192329,
+              "source": "backup through layer 6"
+            },
+            "4": {
+              "seconds": 337.1,
+              "positions": 172974,
+              "source": "backup through layer 5"
+            },
+            "3": {
+              "seconds": 190.2,
+              "positions": 91504,
+              "source": "backup through layer 4"
+            },
+            "2": {
+              "seconds": 34.4,
+              "positions": 16495,
+              "source": "backup through layer 3"
+            },
+            "1": {
+              "seconds": 0.5,
+              "positions": 252,
+              "source": "backup through layer 2"
+            },
+            "0": {
+              "seconds": 0.0,
+              "positions": 1,
+              "source": "backup through layer 1"
+            }
+          },
+          "total_seconds": 2903.3,
+          "total_hours": 0.8064722222222223,
+          "torch_threads": 8,
+          "workers": null,
+          "note": "Elapsed seconds per fitted layer, as recorded by exact_values.fit_values; processor time is not recorded, so this is wall-clock time with torch_threads threads (the documented command also passes --workers 8 for the label search, which the manifest does not record). The time to sample the fitted positions is not recorded."
+        },
+        "tablebase_build": {
+          "wall_seconds": 210.4,
+          "cpu_seconds": 643.4,
+          "threads": 32,
+          "peak_memory_gb": 7.03,
+          "cpu_model": "Intel(R) Xeon(R) w7-2595X",
+          "note": "results/tablebase/build.json: a fresh rebuild, checked byte-identical to the table in use (identical_to_table: True). It is the only build time on record."
+        }
+      }
+    }
+  }
+}

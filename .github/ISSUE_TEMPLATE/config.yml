@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Game
+    url: https://bagh-chal-rho.vercel.app/
+    about: Play Bagh-Chal in your browser
+  - name: Research & Model Documentation
+    url: https://bagh-chal-rho.vercel.app/guide/
+    about: Read the illustrated guide to how the opponents are modeled, trained, and rated

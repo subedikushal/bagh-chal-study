@@ -1,0 +1,44 @@
+{
+  "status": "ok",
+  "finished_at": "2026-12-06T03:37:54.442947+00:00",
+  "wall_time_s": 8134.5,
+  "steps": {
+    "goat": 2000000,
+    "tiger": 2000000
+  },
+  "training_wall_time_s": 8135.154834747314,
+  "cpu_time_s": 8134.0671247400005,
+  "max_rss_kib": 2284496,
+  "teaching": {
+    "goat": {
+      "candidate_states": 1003520,
+      "transition_queries": 11822531,
+      "no_safe_states": 0,
+      "all_safe_states": 129809,
+      "informative_states": 873711,
+      "auxiliary_updates": 15680,
+      "auxiliary_examples": 2007040,
+      "unique_auxiliary_examples": 2007040,
+      "short_batches": 0,
+      "empty_batches": 0,
+      "oracle_cpu_seconds": 1910.4515384657402,
+      "auxiliary_cpu_seconds": 55.22906631102479,
+      "last_loss": 0.45306262373924255
+    },
+    "tiger": {
+      "candidate_states": 1003520,
+      "transition_queries": 10558055,
+      "no_safe_states": 0,
+      "all_safe_states": 219627,
+      "informative_states": 783893,
+      "auxiliary_updates": 15680,
+      "auxiliary_examples": 2007040,
+      "unique_auxiliary_examples": 2007040,
+      "short_batches": 0,
+      "empty_batches": 0,
+      "oracle_cpu_seconds": 1094.5685984411957,
+      "auxiliary_cpu_seconds": 56.66826345499965,
+      "last_loss": 0.3772693872451782
+    }
+  }
+}

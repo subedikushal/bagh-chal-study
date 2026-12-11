@@ -1,0 +1,9 @@
+algorithm,arm,median_cpu_hours,min,max
+PPO,competitive,0.865,0.831,1.029
+PPO,exact-guided,2.393,2.364,3.533
+A2C,competitive,0.775,0.732,0.853
+A2C,exact-guided,2.246,2.209,3.368
+AlphaZero,competitive,5.441,5.308,5.512
+AlphaZero,exact-guided,6.509,6.092,6.893
+MuZero,competitive,23.369,21.719,24.98
+MuZero,exact-guided,16.176,15.378,16.439

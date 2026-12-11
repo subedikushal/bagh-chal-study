@@ -1,0 +1,3 @@
+{
+  "enabled": ["ppo", "a2c", "alphazero", "muzero"]
+}

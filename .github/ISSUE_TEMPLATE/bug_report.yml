@@ -1,0 +1,44 @@
+name: Bug report
+description: Report an issue in the browser game, model inference, or research pipeline
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting an issue! Please fill out the details below to help us reproduce it.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component
+      options:
+        - Browser UI / Gameplay
+        - ONNX / Alpha-Beta Computer Player
+        - Documentation Page (/guide/)
+        - Training / Evaluation / Analysis (Python & C++)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Choose Computer opponent ...
+        2. Play move ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser & device (desktop/mobile) or OS, Node.js, and Python versions.
+      placeholder: |
+        - OS / Device:
+        - Browser / Runtime:

@@ -1,0 +1,49 @@
+% The board as the website draws it (src/components/board/board.css and src/guide/guide.css): a wooden face shaded from
+% #F8EACB to #ECD5A9 with a thin #C4AB7C rim, a dark green (#344E40) rounded frame, lines #907952 and points #897049,
+% and the site's portrait pieces (public/pieces, converted to diagrams/pieces/*.png by scripts/report_figures.py) on
+% discs: tigers on #EBBB7F with a #814B20 rim, goats on #FAF1DF with a #9B896C rim. A capture is the site's red #A13626.
+% The solver's results are discs in the site's colours, each with its letter: win #16835C, draw #6D786F, loss #B8510F.
+% Use after \input{styles}. \woodboard[y0] draws a board whose 25 points are (0..4, y0..y0+4) in the picture's units;
+% the face reaches 0.5 units beyond the outer points and the frame 0.22 units further.
+\definecolor{woodlight}{HTML}{F8EACB}
+\definecolor{wooddark}{HTML}{ECD5A9}
+\definecolor{woodrim}{HTML}{C4AB7C}
+\definecolor{boardframe}{HTML}{344E40}
+\definecolor{boardline}{HTML}{907952}
+\definecolor{boarddot}{HTML}{897049}
+\definecolor{tigerdisc}{HTML}{EBBB7F}
+\definecolor{tigerrim}{HTML}{814B20}
+\definecolor{goatdisc}{HTML}{FAF1DF}
+\definecolor{goatrim}{HTML}{9B896C}
+\definecolor{danger}{HTML}{A13626}
+\definecolor{resultwin}{HTML}{16835C}
+\definecolor{resultdraw}{HTML}{6D786F}
+\definecolor{resultloss}{HTML}{B8510F}
+\tikzset{
+  bline/.style={line width=0.6pt, draw=boardline, line cap=round},
+  piece/.style={circle, minimum size=6.0mm, inner sep=0pt, line width=0.5pt},
+  tigerpiece/.style={piece, fill=tigerdisc, draw=tigerrim,
+    path picture={\node at (path picture bounding box.center) {\includegraphics[width=5.2mm]{pieces/tiger.png}};}},
+  goatpiece/.style={piece, fill=goatdisc, draw=goatrim,
+    path picture={\node at (path picture bounding box.center) {\includegraphics[width=5.2mm]{pieces/goat.png}};}},
+  threat/.style={circle, draw=danger, line width=0.9pt, dash pattern=on 1.8pt off 1.3pt, minimum size=7.2mm, inner sep=0pt},
+  jump/.style={-{Stealth[length=2.3mm,width=1.9mm]}, line width=1.1pt, draw=danger},
+  result/.style={circle, minimum size=3.8mm, inner sep=0pt, text=white, font=\scriptsize\bfseries},
+  rwin/.style={result, fill=resultwin},
+  rdraw/.style={result, fill=resultdraw},
+  rloss/.style={result, fill=resultloss},
+  taught/.style={circle, draw=solver, line width=1.3pt, minimum size=6.0mm, inner sep=0pt},
+  gtag/.style={font=\footnotesize\bfseries, text=ink, fill=cardfill, draw=edge, line width=0.4pt, rounded corners=1.5pt,
+               inner xsep=1.6pt, inner ysep=1.2pt},
+}
+\newcommand{\woodboard}[1][0]{%
+  \begin{scope}[shift={(0,#1)}]
+    \fill[boardframe, rounded corners=5pt] (-0.72,-0.72) rectangle (4.72,4.72);
+    \shade[left color=woodlight, right color=wooddark, rounded corners=3pt] (-0.5,-0.5) rectangle (4.5,4.5);
+    \draw[woodrim, line width=0.6pt, rounded corners=3pt] (-0.46,-0.46) rectangle (4.46,4.46);
+    \foreach \i in {0,...,4} {\draw[bline] (0,\i) -- (4,\i); \draw[bline] (\i,0) -- (\i,4);}
+    \draw[bline] (0,0) -- (4,4);
+    \draw[bline] (0,4) -- (4,0);
+    \draw[bline] (0,2) -- (2,4) -- (4,2) -- (2,0) -- cycle;
+    \foreach \x in {0,...,4} {\foreach \y in {0,...,4} {\fill[boarddot] (\x,\y) circle (0.6mm);}}
+  \end{scope}}

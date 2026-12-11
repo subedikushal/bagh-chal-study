@@ -1,0 +1,40 @@
+{
+  "question": "Every tiger plateaus near 650 because it rarely sees narrow positions (one to three moves keep the draw), which deep-searching goats steer into: vs ab5, 22% of tiger decisions are narrow against 4% in the training data. Imitation without anchor games went 636 -> 680 when trap-setting goats were added. With the pool's exact-score player setting traps (best result class, then the fewest learner replies keeping the learner's class), do the RL tigers (and goats) improve?",
+  "base": "runs/competitive/source (the competitive campaign that finished 2026-12-04)",
+  "change": "As exact-teach-full, with oracle_mode=trap (eps 0.1, weight 0.25).",
+  "algorithms": [
+    "ppo",
+    "a2c"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103
+  ],
+  "steps_per_role": 2000000,
+  "options": [
+    "exact_fit=runs/experiments/potential/fit1",
+    "tie=0.1",
+    "scale=0.9",
+    "reply=0.1",
+    "rescue=none",
+    "teach=1",
+    "teach_set=score",
+    "teach_margin=0.02",
+    "oracle_eps=0.1",
+    "--teaching=targeted",
+    "--teaching-coefficient=1.0",
+    "--withdrawal-fraction=0",
+    "--anchor-depths=0",
+    "--anchor-weight=0.25",
+    "arm=exact-teach-trap",
+    "teach_updates=4",
+    "--teaching-candidates=256",
+    "--teaching-batch-size=128",
+    "oracle_mode=trap"
+  ],
+  "workers": 8,
+  "evaluation": "training.evaluation.arena --final-only --modes greedy --games 200 --opening-namespace competitive",
+  "baseline": "exact-teach-full seeds 100-103 (paired)"
+}

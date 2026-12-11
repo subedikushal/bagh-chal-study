@@ -1,0 +1,43 @@
+{
+  "question": "AlphaZero with exact teaching is the best learner (857/659), but its tiger is flat from 150k steps, like every tiger: it rarely meets the narrow positions (one to three moves keep the draw) that deep-searching goats steer into. If the trap player (best exact class, then the fewest replies keeping the other side's class; random move 10%) takes one side in a quarter of self-play games, do both roles improve?",
+  "base": "runs/competitive/source (the competitive campaign that finished 2026-12-04)",
+  "change": "As exact-selfplay-teach, with trap_frac=0.25 and trap_eps=0.1 (random_frac stays 0.2, so pure self-play is 55% of games); only the searching side's moves are trained on.",
+  "algorithms": [
+    "alphazero"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+  ],
+  "steps_per_role": 300000,
+  "options": [
+    "exact_fit=runs/experiments/potential/fit1",
+    "tie=0.1",
+    "scale=0.9",
+    "reply=0.1",
+    "rescue=none",
+    "symmetry=1",
+    "teach=1",
+    "teach_set=score",
+    "teach_margin=0.02",
+    "teach_updates=4",
+    "--teaching=targeted",
+    "--teaching-coefficient=1.0",
+    "--withdrawal-fraction=0",
+    "--teaching-candidates=128",
+    "--teaching-batch-size=64",
+    "--teaching-block-size=256",
+    "arm=exact-selfplay-trap",
+    "trap_frac=0.25",
+    "trap_eps=0.1"
+  ],
+  "workers": 8,
+  "evaluation": "training.evaluation.arena --final-only --modes greedy --games 200 --opening-namespace competitive",
+  "baseline": "exact-selfplay-teach/alphazero (same seeds, paired)"
+}

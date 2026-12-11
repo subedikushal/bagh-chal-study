@@ -1,0 +1,17 @@
+role,algorithm,stage,elo,ci_lo,ci_hi
+goat,PPO,before,738.3,714.6,763.7
+goat,PPO,after,960.2,937.4,983.9
+goat,A2C,before,816.4,793.6,839.1
+goat,A2C,after,964.1,943.3,988.6
+goat,AlphaZero,before,861.6,839.1,885.0
+goat,AlphaZero,after,1012.2,988.6,1035.2
+goat,MuZero,before,784.6,760.2,807.4
+goat,MuZero,after,991.4,966.7,1014.7
+tiger,PPO,before,640.6,619.6,663.9
+tiger,PPO,after,738.6,718.4,762.4
+tiger,A2C,before,665.2,645.8,686.3
+tiger,A2C,after,707.3,685.6,729.4
+tiger,AlphaZero,before,666.3,645.1,687.0
+tiger,AlphaZero,after,770.5,748.7,791.5
+tiger,MuZero,before,550.6,528.2,570.5
+tiger,MuZero,after,713.0,693.3,734.5

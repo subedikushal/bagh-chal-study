@@ -1,0 +1,980 @@
+[
+  {
+    "name": "initial",
+    "state": {
+      "pieces": [
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "goat",
+      "phase": "placement",
+      "goatsPlacedTotal": 0,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "one-placement",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "tiger",
+      "phase": "placement",
+      "goatsPlacedTotal": 1,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "nineteen-placements",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "goat-1",
+          "player": "goat",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "goat-10",
+          "player": "goat",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "goat-11",
+          "player": "goat",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "goat-12",
+          "player": "goat",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "goat-13",
+          "player": "goat",
+          "row": 2,
+          "col": 3
+        },
+        {
+          "id": "goat-14",
+          "player": "goat",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "goat-15",
+          "player": "goat",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "goat-16",
+          "player": "goat",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "goat-17",
+          "player": "goat",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "goat-18",
+          "player": "goat",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "goat-2",
+          "player": "goat",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "goat-3",
+          "player": "goat",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "goat-4",
+          "player": "goat",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "goat-5",
+          "player": "goat",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "goat-6",
+          "player": "goat",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "goat-7",
+          "player": "goat",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "goat-8",
+          "player": "goat",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "goat-9",
+          "player": "goat",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 4,
+          "col": 1
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "tiger",
+      "phase": "placement",
+      "goatsPlacedTotal": 19,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "movement-start",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "goat-1",
+          "player": "goat",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "goat-10",
+          "player": "goat",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "goat-11",
+          "player": "goat",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "goat-12",
+          "player": "goat",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "goat-13",
+          "player": "goat",
+          "row": 2,
+          "col": 3
+        },
+        {
+          "id": "goat-14",
+          "player": "goat",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "goat-15",
+          "player": "goat",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "goat-16",
+          "player": "goat",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "goat-17",
+          "player": "goat",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "goat-18",
+          "player": "goat",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "goat-19",
+          "player": "goat",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "goat-2",
+          "player": "goat",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "goat-3",
+          "player": "goat",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "goat-4",
+          "player": "goat",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "goat-5",
+          "player": "goat",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "goat-6",
+          "player": "goat",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "goat-7",
+          "player": "goat",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "goat-8",
+          "player": "goat",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "goat-9",
+          "player": "goat",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 4,
+          "col": 1
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 4,
+          "col": 2
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "phase-transition-pre",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "goat-1",
+          "player": "goat",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "goat-10",
+          "player": "goat",
+          "row": 2,
+          "col": 3
+        },
+        {
+          "id": "goat-11",
+          "player": "goat",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "goat-12",
+          "player": "goat",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "goat-13",
+          "player": "goat",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "goat-14",
+          "player": "goat",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "goat-15",
+          "player": "goat",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "goat-16",
+          "player": "goat",
+          "row": 4,
+          "col": 1
+        },
+        {
+          "id": "goat-17",
+          "player": "goat",
+          "row": 4,
+          "col": 2
+        },
+        {
+          "id": "goat-18",
+          "player": "goat",
+          "row": 4,
+          "col": 3
+        },
+        {
+          "id": "goat-2",
+          "player": "goat",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "goat-3",
+          "player": "goat",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "goat-4",
+          "player": "goat",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "goat-5",
+          "player": "goat",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "goat-6",
+          "player": "goat",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "goat-7",
+          "player": "goat",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "goat-8",
+          "player": "goat",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "goat-9",
+          "player": "goat",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "goat",
+      "phase": "placement",
+      "goatsPlacedTotal": 19,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "center-goat",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "goat",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "diagonal-valid",
+    "state": {
+      "pieces": [
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "diagonal-invalid",
+    "state": {
+      "pieces": [
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 1
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "capture-h",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 1
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "capture-v",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 1,
+          "col": 0
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "capture-d",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "no-diagonal-jump",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 1,
+          "col": 0
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "trapped-tiger",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "goat-1",
+          "player": "goat",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "goat-2",
+          "player": "goat",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "goat-3",
+          "player": "goat",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "all-trapped",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "goat-1",
+          "player": "goat",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "goat-10",
+          "player": "goat",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "goat-11",
+          "player": "goat",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "goat-12",
+          "player": "goat",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "goat-13",
+          "player": "goat",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "goat-14",
+          "player": "goat",
+          "row": 4,
+          "col": 1
+        },
+        {
+          "id": "goat-15",
+          "player": "goat",
+          "row": 4,
+          "col": 2
+        },
+        {
+          "id": "goat-16",
+          "player": "goat",
+          "row": 4,
+          "col": 3
+        },
+        {
+          "id": "goat-17",
+          "player": "goat",
+          "row": 4,
+          "col": 4
+        },
+        {
+          "id": "goat-2",
+          "player": "goat",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "goat-3",
+          "player": "goat",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "goat-4",
+          "player": "goat",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "goat-5",
+          "player": "goat",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "goat-6",
+          "player": "goat",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "goat-7",
+          "player": "goat",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "goat-8",
+          "player": "goat",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "goat-9",
+          "player": "goat",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 2,
+          "col": 3
+        }
+      ],
+      "current": "goat",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 2,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "fifth-capture",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 1
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 4,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "board-edges",
+    "state": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  }
+]

@@ -1,0 +1,49 @@
+{"goat": "random", "tiger": "random", "games": 200, "goat_wins": 6, "tiger_wins": 194, "draws": 0, "goat_score": 0.03, "plies_mean": 48.93, "end_counts": {"win": 200}}
+{"goat": "random", "tiger": "ab1", "games": 200, "goat_wins": 0, "tiger_wins": 200, "draws": 0, "goat_score": 0.0, "plies_mean": 17.36, "end_counts": {"win": 200}}
+{"goat": "random", "tiger": "ab2", "games": 200, "goat_wins": 0, "tiger_wins": 200, "draws": 0, "goat_score": 0.0, "plies_mean": 18.91, "end_counts": {"win": 200}}
+{"goat": "random", "tiger": "ab3", "games": 200, "goat_wins": 0, "tiger_wins": 200, "draws": 0, "goat_score": 0.0, "plies_mean": 18.01, "end_counts": {"win": 200}}
+{"goat": "random", "tiger": "ab4", "games": 200, "goat_wins": 0, "tiger_wins": 200, "draws": 0, "goat_score": 0.0, "plies_mean": 18.47, "end_counts": {"win": 200}}
+{"goat": "ab1", "tiger": "random", "games": 200, "goat_wins": 142, "tiger_wins": 29, "draws": 29, "goat_score": 0.7825, "plies_mean": 47.695, "end_counts": {"win": 171, "repetition": 29}}
+{"goat": "ab1", "tiger": "ab1", "games": 200, "goat_wins": 7, "tiger_wins": 169, "draws": 24, "goat_score": 0.095, "plies_mean": 33.48, "end_counts": {"repetition": 24, "win": 176}}
+{"goat": "ab1", "tiger": "ab2", "games": 200, "goat_wins": 0, "tiger_wins": 198, "draws": 2, "goat_score": 0.005, "plies_mean": 26.585, "end_counts": {"win": 198, "repetition": 2}}
+{"goat": "ab1", "tiger": "ab3", "games": 200, "goat_wins": 0, "tiger_wins": 200, "draws": 0, "goat_score": 0.0, "plies_mean": 24.32, "end_counts": {"win": 200}}
+{"goat": "ab1", "tiger": "ab4", "games": 200, "goat_wins": 0, "tiger_wins": 198, "draws": 2, "goat_score": 0.005, "plies_mean": 26.075, "end_counts": {"win": 198, "repetition": 2}}
+{"goat": "ab2", "tiger": "random", "games": 200, "goat_wins": 174, "tiger_wins": 0, "draws": 26, "goat_score": 0.935, "plies_mean": 45.96, "end_counts": {"repetition": 25, "win": 174, "stall": 1}}
+{"goat": "ab2", "tiger": "ab1", "games": 200, "goat_wins": 97, "tiger_wins": 29, "draws": 74, "goat_score": 0.67, "plies_mean": 52.205, "end_counts": {"win": 126, "repetition": 74}}
+{"goat": "ab2", "tiger": "ab2", "games": 200, "goat_wins": 33, "tiger_wins": 29, "draws": 138, "goat_score": 0.51, "plies_mean": 56.345, "end_counts": {"repetition": 138, "win": 62}}
+{"goat": "ab2", "tiger": "ab3", "games": 200, "goat_wins": 11, "tiger_wins": 76, "draws": 113, "goat_score": 0.3375, "plies_mean": 57.705, "end_counts": {"repetition": 113, "win": 87}}
+{"goat": "ab2", "tiger": "ab4", "games": 200, "goat_wins": 10, "tiger_wins": 66, "draws": 124, "goat_score": 0.36, "plies_mean": 57.895, "end_counts": {"repetition": 124, "win": 76}}
+{"goat": "ab3", "tiger": "random", "games": 200, "goat_wins": 188, "tiger_wins": 2, "draws": 10, "goat_score": 0.965, "plies_mean": 40.34, "end_counts": {"win": 190, "repetition": 10}}
+{"goat": "ab3", "tiger": "ab1", "games": 200, "goat_wins": 88, "tiger_wins": 55, "draws": 57, "goat_score": 0.5825, "plies_mean": 45.91, "end_counts": {"win": 143, "repetition": 57}}
+{"goat": "ab3", "tiger": "ab2", "games": 200, "goat_wins": 55, "tiger_wins": 42, "draws": 103, "goat_score": 0.5325, "plies_mean": 54.065, "end_counts": {"win": 97, "repetition": 103}}
+{"goat": "ab3", "tiger": "ab3", "games": 200, "goat_wins": 17, "tiger_wins": 131, "draws": 52, "goat_score": 0.215, "plies_mean": 46.415, "end_counts": {"repetition": 52, "win": 148}}
+{"goat": "ab3", "tiger": "ab4", "games": 200, "goat_wins": 15, "tiger_wins": 96, "draws": 89, "goat_score": 0.2975, "plies_mean": 56.175, "end_counts": {"repetition": 89, "win": 111}}
+{"goat": "ab4", "tiger": "random", "games": 200, "goat_wins": 189, "tiger_wins": 0, "draws": 11, "goat_score": 0.9725, "plies_mean": 43.165, "end_counts": {"win": 189, "repetition": 11}}
+{"goat": "ab4", "tiger": "ab1", "games": 200, "goat_wins": 122, "tiger_wins": 1, "draws": 77, "goat_score": 0.8025, "plies_mean": 53.595, "end_counts": {"repetition": 77, "win": 123}}
+{"goat": "ab4", "tiger": "ab2", "games": 200, "goat_wins": 81, "tiger_wins": 6, "draws": 113, "goat_score": 0.6875, "plies_mean": 55.925, "end_counts": {"repetition": 113, "win": 87}}
+{"goat": "ab4", "tiger": "ab3", "games": 200, "goat_wins": 58, "tiger_wins": 12, "draws": 130, "goat_score": 0.615, "plies_mean": 62.03, "end_counts": {"repetition": 130, "win": 70}}
+{"goat": "ab4", "tiger": "ab4", "games": 200, "goat_wins": 6, "tiger_wins": 16, "draws": 178, "goat_score": 0.475, "plies_mean": 62.655, "end_counts": {"repetition": 178, "win": 22}}
+{"goat": "random", "tiger": "ab5", "games": 100, "goat_wins": 0, "tiger_wins": 100, "draws": 0, "goat_score": 0.0, "plies_mean": 19.44, "end_counts": {"win": 100}}
+{"goat": "random", "tiger": "ab6", "games": 100, "goat_wins": 0, "tiger_wins": 100, "draws": 0, "goat_score": 0.0, "plies_mean": 18.58, "end_counts": {"win": 100}}
+{"goat": "ab1", "tiger": "ab5", "games": 100, "goat_wins": 0, "tiger_wins": 100, "draws": 0, "goat_score": 0.0, "plies_mean": 24.32, "end_counts": {"win": 100}}
+{"goat": "ab1", "tiger": "ab6", "games": 100, "goat_wins": 0, "tiger_wins": 100, "draws": 0, "goat_score": 0.0, "plies_mean": 23.62, "end_counts": {"win": 100}}
+{"goat": "ab2", "tiger": "ab5", "games": 100, "goat_wins": 0, "tiger_wins": 62, "draws": 38, "goat_score": 0.19, "plies_mean": 49.76, "end_counts": {"repetition": 38, "win": 62}}
+{"goat": "ab2", "tiger": "ab6", "games": 100, "goat_wins": 0, "tiger_wins": 62, "draws": 38, "goat_score": 0.19, "plies_mean": 54.36, "end_counts": {"win": 62, "repetition": 38}}
+{"goat": "ab3", "tiger": "ab5", "games": 100, "goat_wins": 2, "tiger_wins": 84, "draws": 14, "goat_score": 0.09, "plies_mean": 42.65, "end_counts": {"win": 86, "repetition": 14}}
+{"goat": "ab3", "tiger": "ab6", "games": 100, "goat_wins": 0, "tiger_wins": 87, "draws": 13, "goat_score": 0.065, "plies_mean": 45.95, "end_counts": {"win": 87, "repetition": 13}}
+{"goat": "ab4", "tiger": "ab5", "games": 100, "goat_wins": 4, "tiger_wins": 30, "draws": 66, "goat_score": 0.37, "plies_mean": 72.15, "end_counts": {"win": 34, "repetition": 66}}
+{"goat": "ab4", "tiger": "ab6", "games": 100, "goat_wins": 3, "tiger_wins": 27, "draws": 70, "goat_score": 0.38, "plies_mean": 70.01, "end_counts": {"repetition": 70, "win": 30}}
+{"goat": "ab5", "tiger": "random", "games": 100, "goat_wins": 98, "tiger_wins": 0, "draws": 2, "goat_score": 0.99, "plies_mean": 40.99, "end_counts": {"win": 98, "repetition": 2}}
+{"goat": "ab5", "tiger": "ab1", "games": 100, "goat_wins": 73, "tiger_wins": 2, "draws": 25, "goat_score": 0.855, "plies_mean": 49.67, "end_counts": {"win": 75, "repetition": 25}}
+{"goat": "ab5", "tiger": "ab2", "games": 100, "goat_wins": 50, "tiger_wins": 1, "draws": 49, "goat_score": 0.745, "plies_mean": 53.49, "end_counts": {"win": 51, "repetition": 49}}
+{"goat": "ab5", "tiger": "ab3", "games": 100, "goat_wins": 38, "tiger_wins": 6, "draws": 56, "goat_score": 0.66, "plies_mean": 59.11, "end_counts": {"win": 44, "repetition": 56}}
+{"goat": "ab5", "tiger": "ab4", "games": 100, "goat_wins": 27, "tiger_wins": 7, "draws": 66, "goat_score": 0.6, "plies_mean": 60.91, "end_counts": {"win": 34, "repetition": 66}}
+{"goat": "ab5", "tiger": "ab5", "games": 100, "goat_wins": 12, "tiger_wins": 29, "draws": 59, "goat_score": 0.415, "plies_mean": 57.56, "end_counts": {"win": 41, "repetition": 59}}
+{"goat": "ab5", "tiger": "ab6", "games": 100, "goat_wins": 5, "tiger_wins": 36, "draws": 59, "goat_score": 0.345, "plies_mean": 69.43, "end_counts": {"repetition": 59, "win": 41}}
+{"goat": "ab6", "tiger": "random", "games": 100, "goat_wins": 95, "tiger_wins": 0, "draws": 5, "goat_score": 0.975, "plies_mean": 42.23, "end_counts": {"win": 95, "repetition": 5}}
+{"goat": "ab6", "tiger": "ab1", "games": 100, "goat_wins": 75, "tiger_wins": 2, "draws": 23, "goat_score": 0.865, "plies_mean": 49.95, "end_counts": {"repetition": 23, "win": 77}}
+{"goat": "ab6", "tiger": "ab2", "games": 100, "goat_wins": 47, "tiger_wins": 0, "draws": 53, "goat_score": 0.735, "plies_mean": 53.22, "end_counts": {"win": 47, "repetition": 53}}
+{"goat": "ab6", "tiger": "ab3", "games": 100, "goat_wins": 55, "tiger_wins": 1, "draws": 44, "goat_score": 0.77, "plies_mean": 53.37, "end_counts": {"win": 56, "repetition": 44}}
+{"goat": "ab6", "tiger": "ab4", "games": 100, "goat_wins": 22, "tiger_wins": 2, "draws": 76, "goat_score": 0.6, "plies_mean": 59.74, "end_counts": {"repetition": 76, "win": 24}}
+{"goat": "ab6", "tiger": "ab5", "games": 100, "goat_wins": 19, "tiger_wins": 5, "draws": 76, "goat_score": 0.57, "plies_mean": 65.21, "end_counts": {"repetition": 76, "win": 24}}
+{"goat": "ab6", "tiger": "ab6", "games": 100, "goat_wins": 5, "tiger_wins": 3, "draws": 92, "goat_score": 0.51, "plies_mean": 64.6, "end_counts": {"repetition": 92, "win": 8}}

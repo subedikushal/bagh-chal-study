@@ -1,0 +1,472 @@
+[
+  {
+    "name": "place-first",
+    "state": "initial",
+    "actionId": 12,
+    "result": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "tiger",
+      "phase": "placement",
+      "goatsPlacedTotal": 1,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "phase-transition",
+    "state": "phase-transition-pre",
+    "actionId": 12,
+    "result": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "goat-1",
+          "player": "goat",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "goat-10",
+          "player": "goat",
+          "row": 2,
+          "col": 3
+        },
+        {
+          "id": "goat-11",
+          "player": "goat",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "goat-12",
+          "player": "goat",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "goat-13",
+          "player": "goat",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "goat-14",
+          "player": "goat",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "goat-15",
+          "player": "goat",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "goat-16",
+          "player": "goat",
+          "row": 4,
+          "col": 1
+        },
+        {
+          "id": "goat-17",
+          "player": "goat",
+          "row": 4,
+          "col": 2
+        },
+        {
+          "id": "goat-18",
+          "player": "goat",
+          "row": 4,
+          "col": 3
+        },
+        {
+          "id": "goat-19",
+          "player": "goat",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "goat-2",
+          "player": "goat",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "goat-3",
+          "player": "goat",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "goat-4",
+          "player": "goat",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "goat-5",
+          "player": "goat",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "goat-6",
+          "player": "goat",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "goat-7",
+          "player": "goat",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "goat-8",
+          "player": "goat",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "goat-9",
+          "player": "goat",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "move-center",
+    "state": "center-goat",
+    "actionId": 332,
+    "result": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 4,
+          "col": 4
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 0,
+      "status": "playing"
+    }
+  },
+  {
+    "name": "capture-h-result",
+    "state": "capture-h",
+    "actionId": 53,
+    "result": {
+      "pieces": [
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 3
+        }
+      ],
+      "current": "goat",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 1,
+      "status": "draw"
+    }
+  },
+  {
+    "name": "capture-d-result",
+    "state": "capture-d",
+    "actionId": 37,
+    "result": {
+      "pieces": [
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 2,
+          "col": 2
+        }
+      ],
+      "current": "goat",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 1,
+      "status": "draw"
+    }
+  },
+  {
+    "name": "fifth-capture-result",
+    "state": "fifth-capture",
+    "actionId": 53,
+    "result": {
+      "pieces": [
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 3
+        }
+      ],
+      "current": "goat",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 5,
+      "status": "tigers-win"
+    }
+  },
+  {
+    "name": "all-trapped-result",
+    "state": "all-trapped",
+    "actionId": 644,
+    "result": {
+      "pieces": [
+        {
+          "id": "goat-0",
+          "player": "goat",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "goat-1",
+          "player": "goat",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "goat-10",
+          "player": "goat",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "goat-11",
+          "player": "goat",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "goat-12",
+          "player": "goat",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "goat-13",
+          "player": "goat",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "goat-14",
+          "player": "goat",
+          "row": 4,
+          "col": 1
+        },
+        {
+          "id": "goat-15",
+          "player": "goat",
+          "row": 4,
+          "col": 2
+        },
+        {
+          "id": "goat-16",
+          "player": "goat",
+          "row": 4,
+          "col": 3
+        },
+        {
+          "id": "goat-17",
+          "player": "goat",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "goat-2",
+          "player": "goat",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "goat-3",
+          "player": "goat",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "goat-4",
+          "player": "goat",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "goat-5",
+          "player": "goat",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "goat-6",
+          "player": "goat",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "goat-7",
+          "player": "goat",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "goat-8",
+          "player": "goat",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "goat-9",
+          "player": "goat",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "tiger-0",
+          "player": "tiger",
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "tiger-1",
+          "player": "tiger",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "tiger-2",
+          "player": "tiger",
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "tiger-3",
+          "player": "tiger",
+          "row": 2,
+          "col": 3
+        }
+      ],
+      "current": "tiger",
+      "phase": "movement",
+      "goatsPlacedTotal": 20,
+      "goatsCaptured": 2,
+      "status": "goats-win"
+    }
+  },
+  {
+    "name": "occupied-destination",
+    "state": "initial",
+    "actionId": 0,
+    "error": true
+  },
+  {
+    "name": "wrong-turn",
+    "state": "one-placement",
+    "actionId": 16,
+    "error": true
+  },
+  {
+    "name": "no-diagonal-jump-rejected",
+    "state": "no-diagonal-jump",
+    "actionId": 167,
+    "error": true
+  }
+]

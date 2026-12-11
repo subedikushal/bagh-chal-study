@@ -1,0 +1,49 @@
+% What the solver is. (a) Working backwards: every finished game has a known result, and each earlier position takes
+% the best result the side to move can reach. (b) Where the score comes from at each stage of the game.
+% Grid: (a) tree centred at x 2.7, level notes from x 5.5; (b) stage cards and source cards both 2.95 wide, 0.75 apart;
+% rows y 3.95 / 2.45 / 0.95. Each part sits on its own panel (styles.tex: 0.25 cm inset, panels 0.3 cm apart, both
+% the height of panel (a)); titles are the panels' top-left elements, 0.35 cm above the tree's root.
+\documentclass[11pt,tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,scale=0.85,semibold]{inter}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shadows}
+\begin{document}
+\begin{tikzpicture}
+\input{styles}
+\input{boardstyle}
+\tikzset{val/.style={circle, minimum size=0.62cm, inner sep=0pt, font=\footnotesize\bfseries, text=white},
+         vW/.style={val, fill=resultwin}, vD/.style={val, fill=resultdraw}, vL/.style={val, fill=resultloss},
+         key/.style={circle, minimum size=0.42cm, inner sep=0pt, font=\scriptsize\bfseries, text=white},
+         keytext/.style={font=\footnotesize, text=muted, anchor=west, inner sep=0pt}}
+% (a) the tree
+\node[vD] (r) at (2.7,3.95) {D};
+\node[vL] (a) at (0.9,2.45) {L};
+\node[vD] (b) at (2.7,2.45) {D};
+\node[vL] (c) at (4.5,2.45) {L};
+\foreach \n/\x/\v in {a1/0.4/L, a2/1.4/W, b1/2.2/D, b2/3.2/W, c1/4.0/L, c2/5.0/D} {\node[v\v] (\n) at (\x,0.95) {\v};}
+\foreach \p/\c in {r/a, r/b, r/c, a/a1, a/a2, b/b1, b/b2, c/c1, c/c2} {\draw[line width=0.6pt, draw=line] (\p) -- (\c);}
+\node[note, anchor=west] (n1) at (5.5,3.95) {goats move:\\best for goats};
+\node[note, anchor=west] (n2) at (5.5,2.45) {tigers move:\\worst for goats};
+\node[note, anchor=west] (n3) at (5.5,0.95) {game over:\\result known};
+\draw[sarr] (-0.25,0.95) -- (-0.25,3.95);
+\node[slab, rotate=90, anchor=south] (rl) at (-0.3,2.45) {results flow up};
+\node[key, fill=resultwin] (k1) at (0.11,0.1) {W}; \node[keytext] at (0.42,0.1) {goats win};
+\node[key, fill=resultdraw] at (2.11,0.1) {D}; \node[keytext] at (2.42,0.1) {draw};
+\node[key, fill=resultloss] at (3.41,0.1) {L}; \node[keytext] (k3) at (3.72,0.1) {goats lose};
+\node[head, anchor=south west] (ha) at ($(rl.north |- r.north)+(0,0.35)$) {(a) Working backwards from the end};
+\begin{scope}[on background layer]\node[panelfit, fit=(ha)(rl)(r)(a1)(c2)(n1)(n2)(n3)(k1)(k3)] (pa) {};\end{scope}
+% (b) the stages
+\tikzset{stage/.style={game, minimum width=2.95cm, minimum height=0.95cm},
+         src/.style={solvercard, minimum width=2.95cm, minimum height=0.95cm}}
+\coordinate (bl) at ($(pa.east)+(0.55,0)$);
+\node[stage, anchor=west] (s1) at (bl |- r) {0--13 goats placed};
+\node[stage, anchor=west] (s2) at (bl |- b) {14--19 goats placed};
+\node[stage, anchor=west] (s3) at (bl |- a1) {All 20 placed\\(goats move)};
+\node[src, anchor=west] (t1) at ($(s1.east)+(0.75,0)$) {Fitted networks\\(an estimate)};
+\node[src, anchor=west] (t2) at ($(s2.east)+(0.75,0)$) {Exact search\\down to the table};
+\node[src, anchor=west] (t3) at ($(s3.east)+(0.75,0)$) {Answer table\\(exact)};
+\node[head, anchor=base west] at (ha.base -| s1.west) {(b) Where the score comes from};
+\begin{scope}[on background layer]\draw[panel] ($(pa.south -| s1.west)+(-0.25,0)$) rectangle ($(pa.north -| t1.east)+(0.25,0)$);\end{scope}
+\foreach \i in {1,2,3} {\draw[arr] (s\i.east) -- (t\i.west);}
+\end{tikzpicture}
+\end{document}

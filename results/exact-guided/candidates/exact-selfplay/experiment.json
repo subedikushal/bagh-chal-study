@@ -1,0 +1,33 @@
+{
+  "question": "With the exact-anchored board score as the search's leaf potential, no placement rescue credit, and training on all 8 board symmetries, how strong do AlphaZero and MuZero get in both roles?",
+  "base": "runs/competitive/source (the competitive campaign that finished 2026-12-04)",
+  "change": "patch.apply(exact_fit=runs/experiments/potential/fit1, tie_weight=0.1, rescue='none', symmetry=True): the leaf potential (make_potential -> CompetitiveReward.potential) becomes the exact-anchored value for the side to move plus 0.1 x the campaign's board score; the placement rescue credit is removed from z and from MuZero's move rewards; every training sample (MuZero: every unroll) is seen under a random one of the 8 board symmetries. The placement search keeps a transposition table across calls (verified against the plain search on 1,980 positions). The exact part is scaled by 0.9 so no unfinished position scores as much as a finished game; won and lost movement positions are ordered by DTM alone; drawn positions with an exact value add 0.1 x the goats' mean result over the side to move's moves.",
+  "algorithms": [
+    "alphazero",
+    "muzero"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+  ],
+  "steps_per_role": 300000,
+  "options": [
+    "exact_fit=runs/experiments/potential/fit1",
+    "tie=0.1",
+    "scale=0.9",
+    "reply=0.1",
+    "rescue=none",
+    "symmetry=1",
+    "arm=exact-potential"
+  ],
+  "workers": 16,
+  "evaluation": "training.evaluation.arena --final-only --modes greedy --games 200 --opening-namespace competitive",
+  "baseline": "runs/competitive/{alphazero,muzero}/seed10x",
+  "history": "A first launch at 03:00 used the unscaled score, whose tie-break could lift won positions above a finished win (the greedy goat then cycled into repetition draws); it was stopped after 40 minutes and deleted."
+}

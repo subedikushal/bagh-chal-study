@@ -1,0 +1,43 @@
+{
+  "question": "Each change helped on its own over class teaching (PPO 458/431, A2C 684/512): stronger teaching (256 candidates, batches of 128, 4 steps per rollout) PPO 650/526, A2C 731/609; the exact-score pool opponent (seeds 100-103) PPO 626/475, A2C 742/536; the score oracle PPO 518/488, A2C 670/585 (every tiger seed gained). Combined (score oracle, stronger teaching, exact-score opponent in 25% of episodes), how strong do PPO and A2C get?",
+  "base": "runs/competitive/source (the competitive campaign that finished 2026-12-04)",
+  "change": "As exact-teach-score-strong (teach_set=score, margin 0.02, 256 candidates, batches of 128, teach_updates=4), plus oracle_eps=0.1 --anchor-depths=0 --anchor-weight=0.25.",
+  "algorithms": [
+    "ppo",
+    "a2c"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+  ],
+  "steps_per_role": 2000000,
+  "options": [
+    "exact_fit=runs/experiments/potential/fit1",
+    "tie=0.1",
+    "scale=0.9",
+    "reply=0.1",
+    "rescue=none",
+    "teach=1",
+    "teach_set=score",
+    "teach_margin=0.02",
+    "oracle_eps=0.1",
+    "--teaching=targeted",
+    "--teaching-coefficient=1.0",
+    "--withdrawal-fraction=0",
+    "--anchor-depths=0",
+    "--anchor-weight=0.25",
+    "arm=exact-teach-full",
+    "teach_updates=4",
+    "--teaching-candidates=256",
+    "--teaching-batch-size=128"
+  ],
+  "workers": 16,
+  "evaluation": "training.evaluation.arena --final-only --modes greedy --games 200 --opening-namespace competitive",
+  "baseline": "exact-teach-score-strong (same without the opponent); exact-teach-strong; exact-teach-oracle; exact-teach-score"
+}

@@ -1,0 +1,11 @@
+{
+ "threads": 32,
+ "cpu": "Intel(R) Xeon(R) w7-2595X",
+ "exit_code": 0,
+ "wall_seconds": 210.4,
+ "cpu_seconds": 643.4,
+ "peak_memory_gb": 7.03,
+ "table_bytes": 1411487064,
+ "verification_violations": 0,
+ "identical_to_table": true
+}

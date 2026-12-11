@@ -1,0 +1,41 @@
+{
+  "question": "Exact teaching for both roles lifted AlphaZero by +22/+28 (857/659). Does it lift MuZero the same way?",
+  "base": "runs/competitive/source (the competitive campaign that finished 2026-12-04)",
+  "change": "As exact-selfplay's MuZero (exact score, reply 0.1, no rescue credit, 8 symmetries), plus exact teaching for both roles: every searched root of either role is a teaching candidate (selfplay --teaching targeted, one SearchTeacher per role); per block of 256 of a role's decisions 128 roots are labelled with the moves within 0.02 of the best exact score for the mover, the 64 with the most policy mass off that set are taught with coefficient 1.0, 4 steps per block (teach_updates=4); no withdrawal.",
+  "algorithms": [
+    "muzero"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+  ],
+  "steps_per_role": 300000,
+  "options": [
+    "exact_fit=runs/experiments/potential/fit1",
+    "tie=0.1",
+    "scale=0.9",
+    "reply=0.1",
+    "rescue=none",
+    "symmetry=1",
+    "teach=1",
+    "teach_set=score",
+    "teach_margin=0.02",
+    "teach_updates=4",
+    "--teaching=targeted",
+    "--teaching-coefficient=1.0",
+    "--withdrawal-fraction=0",
+    "--teaching-candidates=128",
+    "--teaching-batch-size=64",
+    "--teaching-block-size=256",
+    "arm=exact-selfplay-teach-muzero"
+  ],
+  "workers": 8,
+  "evaluation": "training.evaluation.arena --final-only --modes greedy --games 200 --opening-namespace competitive",
+  "baseline": "exact-selfplay/muzero (same seeds, without teaching)"
+}

@@ -1,0 +1,30 @@
+name: Feature or improvement
+description: Suggest a gameplay enhancement, documentation improvement, or research addition
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Browser UI / UX
+        - Computer Opponents
+        - Documentation (/guide/ or docs/)
+        - Training / Evaluation / Analysis
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or goal
+      description: What problem does this solve or what experience does it improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you envision it working.
+    validations:
+      required: true

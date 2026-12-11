@@ -1,0 +1,1682 @@
+{
+ "generated_by": "python -m training.tiger_lesson_eval summary",
+ "rule": {
+  "a": "held-out paired tiger Elo difference: 95% interval lies entirely above 0",
+  "b": "holds by identity: the goat checkpoint is byte-identical to the published lesson-2 goat",
+  "c": "strong-goat pooled score improves (95% CI > 0), trap-capture rate does not rise, missed 5th-capture wins do not rise",
+  "d": "tiger class-drop rate on the fixed tiger position set does not rise",
+  "e": "score against the published AlphaZero goat (500 games) improves (95% CI > 0)"
+ },
+ "protocol": {
+  "heldout": "400 games per anchor, greedy, 4 random opening plies, paired bootstrap over opening seeds",
+  "strongest": "200 games each against ab5, ab6, the exact-score goat and the published AlphaZero goat",
+  "headline": "500 games against the published AlphaZero goat (greedy), paired bootstrap over games",
+  "campaign": "200 games per anchor, competitive openings, greedy, 7 anchors, 4 random opening plies"
+ },
+ "algorithms": {
+  "ppo": {
+   "seed": 104,
+   "base": {
+    "goat_lessons": "results/exact-guided/goat-lesson2.json",
+    "tiger_sha256": "e6fc7f575eb317a85c255987f3dcc826e504273889b46ca0fd8428d5ff520275",
+    "goat_sha256": "d4cadabf531d4430326b551876137a1f06b3b267c86b3d7e237b90ca731c78bb",
+    "run_dir": "runs/exact-guided-goat2/ppo/seed104"
+   },
+   "run": {
+    "name": "tiger lesson 1",
+    "run_dir": "runs/exact-guided-tiger1/ppo/seed104",
+    "manifest": {
+     "path": "runs/exact-guided-tiger1/ppo/seed104/manifest.json",
+     "sha256": "3c2e45a385f6a16df1e9851b6696873bc5fc969bb9e3e4fc924841e690825500"
+    },
+    "command": "python -m training.tiger_finetune --algorithm ppo --seed 104 --runs runs/exact-guided-goat2 --out runs/exact-guided-tiger1 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --heavy-weight 8.0 --miss-weight 4.0 --win-margin 0.0005 --weights-from current --rng-seed 0",
+    "git_commit": "bff97b676dd02eec0e2b6cb010eb8c0d0e4af955",
+    "settings": {
+     "algorithm": "ppo",
+     "seed": 104,
+     "runs": "runs/exact-guided-goat2",
+     "out": "runs/exact-guided-tiger1",
+     "rounds": 3,
+     "games_per_round": 4000,
+     "epochs": 30,
+     "lr": 0.001,
+     "batch_size": 256,
+     "heavy_weight": 8.0,
+     "miss_weight": 4.0,
+     "symmetric": true,
+     "margin": 0.02,
+     "win_margin": 0.0005,
+     "epsilon": 0.1,
+     "published_epsilon": 0.05,
+     "exact_epsilon": 0.1,
+     "noisy_epsilon": 0.3,
+     "heldout": 0.1,
+     "max_plies": 600,
+     "rng_seed": 0,
+     "workers": 10,
+     "threads": 1,
+     "opponents": [
+      "published-ppo",
+      "published-a2c",
+      "published-alphazero",
+      "published-muzero",
+      "exact-greedy-e0",
+      "exact-trap-e0",
+      "exact-greedy",
+      "exact-trap",
+      "exact-noisy",
+      "random"
+     ],
+     "opponent_weights": [
+      0.075,
+      0.075,
+      0.125,
+      0.125,
+      0.075,
+      0.125,
+      0.075,
+      0.075,
+      0.15,
+      0.1
+     ],
+     "opening_plies": [
+      0,
+      2,
+      4
+     ],
+     "published": {
+      "ppo": 104,
+      "a2c": 104,
+      "alphazero": 102,
+      "muzero": 101
+     },
+     "chunk_games": 8,
+     "chunk_states": 128,
+     "weights_from": "current",
+     "opponent_runs": null
+    },
+    "rounds": 3,
+    "source": {
+     "checkpoint": "runs/exact-guided-goat2/ppo/seed104/checkpoints/tiger_step2000000.pt",
+     "sha256": "e6fc7f575eb317a85c255987f3dcc826e504273889b46ca0fd8428d5ff520275",
+     "step": 2000000
+    },
+    "output": {
+     "path": "runs/exact-guided-tiger1/ppo/seed104/checkpoints/tiger_step2000000.pt",
+     "sha256": "3c39c0cee43a9e6f7a30095532732f7f3a17125ff22eab479852d7d1e5417877"
+    },
+    "heldout_metrics": {
+     "states": 19935,
+     "kl_tiger": 0.2162,
+     "original_outside_c_rate": 0.0305,
+     "original_outside_c_with_choice": 0.1568,
+     "original_late_outside_c_with_choice": 0.1715,
+     "original_trap_capture_rate": 0.39,
+     "original_missed_win_cap5": 12,
+     "original_win_dtm_miss_rate": 0.3404,
+     "original_fork_miss_rate": 0.4204,
+     "original_outside_t_rate": 0.1948,
+     "outside_c_rate": 0.0216,
+     "outside_c_with_choice": 0.1109,
+     "late_outside_c_with_choice": 0.1313,
+     "trap_capture_rate": 0.3,
+     "missed_win_cap5": 9,
+     "win_dtm_miss_rate": 0.2685,
+     "fork_miss_rate": 0.1657,
+     "outside_t_rate": 0.1412,
+     "states_with_class_choice": 3885,
+     "late_states_with_class_choice": 2391,
+     "states_with_trap_capture": 200,
+     "states_with_fork_choice": 1237,
+     "states_win_movement": 890
+    },
+    "cpu_seconds": 1765.5062,
+    "wall_seconds": 391.5223
+   },
+   "evaluation": {
+    "verdict": {
+     "path": "runs/exact-guided-tiger1/_eval/ppo-a2c/verdict.json",
+     "sha256": "effd8430ca0d3a6513c2705e5067e25ed1b609881a630dc0aae9abb57febaea8"
+    },
+    "namespaces": {
+     "heldout": "tiger1-heldout",
+     "strong": "tiger1-strong",
+     "headline": "tiger1-headline"
+    },
+    "rule": {
+     "a": {
+      "pass": true,
+      "difference": 110.9119,
+      "ci_lo": 99.2972,
+      "ci_hi": 122.9872
+     },
+     "b": {
+      "pass": true,
+      "applies": false,
+      "reason": "the goat files are unchanged"
+     },
+     "c": {
+      "pass": true,
+      "strong_paired": {
+       "before": 0.3319,
+       "after": 0.4575,
+       "difference": 0.1256,
+       "ci_lo": 0.1037,
+       "ci_hi": 0.1475,
+       "games": 800
+      },
+      "trap_capture_rate": {
+       "before": 0.6923,
+       "after": 0.6786,
+       "before_counts": [
+        9,
+        13
+       ],
+       "after_counts": [
+        19,
+        28
+       ]
+      },
+      "missed_win_cap5": {
+       "before": 2,
+       "after": 0
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": -4.7
+     },
+     "e": {
+      "pass": true,
+      "before": 0.288,
+      "after": 0.435,
+      "difference": 0.147,
+      "ci_lo": 0.118,
+      "ci_hi": 0.177,
+      "games": 500
+     }
+    },
+    "passed": true,
+    "failed": []
+   },
+   "decision": {
+    "published": "tiger lesson 1",
+    "by": "the rule"
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/ppo/seed104",
+    "step": 2000000,
+    "goat": {
+     "file": "goat_step2000000.pt",
+     "network": "lesson 2",
+     "sha256": "d4cadabf531d4430326b551876137a1f06b3b267c86b3d7e237b90ca731c78bb"
+    },
+    "tiger": {
+     "file": "tiger_step2000000.pt",
+     "network": "tiger lesson 1",
+     "sha256": "3c39c0cee43a9e6f7a30095532732f7f3a17125ff22eab479852d7d1e5417877"
+    }
+   },
+   "campaign_tiger": {
+    "original": {
+     "elo": 640.6169,
+     "ci_lo": 619.5782,
+     "ci_hi": 663.863,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 738.6114,
+     "ci_lo": 718.4345,
+     "ci_hi": 762.3782,
+     "saturated": false
+    }
+   },
+   "heldout_tiger": {
+    "published": {
+     "elo": 626.0134,
+     "ci_lo": 611.5042,
+     "ci_hi": 640.5489,
+     "saturated": false
+    },
+    "tiger1": {
+     "elo": 736.9253,
+     "ci_lo": 722.198,
+     "ci_hi": 752.6851,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 110.9119,
+     "ci_lo": 99.2972,
+     "ci_hi": 122.9872
+    }
+   },
+   "headline_az_goat": {
+    "original": {
+     "wins": 11,
+     "draws": 266,
+     "losses": 223,
+     "score": 0.288,
+     "captured_per_game": 1.616,
+     "first_blunders": {
+      "lost": 223,
+      "with_class_losing_move": 221,
+      "kind": {
+       "trapped_1ply": 131,
+       "deeper": 89,
+       "bad_capture": 1
+      },
+      "stage": {
+       "movement": 73,
+       "place 14-19": 110,
+       "place 0-9": 25,
+       "place 10-13": 13
+      }
+     }
+    },
+    "published": {
+     "wins": 34,
+     "draws": 367,
+     "losses": 99,
+     "score": 0.435,
+     "captured_per_game": 2.17,
+     "first_blunders": {
+      "lost": 99,
+      "with_class_losing_move": 98,
+      "kind": {
+       "trapped_1ply": 68,
+       "deeper": 29,
+       "bad_capture": 1
+      },
+      "stage": {
+       "movement": 30,
+       "place 14-19": 61,
+       "place 10-13": 5,
+       "place 0-9": 2
+      }
+     }
+    },
+    "paired": {
+     "pass": true,
+     "before": 0.288,
+     "after": 0.435,
+     "difference": 0.147,
+     "ci_lo": 0.118,
+     "ci_hi": 0.177,
+     "games": 500
+    }
+   },
+   "strongest_tiger": {
+    "published": {
+     "ab5": {
+      "wins": 8,
+      "draws": 108,
+      "losses": 84,
+      "score": 0.31,
+      "captured_per_game": 1.775,
+      "reached_win": 48,
+      "converted_win": 8,
+      "trap_captures": 5,
+      "trap_capture_opps": 6,
+      "missed_win_cap5": 0
+     },
+     "ab6": {
+      "wins": 0,
+      "draws": 116,
+      "losses": 84,
+      "score": 0.29,
+      "captured_per_game": 1.335,
+      "reached_win": 7,
+      "converted_win": 0,
+      "trap_captures": 3,
+      "trap_capture_opps": 4,
+      "missed_win_cap5": 0
+     },
+     "exact": {
+      "wins": 0,
+      "draws": 169,
+      "losses": 31,
+      "score": 0.4225,
+      "captured_per_game": 3.215,
+      "reached_win": 0,
+      "converted_win": 0,
+      "trap_captures": 0,
+      "trap_capture_opps": 2,
+      "missed_win_cap5": 0
+     },
+     "az-goat": {
+      "wins": 3,
+      "draws": 116,
+      "losses": 81,
+      "score": 0.305,
+      "captured_per_game": 1.655,
+      "reached_win": 20,
+      "converted_win": 3,
+      "trap_captures": 1,
+      "trap_capture_opps": 1,
+      "missed_win_cap5": 2
+     }
+    },
+    "tiger1": {
+     "ab5": {
+      "wins": 41,
+      "draws": 121,
+      "losses": 38,
+      "score": 0.5075,
+      "captured_per_game": 2.865,
+      "reached_win": 87,
+      "converted_win": 41,
+      "trap_captures": 8,
+      "trap_capture_opps": 11,
+      "missed_win_cap5": 0
+     },
+     "ab6": {
+      "wins": 2,
+      "draws": 166,
+      "losses": 32,
+      "score": 0.425,
+      "captured_per_game": 1.935,
+      "reached_win": 22,
+      "converted_win": 2,
+      "trap_captures": 6,
+      "trap_capture_opps": 10,
+      "missed_win_cap5": 0
+     },
+     "exact": {
+      "wins": 0,
+      "draws": 190,
+      "losses": 10,
+      "score": 0.475,
+      "captured_per_game": 3.51,
+      "reached_win": 1,
+      "converted_win": 0,
+      "trap_captures": 0,
+      "trap_capture_opps": 0,
+      "missed_win_cap5": 0
+     },
+     "az-goat": {
+      "wins": 13,
+      "draws": 143,
+      "losses": 44,
+      "score": 0.4225,
+      "captured_per_game": 2.065,
+      "reached_win": 34,
+      "converted_win": 13,
+      "trap_captures": 5,
+      "trap_capture_opps": 7,
+      "missed_win_cap5": 0
+     }
+    }
+   },
+   "win_conversion_strong": {
+    "published": {
+     "converted": 11,
+     "reached": 75,
+     "rate": 0.1467
+    },
+    "tiger1": {
+     "converted": 56,
+     "reached": 144,
+     "rate": 0.3889
+    }
+   },
+   "class_drop_tiger": {
+    "original": {
+     "drop": 19.8,
+     "half": 1.2
+    },
+    "published": {
+     "drop": 15.1,
+     "half": 1.1
+    }
+   },
+   "cpu_seconds": 1765.5062
+  },
+  "a2c": {
+   "seed": 104,
+   "base": {
+    "goat_lessons": "results/exact-guided/goat-lesson2.json",
+    "tiger_sha256": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08",
+    "goat_sha256": "038d6708b702e1a0c0d64200a6842aff9f3e08fab34a81d74afa3596feee8917",
+    "run_dir": "runs/exact-guided-goat2/a2c/seed104"
+   },
+   "run": {
+    "name": "tiger lesson 1",
+    "run_dir": "runs/exact-guided-tiger1/a2c/seed104",
+    "manifest": {
+     "path": "runs/exact-guided-tiger1/a2c/seed104/manifest.json",
+     "sha256": "55b1a0e211b955f36ae281ba5ff420b16a379b383404c7825dd62621af76c863"
+    },
+    "command": "python -m training.tiger_finetune --algorithm a2c --seed 104 --runs runs/exact-guided-goat2 --out runs/exact-guided-tiger1 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --heavy-weight 8.0 --miss-weight 4.0 --win-margin 0.0005 --weights-from current --rng-seed 0",
+    "git_commit": "bff97b676dd02eec0e2b6cb010eb8c0d0e4af955",
+    "settings": {
+     "algorithm": "a2c",
+     "seed": 104,
+     "runs": "runs/exact-guided-goat2",
+     "out": "runs/exact-guided-tiger1",
+     "rounds": 3,
+     "games_per_round": 4000,
+     "epochs": 30,
+     "lr": 0.001,
+     "batch_size": 256,
+     "heavy_weight": 8.0,
+     "miss_weight": 4.0,
+     "symmetric": true,
+     "margin": 0.02,
+     "win_margin": 0.0005,
+     "epsilon": 0.1,
+     "published_epsilon": 0.05,
+     "exact_epsilon": 0.1,
+     "noisy_epsilon": 0.3,
+     "heldout": 0.1,
+     "max_plies": 600,
+     "rng_seed": 0,
+     "workers": 10,
+     "threads": 1,
+     "opponents": [
+      "published-ppo",
+      "published-a2c",
+      "published-alphazero",
+      "published-muzero",
+      "exact-greedy-e0",
+      "exact-trap-e0",
+      "exact-greedy",
+      "exact-trap",
+      "exact-noisy",
+      "random"
+     ],
+     "opponent_weights": [
+      0.075,
+      0.075,
+      0.125,
+      0.125,
+      0.075,
+      0.125,
+      0.075,
+      0.075,
+      0.15,
+      0.1
+     ],
+     "opening_plies": [
+      0,
+      2,
+      4
+     ],
+     "published": {
+      "ppo": 104,
+      "a2c": 104,
+      "alphazero": 102,
+      "muzero": 101
+     },
+     "chunk_games": 8,
+     "chunk_states": 128,
+     "weights_from": "current",
+     "opponent_runs": null
+    },
+    "rounds": 3,
+    "source": {
+     "checkpoint": "runs/exact-guided-goat2/a2c/seed104/checkpoints/tiger_step2000000.pt",
+     "sha256": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08",
+     "step": 2000000
+    },
+    "output": {
+     "path": "runs/exact-guided-tiger1/a2c/seed104/checkpoints/tiger_step2000000.pt",
+     "sha256": "231d09fb67836540085accd5f4397a2bffe90caa857fee78ece8ed92ff297698"
+    },
+    "heldout_metrics": {
+     "states": 19130,
+     "kl_tiger": 0.1615,
+     "original_outside_c_rate": 0.0269,
+     "original_outside_c_with_choice": 0.1389,
+     "original_late_outside_c_with_choice": 0.1587,
+     "original_trap_capture_rate": 0.325,
+     "original_missed_win_cap5": 3,
+     "original_win_dtm_miss_rate": 0.2894,
+     "original_fork_miss_rate": 0.3501,
+     "original_outside_t_rate": 0.1645,
+     "outside_c_rate": 0.0209,
+     "outside_c_with_choice": 0.1078,
+     "late_outside_c_with_choice": 0.1301,
+     "trap_capture_rate": 0.215,
+     "missed_win_cap5": 4,
+     "win_dtm_miss_rate": 0.2552,
+     "fork_miss_rate": 0.1721,
+     "outside_t_rate": 0.129,
+     "states_with_class_choice": 3700,
+     "late_states_with_class_choice": 2275,
+     "states_with_trap_capture": 200,
+     "states_with_fork_choice": 1174,
+     "states_win_movement": 819
+    },
+    "cpu_seconds": 1731.1763,
+    "wall_seconds": 381.6702
+   },
+   "evaluation": {
+    "verdict": {
+     "path": "runs/exact-guided-tiger1/_eval/ppo-a2c/verdict.json",
+     "sha256": "effd8430ca0d3a6513c2705e5067e25ed1b609881a630dc0aae9abb57febaea8"
+    },
+    "namespaces": {
+     "heldout": "tiger1-heldout",
+     "strong": "tiger1-strong",
+     "headline": "tiger1-headline"
+    },
+    "rule": {
+     "a": {
+      "pass": true,
+      "difference": 46.9207,
+      "ci_lo": 36.0872,
+      "ci_hi": 58.0135
+     },
+     "b": {
+      "pass": true,
+      "applies": false,
+      "reason": "the goat files are unchanged"
+     },
+     "c": {
+      "pass": true,
+      "strong_paired": {
+       "before": 0.3919,
+       "after": 0.4425,
+       "difference": 0.0506,
+       "ci_lo": 0.03,
+       "ci_hi": 0.0712,
+       "games": 800
+      },
+      "trap_capture_rate": {
+       "before": 0.9375,
+       "after": 0.6061,
+       "before_counts": [
+        15,
+        16
+       ],
+       "after_counts": [
+        20,
+        33
+       ]
+      },
+      "missed_win_cap5": {
+       "before": 0,
+       "after": 0
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": -2.9
+     },
+     "e": {
+      "pass": true,
+      "before": 0.383,
+      "after": 0.459,
+      "difference": 0.076,
+      "ci_lo": 0.053,
+      "ci_hi": 0.099,
+      "games": 500
+     }
+    },
+    "passed": true,
+    "failed": []
+   },
+   "decision": {
+    "published": "tiger lesson 1",
+    "by": "the rule"
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/a2c/seed104",
+    "step": 2000000,
+    "goat": {
+     "file": "goat_step2000000.pt",
+     "network": "lesson 2 fix round",
+     "sha256": "038d6708b702e1a0c0d64200a6842aff9f3e08fab34a81d74afa3596feee8917"
+    },
+    "tiger": {
+     "file": "tiger_step2000000.pt",
+     "network": "tiger lesson 1",
+     "sha256": "231d09fb67836540085accd5f4397a2bffe90caa857fee78ece8ed92ff297698"
+    }
+   },
+   "campaign_tiger": {
+    "original": {
+     "elo": 665.239,
+     "ci_lo": 645.785,
+     "ci_hi": 686.2683,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 707.2514,
+     "ci_lo": 685.5629,
+     "ci_hi": 729.3819,
+     "saturated": false
+    }
+   },
+   "heldout_tiger": {
+    "published": {
+     "elo": 663.3028,
+     "ci_lo": 649.208,
+     "ci_hi": 679.2572,
+     "saturated": false
+    },
+    "tiger1": {
+     "elo": 710.2236,
+     "ci_lo": 694.8198,
+     "ci_hi": 726.5901,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 46.9207,
+     "ci_lo": 36.0872,
+     "ci_hi": 58.0135
+    }
+   },
+   "headline_az_goat": {
+    "original": {
+     "wins": 16,
+     "draws": 351,
+     "losses": 133,
+     "score": 0.383,
+     "captured_per_game": 1.782,
+     "first_blunders": {
+      "lost": 133,
+      "with_class_losing_move": 127,
+      "kind": {
+       "trapped_1ply": 65,
+       "deeper": 62
+      },
+      "stage": {
+       "place 14-19": 86,
+       "movement": 27,
+       "place 0-9": 11,
+       "place 10-13": 3
+      }
+     }
+    },
+    "published": {
+     "wins": 25,
+     "draws": 409,
+     "losses": 66,
+     "score": 0.459,
+     "captured_per_game": 2.238,
+     "first_blunders": {
+      "lost": 66,
+      "with_class_losing_move": 64,
+      "kind": {
+       "deeper": 24,
+       "trapped_1ply": 40
+      },
+      "stage": {
+       "place 14-19": 52,
+       "movement": 11,
+       "place 0-9": 1
+      }
+     }
+    },
+    "paired": {
+     "pass": true,
+     "before": 0.383,
+     "after": 0.459,
+     "difference": 0.076,
+     "ci_lo": 0.053,
+     "ci_hi": 0.099,
+     "games": 500
+    }
+   },
+   "strongest_tiger": {
+    "published": {
+     "ab5": {
+      "wins": 11,
+      "draws": 133,
+      "losses": 56,
+      "score": 0.3875,
+      "captured_per_game": 1.91,
+      "reached_win": 54,
+      "converted_win": 11,
+      "trap_captures": 7,
+      "trap_capture_opps": 7,
+      "missed_win_cap5": 0
+     },
+     "ab6": {
+      "wins": 3,
+      "draws": 136,
+      "losses": 61,
+      "score": 0.355,
+      "captured_per_game": 1.435,
+      "reached_win": 12,
+      "converted_win": 3,
+      "trap_captures": 6,
+      "trap_capture_opps": 6,
+      "missed_win_cap5": 0
+     },
+     "exact": {
+      "wins": 0,
+      "draws": 188,
+      "losses": 12,
+      "score": 0.47,
+      "captured_per_game": 3.425,
+      "reached_win": 0,
+      "converted_win": 0,
+      "trap_captures": 0,
+      "trap_capture_opps": 0,
+      "missed_win_cap5": 0
+     },
+     "az-goat": {
+      "wins": 8,
+      "draws": 126,
+      "losses": 66,
+      "score": 0.355,
+      "captured_per_game": 1.7,
+      "reached_win": 26,
+      "converted_win": 8,
+      "trap_captures": 2,
+      "trap_capture_opps": 3,
+      "missed_win_cap5": 0
+     }
+    },
+    "tiger1": {
+     "ab5": {
+      "wins": 29,
+      "draws": 123,
+      "losses": 48,
+      "score": 0.4525,
+      "captured_per_game": 2.415,
+      "reached_win": 66,
+      "converted_win": 29,
+      "trap_captures": 14,
+      "trap_capture_opps": 16,
+      "missed_win_cap5": 0
+     },
+     "ab6": {
+      "wins": 4,
+      "draws": 151,
+      "losses": 45,
+      "score": 0.3975,
+      "captured_per_game": 1.82,
+      "reached_win": 23,
+      "converted_win": 4,
+      "trap_captures": 2,
+      "trap_capture_opps": 12,
+      "missed_win_cap5": 0
+     },
+     "exact": {
+      "wins": 1,
+      "draws": 185,
+      "losses": 14,
+      "score": 0.4675,
+      "captured_per_game": 3.475,
+      "reached_win": 3,
+      "converted_win": 1,
+      "trap_captures": 0,
+      "trap_capture_opps": 0,
+      "missed_win_cap5": 0
+     },
+     "az-goat": {
+      "wins": 11,
+      "draws": 159,
+      "losses": 30,
+      "score": 0.4525,
+      "captured_per_game": 2.315,
+      "reached_win": 41,
+      "converted_win": 11,
+      "trap_captures": 4,
+      "trap_capture_opps": 5,
+      "missed_win_cap5": 0
+     }
+    }
+   },
+   "win_conversion_strong": {
+    "published": {
+     "converted": 22,
+     "reached": 92,
+     "rate": 0.2391
+    },
+    "tiger1": {
+     "converted": 45,
+     "reached": 133,
+     "rate": 0.3383
+    }
+   },
+   "class_drop_tiger": {
+    "original": {
+     "drop": 17.4,
+     "half": 1.2
+    },
+    "published": {
+     "drop": 14.5,
+     "half": 1.1
+    }
+   },
+   "cpu_seconds": 1731.1763
+  },
+  "alphazero": {
+   "seed": 102,
+   "base": {
+    "goat_lessons": "results/exact-guided/goat-lesson2.json",
+    "tiger_sha256": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404",
+    "goat_sha256": "eedb91187553f18b03bb4c1bfc84b732f0b1cc1fc15fec6f6c74e9c31b704ff1",
+    "run_dir": "runs/exact-guided-goat2/alphazero/seed102"
+   },
+   "run": {
+    "name": "tiger lesson 1",
+    "run_dir": "runs/exact-guided-tiger1/alphazero/seed102",
+    "manifest": {
+     "path": "runs/exact-guided-tiger1/alphazero/seed102/manifest.json",
+     "sha256": "462afbe2f56b5079aade2f19a90ae2cd7477414daa12e69b49c6031548888c9b"
+    },
+    "command": "python -m training.tiger_finetune --algorithm alphazero --seed 102 --runs runs/exact-guided-goat2 --out runs/exact-guided-tiger1 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --heavy-weight 8.0 --miss-weight 4.0 --win-margin 0.0005 --weights-from current --rng-seed 0",
+    "git_commit": "bff97b676dd02eec0e2b6cb010eb8c0d0e4af955",
+    "settings": {
+     "algorithm": "alphazero",
+     "seed": 102,
+     "runs": "runs/exact-guided-goat2",
+     "out": "runs/exact-guided-tiger1",
+     "rounds": 3,
+     "games_per_round": 4000,
+     "epochs": 30,
+     "lr": 0.001,
+     "batch_size": 256,
+     "heavy_weight": 8.0,
+     "miss_weight": 4.0,
+     "symmetric": true,
+     "margin": 0.02,
+     "win_margin": 0.0005,
+     "epsilon": 0.1,
+     "published_epsilon": 0.05,
+     "exact_epsilon": 0.1,
+     "noisy_epsilon": 0.3,
+     "heldout": 0.1,
+     "max_plies": 600,
+     "rng_seed": 0,
+     "workers": 12,
+     "threads": 4,
+     "opponents": [
+      "published-ppo",
+      "published-a2c",
+      "published-alphazero",
+      "published-muzero",
+      "exact-greedy-e0",
+      "exact-trap-e0",
+      "exact-greedy",
+      "exact-trap",
+      "exact-noisy",
+      "random"
+     ],
+     "opponent_weights": [
+      0.075,
+      0.075,
+      0.125,
+      0.125,
+      0.075,
+      0.125,
+      0.075,
+      0.075,
+      0.15,
+      0.1
+     ],
+     "opening_plies": [
+      0,
+      2,
+      4
+     ],
+     "published": {
+      "ppo": 104,
+      "a2c": 104,
+      "alphazero": 102,
+      "muzero": 101
+     },
+     "chunk_games": 8,
+     "chunk_states": 128,
+     "weights_from": "current",
+     "opponent_runs": null
+    },
+    "rounds": 3,
+    "source": {
+     "checkpoint": "runs/exact-guided-goat2/alphazero/seed102/checkpoints/tiger_step300109.pt",
+     "sha256": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404",
+     "step": 300109
+    },
+    "output": {
+     "path": "runs/exact-guided-tiger1/alphazero/seed102/checkpoints/tiger_step300109.pt",
+     "sha256": "13b0664509851421e888e1719008dcc434b69dfadf21b6ec023db6606932006c"
+    },
+    "heldout_metrics": {
+     "states": 18746,
+     "kl_tiger": 0.3741,
+     "original_outside_c_rate": 0.028,
+     "original_outside_c_with_choice": 0.1333,
+     "original_late_outside_c_with_choice": 0.1483,
+     "original_trap_capture_rate": 0.4423,
+     "original_missed_win_cap5": 0,
+     "original_win_dtm_miss_rate": 0.3124,
+     "original_fork_miss_rate": 0.4098,
+     "original_outside_t_rate": 0.192,
+     "outside_c_rate": 0.0182,
+     "outside_c_with_choice": 0.087,
+     "late_outside_c_with_choice": 0.1095,
+     "trap_capture_rate": 0.2308,
+     "missed_win_cap5": 1,
+     "win_dtm_miss_rate": 0.2627,
+     "fork_miss_rate": 0.091,
+     "outside_t_rate": 0.1137,
+     "states_with_class_choice": 3932,
+     "late_states_with_class_choice": 2347,
+     "states_with_trap_capture": 208,
+     "states_with_fork_choice": 1198,
+     "states_win_movement": 906
+    },
+    "cpu_seconds": 5792.7969,
+    "wall_seconds": 1234.5048
+   },
+   "evaluation": {
+    "verdict": {
+     "path": "runs/exact-guided-tiger1/_eval/alphazero/verdict.json",
+     "sha256": "e78cfbc077a5c9fa63f3d0350225a9533e0b5f242f5bf8edd0eef350733baa2c"
+    },
+    "namespaces": {
+     "heldout": "tiger1-heldout",
+     "strong": "tiger1-strong",
+     "headline": "tiger1-headline"
+    },
+    "rule": {
+     "a": {
+      "pass": true,
+      "difference": 117.6796,
+      "ci_lo": 104.58,
+      "ci_hi": 130.8756
+     },
+     "b": {
+      "pass": true,
+      "applies": false,
+      "reason": "the goat files are unchanged"
+     },
+     "c": {
+      "pass": true,
+      "strong_paired": {
+       "before": 0.3862,
+       "after": 0.4788,
+       "difference": 0.0925,
+       "ci_lo": 0.0712,
+       "ci_hi": 0.1156,
+       "games": 800
+      },
+      "trap_capture_rate": {
+       "before": 0.8966,
+       "after": 0.4412,
+       "before_counts": [
+        26,
+        29
+       ],
+       "after_counts": [
+        15,
+        34
+       ]
+      },
+      "missed_win_cap5": {
+       "before": 0,
+       "after": 0
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": -5.4
+     },
+     "e": {
+      "pass": true,
+      "before": 0.362,
+      "after": 0.501,
+      "difference": 0.139,
+      "ci_lo": 0.112,
+      "ci_hi": 0.167,
+      "games": 500
+     }
+    },
+    "passed": true,
+    "failed": []
+   },
+   "decision": {
+    "published": "tiger lesson 1",
+    "by": "the rule"
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/alphazero/seed102",
+    "step": 300109,
+    "goat": {
+     "file": "goat_step300109.pt",
+     "network": "lesson 2 fix round",
+     "sha256": "eedb91187553f18b03bb4c1bfc84b732f0b1cc1fc15fec6f6c74e9c31b704ff1"
+    },
+    "tiger": {
+     "file": "tiger_step300109.pt",
+     "network": "tiger lesson 1",
+     "sha256": "13b0664509851421e888e1719008dcc434b69dfadf21b6ec023db6606932006c"
+    }
+   },
+   "campaign_tiger": {
+    "original": {
+     "elo": 666.2847,
+     "ci_lo": 645.1105,
+     "ci_hi": 686.974,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 770.4879,
+     "ci_lo": 748.6828,
+     "ci_hi": 791.474,
+     "saturated": false
+    }
+   },
+   "heldout_tiger": {
+    "published": {
+     "elo": 652.6813,
+     "ci_lo": 638.1166,
+     "ci_hi": 667.6702,
+     "saturated": false
+    },
+    "tiger1": {
+     "elo": 770.3609,
+     "ci_lo": 754.2039,
+     "ci_hi": 785.7492,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 117.6796,
+     "ci_lo": 104.58,
+     "ci_hi": 130.8756
+    }
+   },
+   "headline_az_goat": {
+    "original": {
+     "wins": 11,
+     "draws": 340,
+     "losses": 149,
+     "score": 0.362,
+     "captured_per_game": 2.186,
+     "first_blunders": {
+      "lost": 149,
+      "with_class_losing_move": 143,
+      "kind": {
+       "deeper": 44,
+       "trapped_1ply": 94,
+       "bad_capture": 5
+      },
+      "stage": {
+       "place 14-19": 85,
+       "movement": 31,
+       "place 0-9": 18,
+       "place 10-13": 9
+      }
+     }
+    },
+    "published": {
+     "wins": 51,
+     "draws": 399,
+     "losses": 50,
+     "score": 0.501,
+     "captured_per_game": 2.518,
+     "first_blunders": {
+      "lost": 50,
+      "with_class_losing_move": 48,
+      "kind": {
+       "trapped_1ply": 31,
+       "deeper": 17
+      },
+      "stage": {
+       "movement": 10,
+       "place 14-19": 35,
+       "place 10-13": 2,
+       "place 0-9": 1
+      }
+     }
+    },
+    "paired": {
+     "pass": true,
+     "before": 0.362,
+     "after": 0.501,
+     "difference": 0.139,
+     "ci_lo": 0.112,
+     "ci_hi": 0.167,
+     "games": 500
+    }
+   },
+   "strongest_tiger": {
+    "published": {
+     "ab5": {
+      "wins": 42,
+      "draws": 98,
+      "losses": 60,
+      "score": 0.455,
+      "captured_per_game": 2.81,
+      "reached_win": 110,
+      "converted_win": 42,
+      "trap_captures": 10,
+      "trap_capture_opps": 11,
+      "missed_win_cap5": 0
+     },
+     "ab6": {
+      "wins": 4,
+      "draws": 136,
+      "losses": 60,
+      "score": 0.36,
+      "captured_per_game": 1.745,
+      "reached_win": 16,
+      "converted_win": 4,
+      "trap_captures": 9,
+      "trap_capture_opps": 9,
+      "missed_win_cap5": 0
+     },
+     "exact": {
+      "wins": 1,
+      "draws": 150,
+      "losses": 49,
+      "score": 0.38,
+      "captured_per_game": 3.265,
+      "reached_win": 2,
+      "converted_win": 1,
+      "trap_captures": 3,
+      "trap_capture_opps": 3,
+      "missed_win_cap5": 0
+     },
+     "az-goat": {
+      "wins": 9,
+      "draws": 122,
+      "losses": 69,
+      "score": 0.35,
+      "captured_per_game": 1.98,
+      "reached_win": 28,
+      "converted_win": 9,
+      "trap_captures": 4,
+      "trap_capture_opps": 6,
+      "missed_win_cap5": 0
+     }
+    },
+    "tiger1": {
+     "ab5": {
+      "wins": 42,
+      "draws": 137,
+      "losses": 21,
+      "score": 0.5525,
+      "captured_per_game": 3.1,
+      "reached_win": 100,
+      "converted_win": 42,
+      "trap_captures": 11,
+      "trap_capture_opps": 20,
+      "missed_win_cap5": 0
+     },
+     "ab6": {
+      "wins": 3,
+      "draws": 170,
+      "losses": 27,
+      "score": 0.44,
+      "captured_per_game": 1.995,
+      "reached_win": 23,
+      "converted_win": 3,
+      "trap_captures": 0,
+      "trap_capture_opps": 9,
+      "missed_win_cap5": 0
+     },
+     "exact": {
+      "wins": 0,
+      "draws": 184,
+      "losses": 16,
+      "score": 0.46,
+      "captured_per_game": 3.55,
+      "reached_win": 0,
+      "converted_win": 0,
+      "trap_captures": 2,
+      "trap_capture_opps": 2,
+      "missed_win_cap5": 0
+     },
+     "az-goat": {
+      "wins": 18,
+      "draws": 149,
+      "losses": 33,
+      "score": 0.4625,
+      "captured_per_game": 2.39,
+      "reached_win": 45,
+      "converted_win": 18,
+      "trap_captures": 2,
+      "trap_capture_opps": 3,
+      "missed_win_cap5": 0
+     }
+    }
+   },
+   "win_conversion_strong": {
+    "published": {
+     "converted": 56,
+     "reached": 156,
+     "rate": 0.359
+    },
+    "tiger1": {
+     "converted": 63,
+     "reached": 168,
+     "rate": 0.375
+    }
+   },
+   "class_drop_tiger": {
+    "original": {
+     "drop": 18.2,
+     "half": 1.2
+    },
+    "published": {
+     "drop": 12.8,
+     "half": 1.0
+    }
+   },
+   "cpu_seconds": 5792.7969
+  },
+  "muzero": {
+   "seed": 101,
+   "base": {
+    "goat_lessons": "results/exact-guided/goat-lesson2.json",
+    "tiger_sha256": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9",
+    "goat_sha256": "dce60ba91bf42d6b204c5435be1d982a486e6f33bd65e27b6353b1086213c047",
+    "run_dir": "runs/exact-guided-goat2/muzero/seed101"
+   },
+   "run": {
+    "name": "tiger lesson 1",
+    "run_dir": "runs/exact-guided-tiger1/muzero/seed101",
+    "manifest": {
+     "path": "runs/exact-guided-tiger1/muzero/seed101/manifest.json",
+     "sha256": "4a2c5d194e737e94958cd836cac173a64f9ad3ab6867819acf2aeeb9cbe8a66d"
+    },
+    "command": "python -m training.tiger_finetune --algorithm muzero --seed 101 --runs runs/exact-guided-goat2 --out runs/exact-guided-tiger1 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --heavy-weight 8.0 --miss-weight 4.0 --win-margin 0.0005 --weights-from current --rng-seed 0",
+    "git_commit": "bff97b676dd02eec0e2b6cb010eb8c0d0e4af955",
+    "settings": {
+     "algorithm": "muzero",
+     "seed": 101,
+     "runs": "runs/exact-guided-goat2",
+     "out": "runs/exact-guided-tiger1",
+     "rounds": 3,
+     "games_per_round": 4000,
+     "epochs": 30,
+     "lr": 0.001,
+     "batch_size": 256,
+     "heavy_weight": 8.0,
+     "miss_weight": 4.0,
+     "symmetric": true,
+     "margin": 0.02,
+     "win_margin": 0.0005,
+     "epsilon": 0.1,
+     "published_epsilon": 0.05,
+     "exact_epsilon": 0.1,
+     "noisy_epsilon": 0.3,
+     "heldout": 0.1,
+     "max_plies": 600,
+     "rng_seed": 0,
+     "workers": 12,
+     "threads": 6,
+     "opponents": [
+      "published-ppo",
+      "published-a2c",
+      "published-alphazero",
+      "published-muzero",
+      "exact-greedy-e0",
+      "exact-trap-e0",
+      "exact-greedy",
+      "exact-trap",
+      "exact-noisy",
+      "random"
+     ],
+     "opponent_weights": [
+      0.075,
+      0.075,
+      0.125,
+      0.125,
+      0.075,
+      0.125,
+      0.075,
+      0.075,
+      0.15,
+      0.1
+     ],
+     "opening_plies": [
+      0,
+      2,
+      4
+     ],
+     "published": {
+      "ppo": 104,
+      "a2c": 104,
+      "alphazero": 102,
+      "muzero": 101
+     },
+     "chunk_games": 8,
+     "chunk_states": 128,
+     "weights_from": "current",
+     "opponent_runs": null
+    },
+    "rounds": 3,
+    "source": {
+     "checkpoint": "runs/exact-guided-goat2/muzero/seed101/checkpoints/tiger_step300109.pt",
+     "sha256": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9",
+     "step": 300109
+    },
+    "output": {
+     "path": "runs/exact-guided-tiger1/muzero/seed101/checkpoints/tiger_step300109.pt",
+     "sha256": "551c0ab3650201b08de570351bbc88a3158b76ef59afb66a2c04a299eaa6561f"
+    },
+    "heldout_metrics": {
+     "states": 19624,
+     "kl_tiger": 0.36,
+     "original_outside_c_rate": 0.0339,
+     "original_outside_c_with_choice": 0.1698,
+     "original_late_outside_c_with_choice": 0.1788,
+     "original_trap_capture_rate": 0.5322,
+     "original_missed_win_cap5": 0,
+     "original_win_dtm_miss_rate": 0.3275,
+     "original_fork_miss_rate": 0.5644,
+     "original_outside_t_rate": 0.2416,
+     "outside_c_rate": 0.0174,
+     "outside_c_with_choice": 0.0872,
+     "late_outside_c_with_choice": 0.1096,
+     "trap_capture_rate": 0.1813,
+     "missed_win_cap5": 0,
+     "win_dtm_miss_rate": 0.2513,
+     "fork_miss_rate": 0.1034,
+     "outside_t_rate": 0.1226,
+     "states_with_class_choice": 3923,
+     "late_states_with_class_choice": 2326,
+     "states_with_trap_capture": 171,
+     "states_with_fork_choice": 1219,
+     "states_win_movement": 748
+    },
+    "cpu_seconds": 15206.2955,
+    "wall_seconds": 2466.0519
+   },
+   "evaluation": {
+    "verdict": {
+     "path": "runs/exact-guided-tiger1/_eval/muzero/verdict.json",
+     "sha256": "936c6de4fb4fa5fd0abb2ba2e33f1506ffe5c77c862f253a11be1a4f2fa97ab9"
+    },
+    "namespaces": {
+     "heldout": "tiger1-heldout",
+     "strong": "tiger1-strong",
+     "headline": "tiger1-headline"
+    },
+    "rule": {
+     "a": {
+      "pass": true,
+      "difference": 160.5636,
+      "ci_lo": 147.992,
+      "ci_hi": 173.7737
+     },
+     "b": {
+      "pass": true,
+      "applies": false,
+      "reason": "the goat files are unchanged"
+     },
+     "c": {
+      "pass": true,
+      "strong_paired": {
+       "before": 0.2431,
+       "after": 0.4631,
+       "difference": 0.22,
+       "ci_lo": 0.1956,
+       "ci_hi": 0.2438,
+       "games": 800
+      },
+      "trap_capture_rate": {
+       "before": 1.0,
+       "after": 0.475,
+       "before_counts": [
+        28,
+        28
+       ],
+       "after_counts": [
+        19,
+        40
+       ]
+      },
+      "missed_win_cap5": {
+       "before": 0,
+       "after": 0
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": -8.5
+     },
+     "e": {
+      "pass": true,
+      "before": 0.265,
+      "after": 0.391,
+      "difference": 0.126,
+      "ci_lo": 0.097,
+      "ci_hi": 0.155,
+      "games": 500
+     }
+    },
+    "passed": true,
+    "failed": []
+   },
+   "decision": {
+    "published": "tiger lesson 1",
+    "by": "the rule"
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/muzero/seed101",
+    "step": 300109,
+    "goat": {
+     "file": "goat_step300109.pt",
+     "network": "lesson 2 fix round",
+     "sha256": "dce60ba91bf42d6b204c5435be1d982a486e6f33bd65e27b6353b1086213c047"
+    },
+    "tiger": {
+     "file": "tiger_step300109.pt",
+     "network": "tiger lesson 1",
+     "sha256": "551c0ab3650201b08de570351bbc88a3158b76ef59afb66a2c04a299eaa6561f"
+    }
+   },
+   "campaign_tiger": {
+    "original": {
+     "elo": 550.551,
+     "ci_lo": 528.2302,
+     "ci_hi": 570.4896,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 713.008,
+     "ci_lo": 693.3244,
+     "ci_hi": 734.5377,
+     "saturated": false
+    }
+   },
+   "heldout_tiger": {
+    "published": {
+     "elo": 552.0072,
+     "ci_lo": 537.1425,
+     "ci_hi": 565.6943,
+     "saturated": false
+    },
+    "tiger1": {
+     "elo": 712.5709,
+     "ci_lo": 698.0182,
+     "ci_hi": 727.3334,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 160.5636,
+     "ci_lo": 147.992,
+     "ci_hi": 173.7737
+    }
+   },
+   "headline_az_goat": {
+    "original": {
+     "wins": 22,
+     "draws": 221,
+     "losses": 257,
+     "score": 0.265,
+     "captured_per_game": 1.544,
+     "first_blunders": {
+      "lost": 257,
+      "with_class_losing_move": 208,
+      "kind": {
+       "trapped_1ply": 93,
+       "deeper": 113,
+       "bad_capture": 2
+      },
+      "stage": {
+       "place 14-19": 119,
+       "place 10-13": 43,
+       "place 0-9": 37,
+       "movement": 9
+      }
+     }
+    },
+    "published": {
+     "wins": 15,
+     "draws": 361,
+     "losses": 124,
+     "score": 0.391,
+     "captured_per_game": 1.964,
+     "first_blunders": {
+      "lost": 124,
+      "with_class_losing_move": 122,
+      "kind": {
+       "trapped_1ply": 50,
+       "deeper": 69,
+       "bad_capture": 3
+      },
+      "stage": {
+       "place 14-19": 90,
+       "movement": 21,
+       "place 10-13": 6,
+       "place 0-9": 5
+      }
+     }
+    },
+    "paired": {
+     "pass": true,
+     "before": 0.265,
+     "after": 0.391,
+     "difference": 0.126,
+     "ci_lo": 0.097,
+     "ci_hi": 0.155,
+     "games": 500
+    }
+   },
+   "strongest_tiger": {
+    "published": {
+     "ab5": {
+      "wins": 16,
+      "draws": 78,
+      "losses": 106,
+      "score": 0.275,
+      "captured_per_game": 1.87,
+      "reached_win": 56,
+      "converted_win": 16,
+      "trap_captures": 12,
+      "trap_capture_opps": 12,
+      "missed_win_cap5": 0
+     },
+     "ab6": {
+      "wins": 1,
+      "draws": 69,
+      "losses": 130,
+      "score": 0.1775,
+      "captured_per_game": 1.25,
+      "reached_win": 10,
+      "converted_win": 1,
+      "trap_captures": 9,
+      "trap_capture_opps": 9,
+      "missed_win_cap5": 0
+     },
+     "exact": {
+      "wins": 2,
+      "draws": 103,
+      "losses": 95,
+      "score": 0.2675,
+      "captured_per_game": 2.59,
+      "reached_win": 6,
+      "converted_win": 2,
+      "trap_captures": 2,
+      "trap_capture_opps": 2,
+      "missed_win_cap5": 0
+     },
+     "az-goat": {
+      "wins": 8,
+      "draws": 85,
+      "losses": 107,
+      "score": 0.2525,
+      "captured_per_game": 1.53,
+      "reached_win": 18,
+      "converted_win": 8,
+      "trap_captures": 5,
+      "trap_capture_opps": 5,
+      "missed_win_cap5": 0
+     }
+    },
+    "tiger1": {
+     "ab5": {
+      "wins": 64,
+      "draws": 92,
+      "losses": 44,
+      "score": 0.55,
+      "captured_per_game": 3.22,
+      "reached_win": 119,
+      "converted_win": 64,
+      "trap_captures": 13,
+      "trap_capture_opps": 20,
+      "missed_win_cap5": 0
+     },
+     "ab6": {
+      "wins": 7,
+      "draws": 154,
+      "losses": 39,
+      "score": 0.42,
+      "captured_per_game": 2.475,
+      "reached_win": 21,
+      "converted_win": 7,
+      "trap_captures": 5,
+      "trap_capture_opps": 18,
+      "missed_win_cap5": 0
+     },
+     "exact": {
+      "wins": 0,
+      "draws": 184,
+      "losses": 16,
+      "score": 0.46,
+      "captured_per_game": 3.545,
+      "reached_win": 0,
+      "converted_win": 0,
+      "trap_captures": 0,
+      "trap_capture_opps": 0,
+      "missed_win_cap5": 0
+     },
+     "az-goat": {
+      "wins": 10,
+      "draws": 149,
+      "losses": 41,
+      "score": 0.4225,
+      "captured_per_game": 2.185,
+      "reached_win": 40,
+      "converted_win": 10,
+      "trap_captures": 1,
+      "trap_capture_opps": 2,
+      "missed_win_cap5": 0
+     }
+    }
+   },
+   "win_conversion_strong": {
+    "published": {
+     "converted": 27,
+     "reached": 90,
+     "rate": 0.3
+    },
+    "tiger1": {
+     "converted": 81,
+     "reached": 180,
+     "rate": 0.45
+    }
+   },
+   "class_drop_tiger": {
+    "original": {
+     "drop": 22.9,
+     "half": 1.3
+    },
+    "published": {
+     "drop": 14.4,
+     "half": 1.1
+    }
+   },
+   "cpu_seconds": 15206.2955
+  }
+ }
+}

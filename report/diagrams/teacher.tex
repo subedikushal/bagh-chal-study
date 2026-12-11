@@ -1,0 +1,29 @@
+% The teacher's example position (generated/teacher_board.tex, from guide-data's exactTeaching), in the website's board
+% style (boardstyle.tex): goats to place their second goat; the tiger on B1 can jump the goat on C1 and land on D1. Every
+% legal placement carries the solver's result as a disc (all draws here); the teacher keeps only the placements within
+% 0.02 of the best score, here D1 (green ring). Row 1 is at the top, as in the game.
+% Grid: 1 unit = 0.78 cm; points at (col, -row), so the board's points run over y -4..0; file letters above the frame at
+% y 1.15, rank numbers left of it at x -1.15; the capture arc dips under the goat on C1, as on the website.
+\documentclass[11pt,tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,scale=0.85,semibold]{inter}
+\usetikzlibrary{arrows.meta,positioning,calc,shadows}
+\begin{document}
+\begin{tikzpicture}[x=0.78cm, y=0.78cm]
+\input{styles}
+\input{boardstyle}
+\woodboard[-4]
+\foreach \c/\l in {0/A,1/B,2/C,3/D,4/E} {\node[font=\footnotesize\bfseries, text=muted] at (\c,1.15) {\l};}
+\foreach \r in {0,...,4} {\node[font=\footnotesize\bfseries, text=muted] at (-1.15,-\r) {\the\numexpr\r+1\relax};}
+\newcommand{\tchtiger}[2]{\node[tigerpiece] at (#1,-#2) {};}
+\newcommand{\tchgoat}[2]{\node[goatpiece] at (#1,-#2) {};}
+\newcommand{\tchmove}[4]{%
+  \if#3W\node[rwin] at (#1,-#2) {W};\fi
+  \if#3D\node[rdraw] at (#1,-#2) {D};\fi
+  \if#3L\node[rloss] at (#1,-#2) {L};\fi
+  \ifnum#4=1 \node[taught] at (#1,-#2) {};\fi}
+\input{../generated/teacher_board}
+\node[threat] at (2,0) {};
+\draw[jump, shorten <=3.0mm, shorten >=3.3mm] (1,0) to[bend right=55] (3,0);
+\end{tikzpicture}
+\end{document}

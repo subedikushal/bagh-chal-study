@@ -1,0 +1,17 @@
+role,algorithm,arm,mean,ci_lo,ci_hi
+goat,PPO,competitive,169.9,155.9,183.9
+goat,PPO,exact-guided,738.5,718.3,758.7
+goat,A2C,competitive,70.6,4.4,136.8
+goat,A2C,exact-guided,807.4,790.5,824.4
+goat,AlphaZero,competitive,586.9,566.7,607.2
+goat,AlphaZero,exact-guided,868.4,860.8,876.0
+goat,MuZero,competitive,146.4,116.1,176.7
+goat,MuZero,exact-guided,778.3,772.0,784.6
+tiger,PPO,competitive,278.4,261.1,295.7
+tiger,PPO,exact-guided,633.9,623.7,644.0
+tiger,A2C,competitive,286.9,262.4,311.4
+tiger,A2C,exact-guided,674.3,668.1,680.6
+tiger,AlphaZero,competitive,574.1,561.3,586.8
+tiger,AlphaZero,exact-guided,658.4,648.1,668.7
+tiger,MuZero,competitive,452.9,443.5,462.3
+tiger,MuZero,exact-guided,566.0,543.9,588.0

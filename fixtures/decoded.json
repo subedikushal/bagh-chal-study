@@ -1,0 +1,178 @@
+[
+  {
+    "actionId": 0,
+    "move": {
+      "kind": "place",
+      "from": {
+        "row": 0,
+        "col": 0
+      },
+      "to": {
+        "row": 0,
+        "col": 0
+      }
+    }
+  },
+  {
+    "actionId": 12,
+    "move": {
+      "kind": "place",
+      "from": {
+        "row": 2,
+        "col": 2
+      },
+      "to": {
+        "row": 2,
+        "col": 2
+      }
+    }
+  },
+  {
+    "actionId": 24,
+    "move": {
+      "kind": "place",
+      "from": {
+        "row": 4,
+        "col": 4
+      },
+      "to": {
+        "row": 4,
+        "col": 4
+      }
+    }
+  },
+  {
+    "actionId": 25,
+    "error": "illegal-geometry"
+  },
+  {
+    "actionId": 26,
+    "move": {
+      "kind": "move",
+      "from": {
+        "row": 0,
+        "col": 0
+      },
+      "to": {
+        "row": 0,
+        "col": 1
+      }
+    }
+  },
+  {
+    "actionId": 31,
+    "move": {
+      "kind": "move",
+      "from": {
+        "row": 0,
+        "col": 0
+      },
+      "to": {
+        "row": 1,
+        "col": 1
+      }
+    }
+  },
+  {
+    "actionId": 32,
+    "error": "illegal-geometry"
+  },
+  {
+    "actionId": 36,
+    "error": "illegal-geometry"
+  },
+  {
+    "actionId": 37,
+    "move": {
+      "kind": "capture",
+      "from": {
+        "row": 0,
+        "col": 0
+      },
+      "to": {
+        "row": 2,
+        "col": 2
+      },
+      "captured": {
+        "row": 1,
+        "col": 1
+      }
+    }
+  },
+  {
+    "actionId": 53,
+    "move": {
+      "kind": "capture",
+      "from": {
+        "row": 0,
+        "col": 1
+      },
+      "to": {
+        "row": 0,
+        "col": 3
+      },
+      "captured": {
+        "row": 0,
+        "col": 2
+      }
+    }
+  },
+  {
+    "actionId": 152,
+    "error": "illegal-geometry"
+  },
+  {
+    "actionId": 167,
+    "move": {
+      "kind": "capture",
+      "from": {
+        "row": 1,
+        "col": 0
+      },
+      "to": {
+        "row": 3,
+        "col": 2
+      },
+      "captured": {
+        "row": 2,
+        "col": 1
+      }
+    }
+  },
+  {
+    "actionId": 643,
+    "move": {
+      "kind": "move",
+      "from": {
+        "row": 4,
+        "col": 4
+      },
+      "to": {
+        "row": 3,
+        "col": 3
+      }
+    }
+  },
+  {
+    "actionId": 648,
+    "move": {
+      "kind": "move",
+      "from": {
+        "row": 4,
+        "col": 4
+      },
+      "to": {
+        "row": 4,
+        "col": 3
+      }
+    }
+  },
+  {
+    "actionId": 649,
+    "error": "illegal-geometry"
+  },
+  {
+    "actionId": -1,
+    "error": "out-of-range"
+  }
+]

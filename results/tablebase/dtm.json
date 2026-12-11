@@ -1,0 +1,48 @@
+{
+ "max_dtm": {
+  "win": 137,
+  "loss": 136
+ },
+ "by_layer": {
+  "0/goat": {
+   "win": 79,
+   "loss": 66
+  },
+  "0/tiger": {
+   "win": 75,
+   "loss": 116
+  },
+  "1/goat": {
+   "win": 115,
+   "loss": 122
+  },
+  "1/tiger": {
+   "win": 137,
+   "loss": 116
+  },
+  "2/goat": {
+   "win": 115,
+   "loss": 136
+  },
+  "2/tiger": {
+   "win": 137,
+   "loss": 114
+  },
+  "3/goat": {
+   "win": 107,
+   "loss": 134
+  },
+  "3/tiger": {
+   "win": 133,
+   "loss": 106
+  },
+  "4/goat": {
+   "win": 77,
+   "loss": 74
+  },
+  "4/tiger": {
+   "win": 73,
+   "loss": 76
+  }
+ }
+}

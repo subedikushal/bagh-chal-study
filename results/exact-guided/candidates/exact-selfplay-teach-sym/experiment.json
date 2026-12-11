@@ -1,0 +1,38 @@
+{
+  "question": "Symmetric teaching (each taught position under a random board symmetry) lifted PPO and A2C goats by +55/+79 and tigers by about +22 over exact-teach-full. AlphaZero already trains its search targets under symmetries; does symmetric teaching lift AlphaZero-teach (857/659) as well?",
+  "base": "runs/competitive/source (the competitive campaign that finished 2026-12-04)",
+  "change": "As exact-selfplay-teach, with teach_sym=1 (applies to each role's SearchTeacher update).",
+  "algorithms": [
+    "alphazero"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103
+  ],
+  "steps_per_role": 300000,
+  "options": [
+    "exact_fit=runs/experiments/potential/fit1",
+    "tie=0.1",
+    "scale=0.9",
+    "reply=0.1",
+    "rescue=none",
+    "symmetry=1",
+    "teach=1",
+    "teach_set=score",
+    "teach_margin=0.02",
+    "teach_updates=4",
+    "--teaching=targeted",
+    "--teaching-coefficient=1.0",
+    "--withdrawal-fraction=0",
+    "--teaching-candidates=128",
+    "--teaching-batch-size=64",
+    "--teaching-block-size=256",
+    "teach_sym=1",
+    "arm=exact-selfplay-teach-sym"
+  ],
+  "workers": 4,
+  "evaluation": "training.evaluation.arena --final-only --modes greedy --games 200 --opening-namespace competitive",
+  "baseline": "exact-selfplay-teach/alphazero (seeds 100-103, paired)"
+}

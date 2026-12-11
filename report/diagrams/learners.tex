@@ -1,0 +1,43 @@
+% The two kinds of learner. (a) PPO and A2C: one look of the network per move. (b) AlphaZero and MuZero: a search
+% that asks the network about many possible continuations before it picks a move.
+% Grid: position cards (1.6 wide) at x 1.0, network circle / search card (3.3 wide) at x 4.6, move cards (1.6 wide) at
+% x 9.0. Each part sits on its own panel (styles.tex: 0.25 cm inset, panels 0.3 cm apart); its title is the panel's
+% top-left element, 0.15 cm above the row. (b): search card under its title, network 0.7 cm below the search card.
+% Arrow gaps are at least the label width + 0.2 cm (measured).
+\documentclass[11pt,tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,scale=0.85,semibold]{inter}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shadows}
+\begin{document}
+\begin{tikzpicture}
+\input{styles}
+\tikzset{io/.style={game, minimum width=1.6cm}}
+% (a) one look
+\node[io] (p1) at (1.0,0) {Position};
+\node[net] (n1) at (4.6,0) {Network};
+\node[io] (m1) at (9.0,0) {Move};
+\node[head, anchor=south west] (h1) at ($(p1.west |- n1.north)+(0,0.15)$) {(a) PPO and A2C: one look per move};
+\draw[arr] (p1) -- node[lab, above=1pt] {board} (n1);
+\draw[arr] (n1) -- node[lab, above=1pt] {move scores} (m1);
+\begin{scope}[on background layer]\node[panelfit, fit=(h1)(p1)(n1)(m1)] (pa) {};\end{scope}
+% (b) look ahead
+\node[head, anchor=north west] (h2) at ($(pa.south west)+(0.25,-0.55)$) {(b) AlphaZero and MuZero: look ahead first};
+\node[prog, minimum width=3.3cm, minimum height=1.45cm, anchor=north] (s2) at ($(h2.south -| n1)+(0,-0.15)$) {};
+\node[head, text=progtext, anchor=north west] at ($(s2.north west)+(0.18,-0.15)$) {Search};
+\node[io] (p2) at (s2.center -| p1) {Position};
+\node[io] (m2) at (s2.center -| m1) {Move};
+% a small tree inside the search card
+\begin{scope}[shift={($(s2.center)+(0.45,0.27)$)}, every node/.style={circle, fill=progline, inner sep=0pt, minimum size=1.4mm}]
+  \node (t0) at (0,0) {};
+  \node (t1) at (-0.6,-0.42) {}; \node (t2) at (0,-0.42) {}; \node (t3) at (0.6,-0.42) {};
+  \node (t4) at (-0.85,-0.8) {}; \node (t5) at (-0.35,-0.8) {}; \node (t6) at (0.6,-0.8) {};
+\end{scope}
+\foreach \a/\b in {t0/t1, t0/t2, t0/t3, t1/t4, t1/t5, t3/t6} {\draw[line width=0.7pt, draw=progline] (\a) -- (\b);}
+\node[net, anchor=north] (n2) at ($(s2.south)+(0,-0.7)$) {Network};
+\draw[arr] (p2) -- node[lab, above=1pt] {board} (s2);
+\draw[arr] (s2) -- node[lab, above=1pt] {chosen move} (m2);
+\draw[arr] ($(s2.south)+(-0.35,0)$) -- node[lab, left=1pt] {future positions} (n2.{90+asin(0.35/0.775)});
+\draw[arr] (n2.{90-asin(0.35/0.775)}) -- node[lab, right=1pt] {how good each looks} ($(s2.south)+(0.35,0)$);
+\begin{scope}[on background layer]\node[panelfit, fit=(h2)(p2)(s2)(n2)(m2)] {};\end{scope}
+\end{tikzpicture}
+\end{document}

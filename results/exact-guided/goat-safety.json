@@ -1,0 +1,2045 @@
+{
+ "generated_by": "python -m training.goat_safety_eval summary",
+ "rule": {
+  "a": "held-out paired goat Elo difference: 95% interval not entirely below 0 and point estimate at least -10",
+  "b": "the same for the tiger (AlphaZero and MuZero; holds by identity for a tiger that is the original)",
+  "c": "hang rate falls against the capture tiger and against the strongest tigers",
+  "d": "goat class-drop rate rises by at most 1 point"
+ },
+ "protocol": {
+  "heldout": "400 games per anchor and role, openings namespace safety-heldout, identical seeded games, paired bootstrap over opening seeds",
+  "campaign": "200 games per anchor, competitive openings, greedy, 7 anchors, 4 random opening plies",
+  "strongest": "200 games each against ab5, ab6, the exact-score tiger and the exact-guided AlphaZero tiger network"
+ },
+ "evaluation": {
+  "verdict": {
+   "path": "runs/exact-guided-safety/_eval/verdict.json",
+   "sha256": "38f3339a3564200a43402e048b45bc5cbadb4351430447bc8c2a6311197cd520"
+  },
+  "games": {
+   "competitive": {
+    "path": "runs/exact-guided-safety/_eval/matches-competitive.jsonl",
+    "sha256": "f885099e42366f0e61f9cd00cbbbc32bb0194f5518f65720d45e02bc123ee3cd"
+   },
+   "heldout": {
+    "path": "runs/exact-guided-safety/_eval/matches-heldout.jsonl",
+    "sha256": "2c90e3a3c0383fdb56bbaf003506b74c816531c8d3a94ad45955dddfe384a02a"
+   },
+   "strong": {
+    "path": "runs/exact-guided-safety/_eval/matches-strong.jsonl",
+    "sha256": "ab3e660bf2c199d24beaf2e2f72f75cd7d919d3b1a1311a1e037b2b76a7bc27e"
+   }
+  }
+ },
+ "algorithms": {
+  "ppo": {
+   "seed": 104,
+   "sources": {
+    "goat_original": {
+     "path": "runs/exact-guided/ppo/seed104/checkpoints/goat_step2000000.pt",
+     "sha256": "e68a8c1d9d185a81d9a959729feb714fb26938dc4da42374ea730584815abe7b"
+    },
+    "goat_finetuned": {
+     "path": "runs/exact-guided-safety/ppo/seed104/checkpoints/goat_step2000000.pt",
+     "sha256": "51cd523bfb6b187562df88268185e7dd9b26c1a8ec49c1d035b067d5877cff7f"
+    },
+    "tiger_original": {
+     "path": "runs/exact-guided/ppo/seed104/checkpoints/tiger_step2000000.pt",
+     "sha256": "e6fc7f575eb317a85c255987f3dcc826e504273889b46ca0fd8428d5ff520275"
+    },
+    "goat_original_step": 2000000,
+    "tiger_original_step": 2000000
+   },
+   "finetune": {
+    "settings": {
+     "algorithm": "ppo",
+     "seed": 104,
+     "runs": "runs/exact-guided",
+     "out": "runs/exact-guided-safety",
+     "rounds": 3,
+     "games_per_round": 4000,
+     "epochs": 30,
+     "lr": 0.001,
+     "batch_size": 256,
+     "hang_weight": 4.0,
+     "tiger_weight": 1.0,
+     "symmetric": true,
+     "margin": 0.02,
+     "epsilon": 0.1,
+     "heldout": 0.1,
+     "max_plies": 600,
+     "rng_seed": 0,
+     "workers": 3,
+     "exact_epsilon": 0.1,
+     "opponents": [
+      "random",
+      "capture",
+      "exact-greedy",
+      "exact-trap",
+      "published-ppo",
+      "published-a2c",
+      "published-alphazero",
+      "published-muzero"
+     ],
+     "published": {
+      "ppo": 104,
+      "a2c": 104,
+      "alphazero": 102,
+      "muzero": 101
+     },
+     "chunk_games": 8,
+     "chunk_states": 128
+    },
+    "trained": {
+     "scope": "policy only: all policy weights",
+     "parameter_tensors_unchanged": "0 of 6",
+     "tiger_kept_by_distillation": false
+    },
+    "rounds": 3,
+    "states": {
+     "states": 165807,
+     "goat": 165807,
+     "tiger": 0,
+     "train": 149194,
+     "heldout": 16613
+    },
+    "cpu_seconds": {
+     "total": 1171.3128,
+     "play": 622.4105,
+     "labelling": 318.94,
+     "training": 194.9642,
+     "main_process": 226.5452,
+     "worker_processes": 944.7676
+    },
+    "wall_seconds": 534.9662,
+    "git_commit": "2adc072a7d9b04ac460d5461fc621b08cde203b9",
+    "command": "python -m training.goat_safety_finetune --algorithm ppo --seed 104 --rng-seed 0 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --hang-weight 4.0",
+    "manifest": {
+     "path": "runs/exact-guided-safety/ppo/seed104/manifest.json",
+     "sha256": "a404209c15b03ecacd230953ddc1512cf708541c46ddf7f24b4d57756c50e9b3"
+    }
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/ppo/seed104",
+    "step": 2000000,
+    "goat": {
+     "file": "goat_step2000000.pt",
+     "network": "fine-tuned",
+     "sha256": "51cd523bfb6b187562df88268185e7dd9b26c1a8ec49c1d035b067d5877cff7f"
+    },
+    "tiger": {
+     "file": "tiger_step2000000.pt",
+     "network": "original",
+     "sha256": "e6fc7f575eb317a85c255987f3dcc826e504273889b46ca0fd8428d5ff520275"
+    }
+   },
+   "acceptance": {
+    "fine_tune": {
+     "a": {
+      "pass": true,
+      "difference": 93.3197,
+      "ci_lo": 77.0837,
+      "ci_hi": 109.1495
+     },
+     "b": {
+      "pass": true,
+      "applies": false
+     },
+     "c": {
+      "pass": true,
+      "hangs": {
+       "capture": {
+        "before": 0.0685,
+        "after": 0.0031,
+        "decisions_before": 1956,
+        "decisions_after": 1912
+       },
+       "strongest (pooled)": {
+        "before": 0.1084,
+        "after": 0.009,
+        "decisions_before": 12246,
+        "decisions_after": 10591
+       }
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": {
+       "goat": -4.6
+      }
+     },
+     "accepted": true,
+     "failed": []
+    },
+    "as_published": {
+     "a": {
+      "pass": true,
+      "difference": 93.3197,
+      "ci_lo": 77.0837,
+      "ci_hi": 109.1495
+     },
+     "b": {
+      "pass": true,
+      "applies": false,
+      "by": "identity",
+      "tiger_sha256_original": "e6fc7f575eb317a85c255987f3dcc826e504273889b46ca0fd8428d5ff520275",
+      "note": "the published tiger is the original network, so its strength is unchanged"
+     },
+     "c": {
+      "pass": true,
+      "hangs": {
+       "capture": {
+        "before": 0.0685,
+        "after": 0.0031,
+        "decisions_before": 1956,
+        "decisions_after": 1912
+       },
+       "strongest (pooled)": {
+        "before": 0.1084,
+        "after": 0.009,
+        "decisions_before": 12246,
+        "decisions_after": 10591
+       }
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": {
+       "goat": -4.6
+      }
+     },
+     "accepted": true
+    }
+   },
+   "hangs": {
+    "capture": {
+     "before": 0.0685,
+     "after": 0.0031,
+     "decisions_before": 1956,
+     "decisions_after": 1912
+    },
+    "strongest": {
+     "before": 0.1084,
+     "after": 0.009,
+     "decisions_before": 12246,
+     "decisions_after": 10591
+    },
+    "strongest_per_tiger": {
+     "ab5": {
+      "original": 0.1029,
+      "finetuned": 0.0083
+     },
+     "ab6": {
+      "original": 0.1113,
+      "finetuned": 0.0128
+     },
+     "exact": {
+      "original": 0.09,
+      "finetuned": 0.0054
+     },
+     "az-net": {
+      "original": 0.1295,
+      "finetuned": 0.0095
+     }
+    },
+    "audit": {
+     "capture": {
+      "original": {
+       "hangs": 134,
+       "with_safe": 1956
+      },
+      "finetuned": {
+       "hangs": 6,
+       "with_safe": 1912
+      }
+     },
+     "random": {
+      "original": {
+       "hangs": 141,
+       "with_safe": 1931
+      },
+      "finetuned": {
+       "hangs": 8,
+       "with_safe": 1922
+      }
+     },
+     "ab1": {
+      "original": {
+       "hangs": 21,
+       "with_safe": 1964
+      },
+      "finetuned": {
+       "hangs": 2,
+       "with_safe": 1971
+      }
+     },
+     "ab2": {
+      "original": {
+       "hangs": 130,
+       "with_safe": 1983
+      },
+      "finetuned": {
+       "hangs": 0,
+       "with_safe": 1806
+      }
+     },
+     "ab3": {
+      "original": {
+       "hangs": 92,
+       "with_safe": 1818
+      },
+      "finetuned": {
+       "hangs": 6,
+       "with_safe": 1843
+      }
+     }
+    }
+   },
+   "heldout_goat": {
+    "original": {
+     "elo": 732.0443,
+     "ci_lo": 715.9894,
+     "ci_hi": 748.5991,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 825.364,
+     "ci_lo": 808.953,
+     "ci_hi": 841.4472,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 93.3197,
+     "ci_lo": 77.0837,
+     "ci_hi": 109.1495
+    }
+   },
+   "campaign_goat": {
+    "original": {
+     "elo": 738.2926,
+     "ci_lo": 714.5994,
+     "ci_hi": 763.6992,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 843.5955,
+     "ci_lo": 820.4928,
+     "ci_hi": 865.4216,
+     "saturated": false
+    },
+    "rule": {
+     "elo": 876.2312,
+     "ci_lo": 853.6235,
+     "ci_hi": 898.4118,
+     "saturated": false
+    }
+   },
+   "strongest_goat": {
+    "original": {
+     "ab5": {
+      "wins": 14,
+      "draws": 86,
+      "losses": 100,
+      "captured_per_game": 4.115,
+      "hangs": 306,
+      "placement_with_safe": 2975
+     },
+     "ab6": {
+      "wins": 7,
+      "draws": 100,
+      "losses": 93,
+      "captured_per_game": 4.125,
+      "hangs": 345,
+      "placement_with_safe": 3099
+     },
+     "exact": {
+      "wins": 2,
+      "draws": 62,
+      "losses": 136,
+      "captured_per_game": 4.22,
+      "hangs": 281,
+      "placement_with_safe": 3122
+     },
+     "az-net": {
+      "wins": 7,
+      "draws": 55,
+      "losses": 138,
+      "captured_per_game": 4.385,
+      "hangs": 395,
+      "placement_with_safe": 3050
+     }
+    },
+    "finetuned": {
+     "ab5": {
+      "wins": 33,
+      "draws": 89,
+      "losses": 78,
+      "captured_per_game": 3.205,
+      "hangs": 22,
+      "placement_with_safe": 2658
+     },
+     "ab6": {
+      "wins": 21,
+      "draws": 99,
+      "losses": 80,
+      "captured_per_game": 3.385,
+      "hangs": 33,
+      "placement_with_safe": 2586
+     },
+     "exact": {
+      "wins": 1,
+      "draws": 113,
+      "losses": 86,
+      "captured_per_game": 3.29,
+      "hangs": 14,
+      "placement_with_safe": 2613
+     },
+     "az-net": {
+      "wins": 26,
+      "draws": 97,
+      "losses": 77,
+      "captured_per_game": 3.35,
+      "hangs": 26,
+      "placement_with_safe": 2734
+     }
+    },
+    "rule": {
+     "ab5": {
+      "wins": 30,
+      "draws": 101,
+      "losses": 69,
+      "captured_per_game": 3.245,
+      "hangs": 0,
+      "placement_with_safe": 2867
+     },
+     "ab6": {
+      "wins": 17,
+      "draws": 120,
+      "losses": 63,
+      "captured_per_game": 3.33,
+      "hangs": 0,
+      "placement_with_safe": 2847
+     },
+     "exact": {
+      "wins": 4,
+      "draws": 120,
+      "losses": 76,
+      "captured_per_game": 3.05,
+      "hangs": 0,
+      "placement_with_safe": 2800
+     },
+     "az-net": {
+      "wins": 30,
+      "draws": 98,
+      "losses": 72,
+      "captured_per_game": 3.395,
+      "hangs": 0,
+      "placement_with_safe": 2760
+     }
+    }
+   },
+   "class_drop_goat": {
+    "original": {
+     "drop": 17.4,
+     "half": 1.2,
+     "stages": {
+      "place 0-9": 11.4,
+      "place 10-15": 13.8,
+      "place 16-19": 21.6,
+      "movement": 22.8
+     }
+    },
+    "finetuned": {
+     "drop": 12.8,
+     "half": 1.0,
+     "stages": {
+      "place 0-9": 12.6,
+      "place 10-15": 10.1,
+      "place 16-19": 15.5,
+      "movement": 13.1
+     }
+    }
+   },
+   "class_drop_tiger": {
+    "original": {
+     "drop": 19.8,
+     "half": 1.2,
+     "stages": {
+      "place 0-9": 16.0,
+      "place 10-15": 14.8,
+      "place 16-19": 28.0,
+      "movement": 20.3
+     }
+    }
+   },
+   "identity": {
+    "tiger_sha256_original": "e6fc7f575eb317a85c255987f3dcc826e504273889b46ca0fd8428d5ff520275",
+    "tiger_sha256_finetuned": "e6fc7f575eb317a85c255987f3dcc826e504273889b46ca0fd8428d5ff520275",
+    "identical": true
+   }
+  },
+  "a2c": {
+   "seed": 104,
+   "sources": {
+    "goat_original": {
+     "path": "runs/exact-guided/a2c/seed104/checkpoints/goat_step2000000.pt",
+     "sha256": "3eb97b1b8d2f0d86801a9c15646e00d8386ecafc4729813fb4bd0ac6b2cca072"
+    },
+    "goat_finetuned": {
+     "path": "runs/exact-guided-safety/a2c/seed104/checkpoints/goat_step2000000.pt",
+     "sha256": "899c4200d2d261b1b1d7c494b0345a977050ccd2df853cb9045d2f9ba094d33b"
+    },
+    "tiger_original": {
+     "path": "runs/exact-guided/a2c/seed104/checkpoints/tiger_step2000000.pt",
+     "sha256": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08"
+    },
+    "goat_original_step": 2000000,
+    "tiger_original_step": 2000000
+   },
+   "finetune": {
+    "settings": {
+     "algorithm": "a2c",
+     "seed": 104,
+     "runs": "runs/exact-guided",
+     "out": "runs/exact-guided-safety",
+     "rounds": 3,
+     "games_per_round": 4000,
+     "epochs": 30,
+     "lr": 0.001,
+     "batch_size": 256,
+     "hang_weight": 4.0,
+     "tiger_weight": 1.0,
+     "symmetric": true,
+     "margin": 0.02,
+     "epsilon": 0.1,
+     "heldout": 0.1,
+     "max_plies": 600,
+     "rng_seed": 0,
+     "workers": 3,
+     "exact_epsilon": 0.1,
+     "opponents": [
+      "random",
+      "capture",
+      "exact-greedy",
+      "exact-trap",
+      "published-ppo",
+      "published-a2c",
+      "published-alphazero",
+      "published-muzero"
+     ],
+     "published": {
+      "ppo": 104,
+      "a2c": 104,
+      "alphazero": 102,
+      "muzero": 101
+     },
+     "chunk_games": 8,
+     "chunk_states": 128
+    },
+    "trained": {
+     "scope": "policy only: all policy weights",
+     "parameter_tensors_unchanged": "0 of 6",
+     "tiger_kept_by_distillation": false
+    },
+    "rounds": 3,
+    "states": {
+     "states": 163758,
+     "goat": 163758,
+     "tiger": 0,
+     "train": 147674,
+     "heldout": 16084
+    },
+    "cpu_seconds": {
+     "total": 1177.387,
+     "play": 632.1907,
+     "labelling": 318.2588,
+     "training": 192.5787,
+     "main_process": 223.5791,
+     "worker_processes": 953.8079
+    },
+    "wall_seconds": 534.9324,
+    "git_commit": "2adc072a7d9b04ac460d5461fc621b08cde203b9",
+    "command": "python -m training.goat_safety_finetune --algorithm a2c --seed 104 --rng-seed 0 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --hang-weight 4.0",
+    "manifest": {
+     "path": "runs/exact-guided-safety/a2c/seed104/manifest.json",
+     "sha256": "fa0360866a756721f6246d8c8836c61c37fac579b12d9b3128ede8e7d6f7f1b1"
+    }
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/a2c/seed104",
+    "step": 2000000,
+    "goat": {
+     "file": "goat_step2000000.pt",
+     "network": "fine-tuned",
+     "sha256": "899c4200d2d261b1b1d7c494b0345a977050ccd2df853cb9045d2f9ba094d33b"
+    },
+    "tiger": {
+     "file": "tiger_step2000000.pt",
+     "network": "original",
+     "sha256": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08"
+    }
+   },
+   "acceptance": {
+    "fine_tune": {
+     "a": {
+      "pass": true,
+      "difference": 34.0495,
+      "ci_lo": 19.5263,
+      "ci_hi": 47.8997
+     },
+     "b": {
+      "pass": true,
+      "applies": false
+     },
+     "c": {
+      "pass": true,
+      "hangs": {
+       "capture": {
+        "before": 0.0669,
+        "after": 0.0067,
+        "decisions_before": 1944,
+        "decisions_after": 1941
+       },
+       "strongest (pooled)": {
+        "before": 0.0849,
+        "after": 0.0078,
+        "decisions_before": 12164,
+        "decisions_after": 10645
+       }
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": {
+       "goat": -2.8
+      }
+     },
+     "accepted": true,
+     "failed": []
+    },
+    "as_published": {
+     "a": {
+      "pass": true,
+      "difference": 34.0495,
+      "ci_lo": 19.5263,
+      "ci_hi": 47.8997
+     },
+     "b": {
+      "pass": true,
+      "applies": false,
+      "by": "identity",
+      "tiger_sha256_original": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08",
+      "note": "the published tiger is the original network, so its strength is unchanged"
+     },
+     "c": {
+      "pass": true,
+      "hangs": {
+       "capture": {
+        "before": 0.0669,
+        "after": 0.0067,
+        "decisions_before": 1944,
+        "decisions_after": 1941
+       },
+       "strongest (pooled)": {
+        "before": 0.0849,
+        "after": 0.0078,
+        "decisions_before": 12164,
+        "decisions_after": 10645
+       }
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": {
+       "goat": -2.8
+      }
+     },
+     "accepted": true
+    }
+   },
+   "hangs": {
+    "capture": {
+     "before": 0.0669,
+     "after": 0.0067,
+     "decisions_before": 1944,
+     "decisions_after": 1941
+    },
+    "strongest": {
+     "before": 0.0849,
+     "after": 0.0078,
+     "decisions_before": 12164,
+     "decisions_after": 10645
+    },
+    "strongest_per_tiger": {
+     "ab5": {
+      "original": 0.0732,
+      "finetuned": 0.0086
+     },
+     "ab6": {
+      "original": 0.0873,
+      "finetuned": 0.0101
+     },
+     "exact": {
+      "original": 0.0687,
+      "finetuned": 0.0063
+     },
+     "az-net": {
+      "original": 0.1102,
+      "finetuned": 0.0063
+     }
+    },
+    "audit": {
+     "capture": {
+      "original": {
+       "hangs": 130,
+       "with_safe": 1944
+      },
+      "finetuned": {
+       "hangs": 13,
+       "with_safe": 1941
+      }
+     },
+     "random": {
+      "original": {
+       "hangs": 112,
+       "with_safe": 1920
+      },
+      "finetuned": {
+       "hangs": 16,
+       "with_safe": 1931
+      }
+     },
+     "ab1": {
+      "original": {
+       "hangs": 4,
+       "with_safe": 1920
+      },
+      "finetuned": {
+       "hangs": 0,
+       "with_safe": 1922
+      }
+     },
+     "ab2": {
+      "original": {
+       "hangs": 49,
+       "with_safe": 1802
+      },
+      "finetuned": {
+       "hangs": 0,
+       "with_safe": 1900
+      }
+     },
+     "ab3": {
+      "original": {
+       "hangs": 61,
+       "with_safe": 1845
+      },
+      "finetuned": {
+       "hangs": 8,
+       "with_safe": 1879
+      }
+     }
+    }
+   },
+   "heldout_goat": {
+    "original": {
+     "elo": 812.2365,
+     "ci_lo": 797.8727,
+     "ci_hi": 828.646,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 846.286,
+     "ci_lo": 830.0195,
+     "ci_hi": 862.2683,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 34.0495,
+     "ci_lo": 19.5263,
+     "ci_hi": 47.8997
+    }
+   },
+   "campaign_goat": {
+    "original": {
+     "elo": 816.3578,
+     "ci_lo": 793.5817,
+     "ci_hi": 839.125,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 858.8222,
+     "ci_lo": 836.3478,
+     "ci_hi": 881.4838,
+     "saturated": false
+    },
+    "rule": {
+     "elo": 891.3343,
+     "ci_lo": 868.1884,
+     "ci_hi": 913.4073,
+     "saturated": false
+    }
+   },
+   "strongest_goat": {
+    "original": {
+     "ab5": {
+      "wins": 20,
+      "draws": 105,
+      "losses": 75,
+      "captured_per_game": 3.895,
+      "hangs": 218,
+      "placement_with_safe": 2977
+     },
+     "ab6": {
+      "wins": 16,
+      "draws": 107,
+      "losses": 77,
+      "captured_per_game": 3.97,
+      "hangs": 268,
+      "placement_with_safe": 3069
+     },
+     "exact": {
+      "wins": 5,
+      "draws": 80,
+      "losses": 115,
+      "captured_per_game": 4.05,
+      "hangs": 211,
+      "placement_with_safe": 3070
+     },
+     "az-net": {
+      "wins": 3,
+      "draws": 97,
+      "losses": 100,
+      "captured_per_game": 4.17,
+      "hangs": 336,
+      "placement_with_safe": 3048
+     }
+    },
+    "finetuned": {
+     "ab5": {
+      "wins": 21,
+      "draws": 110,
+      "losses": 69,
+      "captured_per_game": 3.475,
+      "hangs": 22,
+      "placement_with_safe": 2559
+     },
+     "ab6": {
+      "wins": 24,
+      "draws": 107,
+      "losses": 69,
+      "captured_per_game": 3.325,
+      "hangs": 27,
+      "placement_with_safe": 2673
+     },
+     "exact": {
+      "wins": 1,
+      "draws": 107,
+      "losses": 92,
+      "captured_per_game": 3.3,
+      "hangs": 17,
+      "placement_with_safe": 2711
+     },
+     "az-net": {
+      "wins": 19,
+      "draws": 101,
+      "losses": 80,
+      "captured_per_game": 3.585,
+      "hangs": 17,
+      "placement_with_safe": 2702
+     }
+    },
+    "rule": {
+     "ab5": {
+      "wins": 25,
+      "draws": 125,
+      "losses": 50,
+      "captured_per_game": 3.275,
+      "hangs": 0,
+      "placement_with_safe": 2740
+     },
+     "ab6": {
+      "wins": 28,
+      "draws": 117,
+      "losses": 55,
+      "captured_per_game": 3.265,
+      "hangs": 0,
+      "placement_with_safe": 2747
+     },
+     "exact": {
+      "wins": 8,
+      "draws": 103,
+      "losses": 89,
+      "captured_per_game": 3.29,
+      "hangs": 0,
+      "placement_with_safe": 2719
+     },
+     "az-net": {
+      "wins": 21,
+      "draws": 114,
+      "losses": 65,
+      "captured_per_game": 3.495,
+      "hangs": 0,
+      "placement_with_safe": 2788
+     }
+    }
+   },
+   "class_drop_goat": {
+    "original": {
+     "drop": 14.4,
+     "half": 1.1,
+     "stages": {
+      "place 0-9": 10.5,
+      "place 10-15": 12.6,
+      "place 16-19": 19.6,
+      "movement": 14.9
+     }
+    },
+    "finetuned": {
+     "drop": 11.6,
+     "half": 1.0,
+     "stages": {
+      "place 0-9": 11.6,
+      "place 10-15": 8.2,
+      "place 16-19": 16.3,
+      "movement": 10.3
+     }
+    }
+   },
+   "class_drop_tiger": {
+    "original": {
+     "drop": 17.4,
+     "half": 1.2,
+     "stages": {
+      "place 0-9": 13.5,
+      "place 10-15": 11.8,
+      "place 16-19": 27.1,
+      "movement": 17.0
+     }
+    }
+   },
+   "identity": {
+    "tiger_sha256_original": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08",
+    "tiger_sha256_finetuned": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08",
+    "identical": true
+   }
+  },
+  "alphazero": {
+   "seed": 102,
+   "sources": {
+    "goat_original": {
+     "path": "runs/exact-guided/alphazero/seed102/checkpoints/net_step300109.pt",
+     "sha256": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404"
+    },
+    "goat_finetuned": {
+     "path": "runs/exact-guided-safety/alphazero/seed102/checkpoints/net_step300109.pt",
+     "sha256": "f8b4d590e1c78ef1272e78e9e94760548f4628fb75d636fe31b583659759800c"
+    },
+    "tiger_original": {
+     "path": "runs/exact-guided/alphazero/seed102/checkpoints/net_step300109.pt",
+     "sha256": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404"
+    },
+    "goat_original_step": 300109,
+    "tiger_original_step": 300109
+   },
+   "finetune": {
+    "settings": {
+     "algorithm": "alphazero",
+     "seed": 102,
+     "runs": "runs/exact-guided",
+     "out": "runs/exact-guided-safety",
+     "rounds": 3,
+     "games_per_round": 4000,
+     "epochs": 30,
+     "lr": 0.001,
+     "batch_size": 256,
+     "hang_weight": 4.0,
+     "tiger_weight": 1.0,
+     "symmetric": true,
+     "margin": 0.02,
+     "epsilon": 0.1,
+     "heldout": 0.1,
+     "max_plies": 600,
+     "rng_seed": 0,
+     "workers": 3,
+     "exact_epsilon": 0.1,
+     "opponents": [
+      "random",
+      "capture",
+      "exact-greedy",
+      "exact-trap",
+      "published-ppo",
+      "published-a2c",
+      "published-alphazero",
+      "published-muzero"
+     ],
+     "published": {
+      "ppo": 104,
+      "a2c": 104,
+      "alphazero": 102,
+      "muzero": 101
+     },
+     "chunk_games": 8,
+     "chunk_states": 128
+    },
+    "trained": {
+     "scope": "policy only: trunk and policy head",
+     "parameter_tensors_unchanged": "4 of 12",
+     "tiger_kept_by_distillation": true
+    },
+    "rounds": 3,
+    "states": {
+     "states": 349641,
+     "goat": 174850,
+     "tiger": 174791,
+     "train": 315045,
+     "heldout": 34596
+    },
+    "cpu_seconds": {
+     "total": 8838.3231,
+     "play": 784.4356,
+     "labelling": 380.1647,
+     "training": 7062.5299,
+     "main_process": 7668.9381,
+     "worker_processes": 1169.385
+    },
+    "wall_seconds": 8051.0549,
+    "git_commit": "2adc072a7d9b04ac460d5461fc621b08cde203b9",
+    "command": "python -m training.goat_safety_finetune --algorithm alphazero --seed 102 --rng-seed 0 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --hang-weight 4.0",
+    "manifest": {
+     "path": "runs/exact-guided-safety/alphazero/seed102/manifest.json",
+     "sha256": "85074a8290c6c4a0aa7a3edb63861d2ff09bcf7c0a6ac48cd341472ad6ca0955"
+    }
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/alphazero/seed102",
+    "step": 300109,
+    "goat": {
+     "file": "goat_step300109.pt",
+     "network": "fine-tuned",
+     "sha256": "f8b4d590e1c78ef1272e78e9e94760548f4628fb75d636fe31b583659759800c"
+    },
+    "tiger": {
+     "file": "tiger_step300109.pt",
+     "network": "original",
+     "sha256": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404"
+    }
+   },
+   "acceptance": {
+    "fine_tune": {
+     "a": {
+      "pass": true,
+      "difference": 37.927,
+      "ci_lo": 26.0061,
+      "ci_hi": 49.4364
+     },
+     "b": {
+      "pass": true,
+      "difference": -7.8114,
+      "ci_lo": -19.6087,
+      "ci_hi": 4.1629
+     },
+     "c": {
+      "pass": true,
+      "hangs": {
+       "capture": {
+        "before": 0.0067,
+        "after": 0.0005,
+        "decisions_before": 1936,
+        "decisions_after": 1926
+       },
+       "strongest (pooled)": {
+        "before": 0.0601,
+        "after": 0.0021,
+        "decisions_before": 13423,
+        "decisions_after": 11875
+       }
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": {
+       "goat": -1.6,
+       "tiger": 0.6
+      }
+     },
+     "accepted": true,
+     "failed": []
+    },
+    "as_published": {
+     "a": {
+      "pass": true,
+      "difference": 37.927,
+      "ci_lo": 26.0061,
+      "ci_hi": 49.4364
+     },
+     "b": {
+      "pass": true,
+      "applies": false,
+      "by": "identity",
+      "tiger_sha256_original": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404",
+      "note": "the published tiger is the original network, so its strength is unchanged"
+     },
+     "c": {
+      "pass": true,
+      "hangs": {
+       "capture": {
+        "before": 0.0067,
+        "after": 0.0005,
+        "decisions_before": 1936,
+        "decisions_after": 1926
+       },
+       "strongest (pooled)": {
+        "before": 0.0601,
+        "after": 0.0021,
+        "decisions_before": 13423,
+        "decisions_after": 11875
+       }
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": {
+       "goat": -1.6
+      }
+     },
+     "accepted": true
+    }
+   },
+   "hangs": {
+    "capture": {
+     "before": 0.0067,
+     "after": 0.0005,
+     "decisions_before": 1936,
+     "decisions_after": 1926
+    },
+    "strongest": {
+     "before": 0.0601,
+     "after": 0.0021,
+     "decisions_before": 13423,
+     "decisions_after": 11875
+    },
+    "strongest_per_tiger": {
+     "ab5": {
+      "original": 0.0675,
+      "finetuned": 0.0017
+     },
+     "ab6": {
+      "original": 0.0666,
+      "finetuned": 0.0026
+     },
+     "exact": {
+      "original": 0.0428,
+      "finetuned": 0.0021
+     },
+     "az-net": {
+      "original": 0.0634,
+      "finetuned": 0.002
+     }
+    },
+    "audit": {
+     "capture": {
+      "original": {
+       "hangs": 13,
+       "with_safe": 1936
+      },
+      "finetuned": {
+       "hangs": 1,
+       "with_safe": 1926
+      }
+     },
+     "random": {
+      "original": {
+       "hangs": 10,
+       "with_safe": 1933
+      },
+      "finetuned": {
+       "hangs": 1,
+       "with_safe": 1928
+      }
+     },
+     "ab1": {
+      "original": {
+       "hangs": 0,
+       "with_safe": 1993
+      },
+      "finetuned": {
+       "hangs": 0,
+       "with_safe": 1975
+      }
+     },
+     "ab2": {
+      "original": {
+       "hangs": 45,
+       "with_safe": 1970
+      },
+      "finetuned": {
+       "hangs": 0,
+       "with_safe": 1711
+      }
+     },
+     "ab3": {
+      "original": {
+       "hangs": 35,
+       "with_safe": 1989
+      },
+      "finetuned": {
+       "hangs": 0,
+       "with_safe": 1859
+      }
+     }
+    }
+   },
+   "heldout_goat": {
+    "original": {
+     "elo": 867.1396,
+     "ci_lo": 850.4368,
+     "ci_hi": 883.6174,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 905.0667,
+     "ci_lo": 888.545,
+     "ci_hi": 921.8236,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 37.927,
+     "ci_lo": 26.0061,
+     "ci_hi": 49.4364
+    }
+   },
+   "campaign_goat": {
+    "original": {
+     "elo": 861.5988,
+     "ci_lo": 839.1077,
+     "ci_hi": 884.9946,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 934.8443,
+     "ci_lo": 911.9706,
+     "ci_hi": 958.3676,
+     "saturated": false
+    },
+    "rule": {
+     "elo": 907.3143,
+     "ci_lo": 885.6802,
+     "ci_hi": 930.0965,
+     "saturated": false
+    }
+   },
+   "strongest_goat": {
+    "original": {
+     "ab5": {
+      "wins": 19,
+      "draws": 161,
+      "losses": 20,
+      "captured_per_game": 2.885,
+      "hangs": 225,
+      "placement_with_safe": 3335
+     },
+     "ab6": {
+      "wins": 9,
+      "draws": 167,
+      "losses": 24,
+      "captured_per_game": 3.06,
+      "hangs": 224,
+      "placement_with_safe": 3361
+     },
+     "exact": {
+      "wins": 1,
+      "draws": 175,
+      "losses": 24,
+      "captured_per_game": 2.575,
+      "hangs": 142,
+      "placement_with_safe": 3318
+     },
+     "az-net": {
+      "wins": 8,
+      "draws": 183,
+      "losses": 9,
+      "captured_per_game": 2.75,
+      "hangs": 216,
+      "placement_with_safe": 3409
+     }
+    },
+    "finetuned": {
+     "ab5": {
+      "wins": 34,
+      "draws": 139,
+      "losses": 27,
+      "captured_per_game": 2.905,
+      "hangs": 5,
+      "placement_with_safe": 2953
+     },
+     "ab6": {
+      "wins": 26,
+      "draws": 136,
+      "losses": 38,
+      "captured_per_game": 3.0,
+      "hangs": 8,
+      "placement_with_safe": 3053
+     },
+     "exact": {
+      "wins": 4,
+      "draws": 122,
+      "losses": 74,
+      "captured_per_game": 3.05,
+      "hangs": 6,
+      "placement_with_safe": 2895
+     },
+     "az-net": {
+      "wins": 34,
+      "draws": 133,
+      "losses": 33,
+      "captured_per_game": 2.905,
+      "hangs": 6,
+      "placement_with_safe": 2974
+     }
+    },
+    "rule": {
+     "ab5": {
+      "wins": 22,
+      "draws": 155,
+      "losses": 23,
+      "captured_per_game": 2.805,
+      "hangs": 0,
+      "placement_with_safe": 3138
+     },
+     "ab6": {
+      "wins": 17,
+      "draws": 161,
+      "losses": 22,
+      "captured_per_game": 2.805,
+      "hangs": 0,
+      "placement_with_safe": 3184
+     },
+     "exact": {
+      "wins": 1,
+      "draws": 160,
+      "losses": 39,
+      "captured_per_game": 2.49,
+      "hangs": 0,
+      "placement_with_safe": 3155
+     },
+     "az-net": {
+      "wins": 11,
+      "draws": 174,
+      "losses": 15,
+      "captured_per_game": 2.61,
+      "hangs": 0,
+      "placement_with_safe": 3176
+     }
+    }
+   },
+   "class_drop_goat": {
+    "original": {
+     "drop": 11.3,
+     "half": 1.0,
+     "stages": {
+      "place 0-9": 7.7,
+      "place 10-15": 9.5,
+      "place 16-19": 16.7,
+      "movement": 11.4
+     }
+    },
+    "finetuned": {
+     "drop": 9.7,
+     "half": 0.9,
+     "stages": {
+      "place 0-9": 8.7,
+      "place 10-15": 7.7,
+      "place 16-19": 15.6,
+      "movement": 6.7
+     }
+    }
+   },
+   "class_drop_tiger": {
+    "original": {
+     "drop": 18.2,
+     "half": 1.2,
+     "stages": {
+      "place 0-9": 13.1,
+      "place 10-15": 13.0,
+      "place 16-19": 29.3,
+      "movement": 17.4
+     }
+    }
+   },
+   "shared_finetune_tiger_not_published": {
+    "heldout": {
+     "original": {
+      "elo": 653.3765,
+      "ci_lo": 639.839,
+      "ci_hi": 669.4197,
+      "saturated": false
+     },
+     "finetuned": {
+      "elo": 645.565,
+      "ci_lo": 631.5437,
+      "ci_hi": 660.3555,
+      "saturated": false
+     },
+     "paired": {
+      "difference": -7.8114,
+      "ci_lo": -19.6087,
+      "ci_hi": 4.1629
+     }
+    },
+    "campaign": {
+     "original": {
+      "elo": 666.2847,
+      "ci_lo": 645.1105,
+      "ci_hi": 686.974,
+      "saturated": false
+     },
+     "finetuned": {
+      "elo": 646.8402,
+      "ci_lo": 626.4707,
+      "ci_hi": 665.936,
+      "saturated": false
+     }
+    },
+    "class_drop": {
+     "original": {
+      "drop": 18.2,
+      "half": 1.2,
+      "stages": {
+       "place 0-9": 13.1,
+       "place 10-15": 13.0,
+       "place 16-19": 29.3,
+       "movement": 17.4
+      }
+     },
+     "finetuned": {
+      "drop": 18.8,
+      "half": 1.2,
+      "stages": {
+       "place 0-9": 14.9,
+       "place 10-15": 14.4,
+       "place 16-19": 28.5,
+       "movement": 17.4
+      }
+     }
+    }
+   }
+  },
+  "muzero": {
+   "seed": 101,
+   "sources": {
+    "goat_original": {
+     "path": "runs/exact-guided/muzero/seed101/checkpoints/net_step300109.pt",
+     "sha256": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9"
+    },
+    "goat_finetuned": {
+     "path": "runs/exact-guided-safety/muzero/seed101/checkpoints/net_step300109.pt",
+     "sha256": "b575d068ab9f4d6b63d3b6245f4b2b9c7f742171713acf44da4c6afebc25c7db"
+    },
+    "tiger_original": {
+     "path": "runs/exact-guided/muzero/seed101/checkpoints/net_step300109.pt",
+     "sha256": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9"
+    },
+    "goat_original_step": 300109,
+    "tiger_original_step": 300109
+   },
+   "finetune": {
+    "settings": {
+     "algorithm": "muzero",
+     "seed": 101,
+     "runs": "runs/exact-guided",
+     "out": "runs/exact-guided-safety",
+     "rounds": 3,
+     "games_per_round": 4000,
+     "epochs": 30,
+     "lr": 0.001,
+     "batch_size": 256,
+     "hang_weight": 4.0,
+     "tiger_weight": 1.0,
+     "symmetric": true,
+     "margin": 0.02,
+     "epsilon": 0.1,
+     "heldout": 0.1,
+     "max_plies": 600,
+     "rng_seed": 0,
+     "workers": 3,
+     "exact_epsilon": 0.1,
+     "opponents": [
+      "random",
+      "capture",
+      "exact-greedy",
+      "exact-trap",
+      "published-ppo",
+      "published-a2c",
+      "published-alphazero",
+      "published-muzero"
+     ],
+     "published": {
+      "ppo": 104,
+      "a2c": 104,
+      "alphazero": 102,
+      "muzero": 101
+     },
+     "chunk_games": 8,
+     "chunk_states": 128
+    },
+    "trained": {
+     "scope": "policy only: representation and policy head",
+     "parameter_tensors_unchanged": "10 of 16",
+     "tiger_kept_by_distillation": true
+    },
+    "rounds": 3,
+    "states": {
+     "states": 359909,
+     "goat": 179871,
+     "tiger": 180038,
+     "train": 324020,
+     "heldout": 35889
+    },
+    "cpu_seconds": {
+     "total": 21579.4757,
+     "play": 773.1477,
+     "labelling": 341.4364,
+     "training": 19032.383,
+     "main_process": 20460.485,
+     "worker_processes": 1118.9907
+    },
+    "wall_seconds": 20825.1335,
+    "git_commit": "2adc072a7d9b04ac460d5461fc621b08cde203b9",
+    "command": "python -m training.goat_safety_finetune --algorithm muzero --seed 101 --rng-seed 0 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --hang-weight 4.0",
+    "manifest": {
+     "path": "runs/exact-guided-safety/muzero/seed101/manifest.json",
+     "sha256": "ecb4425dd8c19ce76c649d991de72003a37e38f720a723c1b8834bb7230e7b9c"
+    }
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/muzero/seed101",
+    "step": 300109,
+    "goat": {
+     "file": "goat_step300109.pt",
+     "network": "fine-tuned",
+     "sha256": "b575d068ab9f4d6b63d3b6245f4b2b9c7f742171713acf44da4c6afebc25c7db"
+    },
+    "tiger": {
+     "file": "tiger_step300109.pt",
+     "network": "original",
+     "sha256": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9"
+    }
+   },
+   "acceptance": {
+    "fine_tune": {
+     "a": {
+      "pass": true,
+      "difference": 46.6881,
+      "ci_lo": 34.2498,
+      "ci_hi": 58.993
+     },
+     "b": {
+      "pass": false,
+      "difference": -33.8218,
+      "ci_lo": -46.7968,
+      "ci_hi": -20.4356
+     },
+     "c": {
+      "pass": true,
+      "hangs": {
+       "capture": {
+        "before": 0.048,
+        "after": 0.0031,
+        "decisions_before": 1957,
+        "decisions_after": 1926
+       },
+       "strongest (pooled)": {
+        "before": 0.0615,
+        "after": 0.0011,
+        "decisions_before": 13427,
+        "decisions_after": 11101
+       }
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": {
+       "goat": -2.4,
+       "tiger": 0.0
+      }
+     },
+     "accepted": false,
+     "failed": [
+      "b"
+     ]
+    },
+    "as_published": {
+     "a": {
+      "pass": true,
+      "difference": 46.6881,
+      "ci_lo": 34.2498,
+      "ci_hi": 58.993
+     },
+     "b": {
+      "pass": true,
+      "applies": false,
+      "by": "identity",
+      "tiger_sha256_original": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9",
+      "note": "the published tiger is the original network, so its strength is unchanged"
+     },
+     "c": {
+      "pass": true,
+      "hangs": {
+       "capture": {
+        "before": 0.048,
+        "after": 0.0031,
+        "decisions_before": 1957,
+        "decisions_after": 1926
+       },
+       "strongest (pooled)": {
+        "before": 0.0615,
+        "after": 0.0011,
+        "decisions_before": 13427,
+        "decisions_after": 11101
+       }
+      }
+     },
+     "d": {
+      "pass": true,
+      "rise_points": {
+       "goat": -2.4
+      }
+     },
+     "accepted": true
+    }
+   },
+   "hangs": {
+    "capture": {
+     "before": 0.048,
+     "after": 0.0031,
+     "decisions_before": 1957,
+     "decisions_after": 1926
+    },
+    "strongest": {
+     "before": 0.0615,
+     "after": 0.0011,
+     "decisions_before": 13427,
+     "decisions_after": 11101
+    },
+    "strongest_per_tiger": {
+     "ab5": {
+      "original": 0.0657,
+      "finetuned": 0.0007
+     },
+     "ab6": {
+      "original": 0.0648,
+      "finetuned": 0.0026
+     },
+     "exact": {
+      "original": 0.0404,
+      "finetuned": 0.0004
+     },
+     "az-net": {
+      "original": 0.0747,
+      "finetuned": 0.0007
+     }
+    },
+    "audit": {
+     "capture": {
+      "original": {
+       "hangs": 94,
+       "with_safe": 1957
+      },
+      "finetuned": {
+       "hangs": 6,
+       "with_safe": 1926
+      }
+     },
+     "random": {
+      "original": {
+       "hangs": 97,
+       "with_safe": 1943
+      },
+      "finetuned": {
+       "hangs": 5,
+       "with_safe": 1929
+      }
+     },
+     "ab1": {
+      "original": {
+       "hangs": 81,
+       "with_safe": 1991
+      },
+      "finetuned": {
+       "hangs": 0,
+       "with_safe": 1945
+      }
+     },
+     "ab2": {
+      "original": {
+       "hangs": 120,
+       "with_safe": 1955
+      },
+      "finetuned": {
+       "hangs": 0,
+       "with_safe": 1896
+      }
+     },
+     "ab3": {
+      "original": {
+       "hangs": 91,
+       "with_safe": 1926
+      },
+      "finetuned": {
+       "hangs": 0,
+       "with_safe": 1825
+      }
+     }
+    }
+   },
+   "heldout_goat": {
+    "original": {
+     "elo": 789.9074,
+     "ci_lo": 773.1999,
+     "ci_hi": 807.9159,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 836.5955,
+     "ci_lo": 821.0462,
+     "ci_hi": 852.1887,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 46.6881,
+     "ci_lo": 34.2498,
+     "ci_hi": 58.993
+    }
+   },
+   "campaign_goat": {
+    "original": {
+     "elo": 784.5778,
+     "ci_lo": 760.1612,
+     "ci_hi": 807.3947,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 835.658,
+     "ci_lo": 811.5324,
+     "ci_hi": 857.7817,
+     "saturated": false
+    },
+    "rule": {
+     "elo": 829.7969,
+     "ci_lo": 805.3077,
+     "ci_hi": 852.9483,
+     "saturated": false
+    }
+   },
+   "strongest_goat": {
+    "original": {
+     "ab5": {
+      "wins": 7,
+      "draws": 172,
+      "losses": 21,
+      "captured_per_game": 3.14,
+      "hangs": 222,
+      "placement_with_safe": 3378
+     },
+     "ab6": {
+      "wins": 2,
+      "draws": 172,
+      "losses": 26,
+      "captured_per_game": 3.27,
+      "hangs": 216,
+      "placement_with_safe": 3334
+     },
+     "exact": {
+      "wins": 0,
+      "draws": 163,
+      "losses": 37,
+      "captured_per_game": 2.6,
+      "hangs": 134,
+      "placement_with_safe": 3317
+     },
+     "az-net": {
+      "wins": 5,
+      "draws": 162,
+      "losses": 33,
+      "captured_per_game": 3.035,
+      "hangs": 254,
+      "placement_with_safe": 3398
+     }
+    },
+    "finetuned": {
+     "ab5": {
+      "wins": 26,
+      "draws": 117,
+      "losses": 57,
+      "captured_per_game": 3.13,
+      "hangs": 2,
+      "placement_with_safe": 2794
+     },
+     "ab6": {
+      "wins": 21,
+      "draws": 110,
+      "losses": 69,
+      "captured_per_game": 3.4,
+      "hangs": 7,
+      "placement_with_safe": 2653
+     },
+     "exact": {
+      "wins": 2,
+      "draws": 119,
+      "losses": 79,
+      "captured_per_game": 3.15,
+      "hangs": 1,
+      "placement_with_safe": 2732
+     },
+     "az-net": {
+      "wins": 36,
+      "draws": 110,
+      "losses": 54,
+      "captured_per_game": 2.91,
+      "hangs": 2,
+      "placement_with_safe": 2922
+     }
+    },
+    "rule": {
+     "ab5": {
+      "wins": 10,
+      "draws": 169,
+      "losses": 21,
+      "captured_per_game": 3.085,
+      "hangs": 0,
+      "placement_with_safe": 3166
+     },
+     "ab6": {
+      "wins": 6,
+      "draws": 156,
+      "losses": 38,
+      "captured_per_game": 3.26,
+      "hangs": 0,
+      "placement_with_safe": 3096
+     },
+     "exact": {
+      "wins": 1,
+      "draws": 151,
+      "losses": 48,
+      "captured_per_game": 2.47,
+      "hangs": 0,
+      "placement_with_safe": 3163
+     },
+     "az-net": {
+      "wins": 18,
+      "draws": 155,
+      "losses": 27,
+      "captured_per_game": 2.715,
+      "hangs": 0,
+      "placement_with_safe": 3117
+     }
+    }
+   },
+   "class_drop_goat": {
+    "original": {
+     "drop": 13.2,
+     "half": 1.0,
+     "stages": {
+      "place 0-9": 8.0,
+      "place 10-15": 11.2,
+      "place 16-19": 19.7,
+      "movement": 13.9
+     }
+    },
+    "finetuned": {
+     "drop": 10.8,
+     "half": 1.0,
+     "stages": {
+      "place 0-9": 9.8,
+      "place 10-15": 9.2,
+      "place 16-19": 15.9,
+      "movement": 8.5
+     }
+    }
+   },
+   "class_drop_tiger": {
+    "original": {
+     "drop": 22.9,
+     "half": 1.3,
+     "stages": {
+      "place 0-9": 18.8,
+      "place 10-15": 17.6,
+      "place 16-19": 34.4,
+      "movement": 21.0
+     }
+    }
+   },
+   "shared_finetune_tiger_not_published": {
+    "heldout": {
+     "original": {
+      "elo": 553.2397,
+      "ci_lo": 538.1914,
+      "ci_hi": 567.8004,
+      "saturated": false
+     },
+     "finetuned": {
+      "elo": 519.4179,
+      "ci_lo": 504.7173,
+      "ci_hi": 532.8677,
+      "saturated": false
+     },
+     "paired": {
+      "difference": -33.8218,
+      "ci_lo": -46.7968,
+      "ci_hi": -20.4356
+     }
+    },
+    "campaign": {
+     "original": {
+      "elo": 550.551,
+      "ci_lo": 528.2302,
+      "ci_hi": 570.4896,
+      "saturated": false
+     },
+     "finetuned": {
+      "elo": 532.153,
+      "ci_lo": 511.6887,
+      "ci_hi": 551.6234,
+      "saturated": false
+     }
+    },
+    "class_drop": {
+     "original": {
+      "drop": 22.9,
+      "half": 1.3,
+      "stages": {
+       "place 0-9": 18.8,
+       "place 10-15": 17.6,
+       "place 16-19": 34.4,
+       "movement": 21.0
+      }
+     },
+     "finetuned": {
+      "drop": 22.9,
+      "half": 1.3,
+      "stages": {
+       "place 0-9": 19.9,
+       "place 10-15": 17.5,
+       "place 16-19": 33.8,
+       "movement": 20.3
+      }
+     }
+    }
+   },
+   "fine_tune_history": {
+    "rounds": [
+     {
+      "network": "round 1",
+      "accepted": false,
+      "failed": [
+       "a",
+       "b",
+       "d"
+      ],
+      "goat_paired": {
+       "difference": -50.1842,
+       "ci_lo": -64.2141,
+       "ci_hi": -37.2702
+      },
+      "tiger_paired": {
+       "difference": -66.2191,
+       "ci_lo": -80.2174,
+       "ci_hi": -52.3851
+      },
+      "hangs": {
+       "capture": {
+        "before": 0.048,
+        "after": 0.0078,
+        "decisions_before": 1957,
+        "decisions_after": 1911
+       },
+       "strongest (pooled)": {
+        "before": 0.0615,
+        "after": 0.0064,
+        "decisions_before": 13427,
+        "decisions_after": 9757
+       }
+      },
+      "class_drop_rise_points": {
+       "goat": 0.1,
+       "tiger": 1.2
+      }
+     },
+     {
+      "network": "round 2",
+      "accepted": false,
+      "failed": [
+       "b"
+      ],
+      "goat_paired": {
+       "difference": 48.2443,
+       "ci_lo": 35.0912,
+       "ci_hi": 60.7114
+      },
+      "tiger_paired": {
+       "difference": -57.6996,
+       "ci_lo": -72.4954,
+       "ci_hi": -44.0527
+      },
+      "hangs": {
+       "capture": {
+        "before": 0.048,
+        "after": 0.0021,
+        "decisions_before": 1957,
+        "decisions_after": 1915
+       },
+       "strongest (pooled)": {
+        "before": 0.0615,
+        "after": 0.002,
+        "decisions_before": 13427,
+        "decisions_after": 10554
+       }
+      },
+      "class_drop_rise_points": {
+       "goat": -1.6,
+       "tiger": 0.5
+      }
+     },
+     {
+      "network": "final (round 3)",
+      "accepted": false,
+      "failed": [
+       "b"
+      ],
+      "goat_paired": {
+       "difference": 46.6881,
+       "ci_lo": 34.2498,
+       "ci_hi": 58.993
+      },
+      "tiger_paired": {
+       "difference": -33.8218,
+       "ci_lo": -46.7968,
+       "ci_hi": -20.4356
+      },
+      "hangs": {
+       "capture": {
+        "before": 0.048,
+        "after": 0.0031,
+        "decisions_before": 1957,
+        "decisions_after": 1926
+       },
+       "strongest (pooled)": {
+        "before": 0.0615,
+        "after": 0.0011,
+        "decisions_before": 13427,
+        "decisions_after": 11101
+       }
+      },
+      "class_drop_rise_points": {
+       "goat": -2.4,
+       "tiger": 0.0
+      }
+     }
+    ],
+    "safety_only_variant": "not run",
+    "decision": "the shared fine-tune failed the rule at condition (b); the published goat is the final fine-tuned network and the published tiger is the original, so (b) holds by identity, as for PPO and A2C"
+   }
+  }
+ }
+}

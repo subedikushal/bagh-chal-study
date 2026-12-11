@@ -1,0 +1,210 @@
+{
+ "generated_by": "python -m training.published_head_to_head",
+ "protocol": {
+  "games_per_cell": 200,
+  "opening_plies": 4,
+  "max_plies": 600,
+  "namespace": "published-h2h",
+  "mode": "greedy"
+ },
+ "algorithms": [
+  "ppo",
+  "a2c",
+  "alphazero",
+  "muzero"
+ ],
+ "seeds": {
+  "ppo": 104,
+  "a2c": 104,
+  "alphazero": 102,
+  "muzero": 101
+ },
+ "checkpoints_sha256": {
+  "ppo": {
+   "goat": "d4cadabf531d4430326b551876137a1f06b3b267c86b3d7e237b90ca731c78bb",
+   "tiger": "3c39c0cee43a9e6f7a30095532732f7f3a17125ff22eab479852d7d1e5417877"
+  },
+  "a2c": {
+   "goat": "038d6708b702e1a0c0d64200a6842aff9f3e08fab34a81d74afa3596feee8917",
+   "tiger": "231d09fb67836540085accd5f4397a2bffe90caa857fee78ece8ed92ff297698"
+  },
+  "alphazero": {
+   "goat": "eedb91187553f18b03bb4c1bfc84b732f0b1cc1fc15fec6f6c74e9c31b704ff1",
+   "tiger": "13b0664509851421e888e1719008dcc434b69dfadf21b6ec023db6606932006c"
+  },
+  "muzero": {
+   "goat": "dce60ba91bf42d6b204c5435be1d982a486e6f33bd65e27b6353b1086213c047",
+   "tiger": "551c0ab3650201b08de570351bbc88a3158b76ef59afb66a2c04a299eaa6561f"
+  }
+ },
+ "matrix": {
+  "ppo": {
+   "ppo": {
+    "games": 200,
+    "goat_wins": 10,
+    "draws": 161,
+    "tiger_wins": 29,
+    "goat_score": 0.4525,
+    "tiger_score": 0.5475,
+    "mean_captures": 2.56,
+    "mean_plies": 56.4
+   },
+   "a2c": {
+    "games": 200,
+    "goat_wins": 30,
+    "draws": 146,
+    "tiger_wins": 24,
+    "goat_score": 0.515,
+    "tiger_score": 0.485,
+    "mean_captures": 2.46,
+    "mean_plies": 55.5
+   },
+   "alphazero": {
+    "games": 200,
+    "goat_wins": 10,
+    "draws": 162,
+    "tiger_wins": 28,
+    "goat_score": 0.455,
+    "tiger_score": 0.545,
+    "mean_captures": 2.66,
+    "mean_plies": 56.1
+   },
+   "muzero": {
+    "games": 200,
+    "goat_wins": 24,
+    "draws": 151,
+    "tiger_wins": 25,
+    "goat_score": 0.4975,
+    "tiger_score": 0.5025,
+    "mean_captures": 2.4,
+    "mean_plies": 54.1
+   }
+  },
+  "a2c": {
+   "ppo": {
+    "games": 200,
+    "goat_wins": 28,
+    "draws": 152,
+    "tiger_wins": 20,
+    "goat_score": 0.52,
+    "tiger_score": 0.48,
+    "mean_captures": 2.2,
+    "mean_plies": 54.3
+   },
+   "a2c": {
+    "games": 200,
+    "goat_wins": 30,
+    "draws": 135,
+    "tiger_wins": 35,
+    "goat_score": 0.4875,
+    "tiger_score": 0.5125,
+    "mean_captures": 2.35,
+    "mean_plies": 52.8
+   },
+   "alphazero": {
+    "games": 200,
+    "goat_wins": 16,
+    "draws": 138,
+    "tiger_wins": 46,
+    "goat_score": 0.425,
+    "tiger_score": 0.575,
+    "mean_captures": 2.79,
+    "mean_plies": 53.1
+   },
+   "muzero": {
+    "games": 200,
+    "goat_wins": 38,
+    "draws": 131,
+    "tiger_wins": 31,
+    "goat_score": 0.5175,
+    "tiger_score": 0.4825,
+    "mean_captures": 2.4,
+    "mean_plies": 52.0
+   }
+  },
+  "alphazero": {
+   "ppo": {
+    "games": 200,
+    "goat_wins": 36,
+    "draws": 151,
+    "tiger_wins": 13,
+    "goat_score": 0.5575,
+    "tiger_score": 0.4425,
+    "mean_captures": 2.35,
+    "mean_plies": 56.8
+   },
+   "a2c": {
+    "games": 200,
+    "goat_wins": 27,
+    "draws": 167,
+    "tiger_wins": 6,
+    "goat_score": 0.5525,
+    "tiger_score": 0.4475,
+    "mean_captures": 2.22,
+    "mean_plies": 56.6
+   },
+   "alphazero": {
+    "games": 200,
+    "goat_wins": 15,
+    "draws": 163,
+    "tiger_wins": 22,
+    "goat_score": 0.4825,
+    "tiger_score": 0.5175,
+    "mean_captures": 2.56,
+    "mean_plies": 57.1
+   },
+   "muzero": {
+    "games": 200,
+    "goat_wins": 40,
+    "draws": 147,
+    "tiger_wins": 13,
+    "goat_score": 0.5675,
+    "tiger_score": 0.4325,
+    "mean_captures": 2.08,
+    "mean_plies": 53.6
+   }
+  },
+  "muzero": {
+   "ppo": {
+    "games": 200,
+    "goat_wins": 43,
+    "draws": 145,
+    "tiger_wins": 12,
+    "goat_score": 0.5775,
+    "tiger_score": 0.4225,
+    "mean_captures": 2.13,
+    "mean_plies": 55.1
+   },
+   "a2c": {
+    "games": 200,
+    "goat_wins": 43,
+    "draws": 140,
+    "tiger_wins": 17,
+    "goat_score": 0.565,
+    "tiger_score": 0.435,
+    "mean_captures": 2.08,
+    "mean_plies": 54.3
+   },
+   "alphazero": {
+    "games": 200,
+    "goat_wins": 17,
+    "draws": 161,
+    "tiger_wins": 22,
+    "goat_score": 0.4875,
+    "tiger_score": 0.5125,
+    "mean_captures": 2.46,
+    "mean_plies": 55.4
+   },
+   "muzero": {
+    "games": 200,
+    "goat_wins": 46,
+    "draws": 138,
+    "tiger_wins": 16,
+    "goat_score": 0.575,
+    "tiger_score": 0.425,
+    "mean_captures": 2.12,
+    "mean_plies": 53.4
+   }
+  }
+ }
+}

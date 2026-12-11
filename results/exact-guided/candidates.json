@@ -1,0 +1,244 @@
+{
+ "seeds": [
+  100,
+  101,
+  102,
+  103
+ ],
+ "mode": "greedy",
+ "t": 3.18,
+ "rule": "A candidate is included if at least one role's 95% paired interval lies above zero and no role's interval lies entirely below zero.",
+ "candidates": [
+  {
+   "id": "wide-ppo",
+   "label": "512-wide networks",
+   "algorithm": "ppo",
+   "run": "exact-teach-wide",
+   "baseline": "exact-teach-full",
+   "roles": {
+    "goat": {
+     "differences": [
+      38.09336377633247,
+      12.253066109851716,
+      -40.51350563002313,
+      -91.22380541078599
+     ],
+     "mean": -20.347720288656234,
+     "low": -111.72431580723705,
+     "high": 71.02887522992458
+    },
+    "tiger": {
+     "differences": [
+      -32.832569104535196,
+      2.414140728083794,
+      -4.825590929263967,
+      5.169942838105499
+     ],
+     "mean": -7.518519116902468,
+     "low": -35.17580301147814,
+     "high": 20.1387647776732
+    }
+   },
+   "included": false,
+   "reason": "no role above zero"
+  },
+  {
+   "id": "wide-a2c",
+   "label": "512-wide networks",
+   "algorithm": "a2c",
+   "run": "exact-teach-wide",
+   "baseline": "exact-teach-full",
+   "roles": {
+    "goat": {
+     "differences": [
+      -84.50810967930295,
+      -35.36101918104953,
+      -66.00467773994899,
+      -91.22381334888121
+     ],
+     "mean": -69.27440498729567,
+     "low": -109.02070689060353,
+     "high": -29.5281030839878
+    },
+    "tiger": {
+     "differences": [
+      -23.793493414776663,
+      -34.514310989833916,
+      -3.807291777533351,
+      -18.699914599873864
+     ],
+     "mean": -20.20375269550445,
+     "low": -40.49902526553963,
+     "high": 0.09151987453073573
+    }
+   },
+   "included": false,
+   "reason": "the goat's interval lies entirely below zero"
+  },
+  {
+   "id": "trap-ppo",
+   "label": "Trap-setting pool opponent",
+   "algorithm": "ppo",
+   "run": "exact-teach-trap",
+   "baseline": "exact-teach-full",
+   "roles": {
+    "goat": {
+     "differences": [
+      -7.057761001639847,
+      23.951875137348907,
+      16.404158053539504,
+      -47.75663969403513
+     ],
+     "mean": -3.6145918761966414,
+     "low": -54.89906563941458,
+     "high": 47.6698818870213
+    },
+    "tiger": {
+     "differences": [
+      25.50841091847485,
+      29.298028615957605,
+      -3.1019447679497034,
+      34.13572852424875
+     ],
+     "mean": 21.460055822682875,
+     "low": -5.1740269783081665,
+     "high": 48.09413862367391
+    }
+   },
+   "included": false,
+   "reason": "no role above zero"
+  },
+  {
+   "id": "trap-a2c",
+   "label": "Trap-setting pool opponent",
+   "algorithm": "a2c",
+   "run": "exact-teach-trap",
+   "baseline": "exact-teach-full",
+   "roles": {
+    "goat": {
+     "differences": [
+      -48.537478938308595,
+      -44.09442762419053,
+      60.34658284624845,
+      19.971778398236097
+     ],
+     "mean": -3.078386329503644,
+     "low": -86.72549198715451,
+     "high": 80.56871932814722
+    },
+    "tiger": {
+     "differences": [
+      2.418593174721991,
+      -14.864610154778916,
+      7.9762606663643965,
+      -0.6947123813382632
+     ],
+     "mean": -1.2911171737576979,
+     "low": -16.767888194289363,
+     "high": 14.185653846773969
+    }
+   },
+   "included": false,
+   "reason": "no role above zero"
+  },
+  {
+   "id": "trap-selfplay-alphazero",
+   "label": "Trap player in some of its games",
+   "algorithm": "alphazero",
+   "run": "exact-selfplay-trap",
+   "baseline": "exact-selfplay-teach",
+   "roles": {
+    "goat": {
+     "differences": [
+      8.340339740030004,
+      15.640464003572106,
+      6.6141365501381415,
+      21.98670253312207
+     ],
+     "mean": 13.14541070671558,
+     "low": 1.8971680807918165,
+     "high": 24.393653332639346
+    },
+    "tiger": {
+     "differences": [
+      -40.449448964946896,
+      16.717814641532186,
+      -13.866609948249788,
+      -19.447121850313806
+     ],
+     "mean": -14.261341530494576,
+     "low": -51.804349553012486,
+     "high": 23.281666492023334
+    }
+   },
+   "included": true,
+   "reason": "the goat's interval lies above zero and the tiger's spans zero"
+  },
+  {
+   "id": "symmetric-teaching-alphazero",
+   "label": "Symmetric teaching",
+   "algorithm": "alphazero",
+   "run": "exact-selfplay-teach-sym",
+   "baseline": "exact-selfplay-teach",
+   "roles": {
+    "goat": {
+     "differences": [
+      1.0410151713425648,
+      -4.1553952000556365,
+      -4.167726015475978,
+      4.170074266600409
+     ],
+     "mean": -0.7780079443971601,
+     "low": -7.313745828320255,
+     "high": 5.757729939525935
+    },
+    "tiger": {
+     "differences": [
+      15.711487452169422,
+      -6.585823237060708,
+      -10.059708875449928,
+      37.75130990161483
+     ],
+     "mean": 9.204316310318404,
+     "low": -26.08395723940248,
+     "high": 44.49258986003929
+    }
+   },
+   "included": false,
+   "reason": "no role above zero"
+  },
+  {
+   "id": "teaching-muzero",
+   "label": "Exact teaching",
+   "algorithm": "muzero",
+   "run": "exact-selfplay-teach-muzero",
+   "baseline": "exact-selfplay",
+   "roles": {
+    "goat": {
+     "differences": [
+      -33.31434381103156,
+      -25.03350590702246,
+      -10.13759946555183,
+      -42.518771114327365
+     ],
+     "mean": -27.751055074483304,
+     "low": -49.60328050012722,
+     "high": -5.8988296488393885
+    },
+    "tiger": {
+     "differences": [
+      46.91378159510168,
+      49.716982708989235,
+      68.91124645128241,
+      23.79965918715095
+     ],
+     "mean": 47.33541748563107,
+     "low": 17.941224566123054,
+     "high": 76.72961040513908
+    }
+   },
+   "included": false,
+   "reason": "the goat's interval lies entirely below zero"
+  }
+ ]
+}

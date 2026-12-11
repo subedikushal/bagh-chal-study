@@ -1,0 +1,9 @@
+# Training, evaluation, and export dependencies (Python 3.12).
+# The CPU build of torch is sufficient; training is CPU-bound at this scale.
+torch>=2.2
+gymnasium>=1.0
+numpy>=1.26
+onnx>=1.15
+onnxruntime>=1.17
+pytest>=8.0
+matplotlib>=3.8  # analysis figures only, not training

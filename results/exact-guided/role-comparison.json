@@ -1,0 +1,98 @@
+[
+  {
+    "algorithm": "a2c",
+    "role": "goat",
+    "mean": 807.4461410696738,
+    "ci_lo": 790.5294745320897,
+    "ci_hi": 824.3628076072579,
+    "n_seeds": 8,
+    "saturated": 0,
+    "final_step": 2000000,
+    "competitive_mean": 70.60932757692966,
+    "change": 736.8368134927441
+  },
+  {
+    "algorithm": "a2c",
+    "role": "tiger",
+    "mean": 674.3341769949211,
+    "ci_lo": 668.0604456026308,
+    "ci_hi": 680.6079083872114,
+    "n_seeds": 8,
+    "saturated": 0,
+    "final_step": 2000000,
+    "competitive_mean": 286.88740473292455,
+    "change": 387.44677226199656
+  },
+  {
+    "algorithm": "ppo",
+    "role": "goat",
+    "mean": 738.5444430252883,
+    "ci_lo": 718.3474186438589,
+    "ci_hi": 758.7414674067177,
+    "n_seeds": 8,
+    "saturated": 0,
+    "final_step": 2000000,
+    "competitive_mean": 169.88841073181536,
+    "change": 568.6560322934729
+  },
+  {
+    "algorithm": "ppo",
+    "role": "tiger",
+    "mean": 633.8512703438964,
+    "ci_lo": 623.7486051748132,
+    "ci_hi": 643.9539355129797,
+    "n_seeds": 8,
+    "saturated": 0,
+    "final_step": 2000000,
+    "competitive_mean": 278.4038903204029,
+    "change": 355.4473800234935
+  },
+  {
+    "algorithm": "alphazero",
+    "role": "goat",
+    "mean": 868.3539698411499,
+    "ci_lo": 860.7560998488157,
+    "ci_hi": 875.9518398334842,
+    "n_seeds": 8,
+    "saturated": 0,
+    "final_step": 300118,
+    "competitive_mean": 586.9264043470439,
+    "change": 281.42756549410603
+  },
+  {
+    "algorithm": "alphazero",
+    "role": "tiger",
+    "mean": 658.3934399750401,
+    "ci_lo": 648.0600400318742,
+    "ci_hi": 668.726839918206,
+    "n_seeds": 8,
+    "saturated": 0,
+    "final_step": 300118,
+    "competitive_mean": 574.0558665651035,
+    "change": 84.33757340993657
+  },
+  {
+    "algorithm": "muzero",
+    "role": "goat",
+    "mean": 778.3183815109319,
+    "ci_lo": 772.0256581728545,
+    "ci_hi": 784.6111048490093,
+    "n_seeds": 8,
+    "saturated": 0,
+    "final_step": 300124,
+    "competitive_mean": 146.38434685880398,
+    "change": 631.9340346521279
+  },
+  {
+    "algorithm": "muzero",
+    "role": "tiger",
+    "mean": 565.9650564443389,
+    "ci_lo": 543.9318185394965,
+    "ci_hi": 587.9982943491813,
+    "n_seeds": 8,
+    "saturated": 0,
+    "final_step": 300124,
+    "competitive_mean": 452.90506392245834,
+    "change": 113.05999252188053
+  }
+]

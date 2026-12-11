@@ -1,0 +1,453 @@
+{
+  "algorithms": [
+    {
+      "algorithmId": "ppo",
+      "displayName": "PPO",
+      "family": "reinforcement-learning",
+      "strategy": "policy",
+      "summary": "PPO network trained with the solved game as its teacher and as one of its opponents: plays its most likely move, with no lookahead. The goat was then given two short extra lessons, on not leaving goats to be captured and on avoiding the tiger's double threats; the tiger was given a short extra lesson on avoiding late-placement traps, rejecting trap captures, creating double threats and converting winning positions.",
+      "ratings": {
+        "goat": {
+          "elo": 960,
+          "lo": 937,
+          "hi": 984
+        },
+        "tiger": {
+          "elo": 739,
+          "lo": 718,
+          "hi": 762
+        }
+      },
+      "metadata": {
+        "algorithmId": "ppo",
+        "displayName": "PPO",
+        "artifacts": {
+          "goat": "ppo/goat.onnx",
+          "tiger": "ppo/tiger.onnx"
+        },
+        "checksums": {
+          "goat": "8e076f2bab2dd2d7f54eca3f98c7b78cc6723332e1e59e7b6f418facf8eab251",
+          "tiger": "8bed3a88b8827050bed16ef094cac0c40d44a705bd764e5302c096794ec8e052"
+        },
+        "observationSchema": "baghchal-observation",
+        "actionSchema": "baghchal-action",
+        "training": {
+          "seed": 104,
+          "stepsPerRole": 2000000,
+          "unit": "agent steps",
+          "hyperparameters": {
+            "goat": {
+              "lr": 0.001,
+              "gamma": 0.99,
+              "gae_lambda": 0.95,
+              "clip": 0.2,
+              "entropy_coef": 0.01,
+              "value_coef": 0.5,
+              "epochs": 4,
+              "minibatch": 128
+            },
+            "tiger": {
+              "lr": 0.001,
+              "gamma": 0.99,
+              "gae_lambda": 0.95,
+              "clip": 0.2,
+              "entropy_coef": 0.01,
+              "value_coef": 0.5,
+              "epochs": 4,
+              "minibatch": 128
+            },
+            "reward": "exact-guided"
+          },
+          "status": "ok"
+        },
+        "checkpointRatings": {
+          "goat": {
+            "elo": 960,
+            "lo": 937,
+            "hi": 984
+          },
+          "tiger": {
+            "elo": 739,
+            "lo": 718,
+            "hi": 762
+          }
+        },
+        "selection": "Representative chain: seed 104, the median of 8 seeds by the mean of its goat and tiger rating. The ratings are this network's own: both the goat and the tiger after their extra lessons.",
+        "createdAt": "2026-12-06T03:44:44.684253+00:00",
+        "framework": "pytorch 2.13.0+cpu",
+        "onnxParityMaxDiff": 0.0,
+        "notes": "Trained in the exact-guided arm: rewards, teaching labels and one training opponent come from the exact solution of the game; the network does not consult it when playing. The goat was then given two short extra lessons, on not leaving goats to be captured and on avoiding the tiger's double threats (results in results/exact-guided/goat-lesson2.json); the tiger was given a short extra lesson on avoiding late-placement traps, rejecting trap captures, creating double threats and converting winning positions (results in results/exact-guided/tiger-lesson1.json).",
+        "gitCommit": "230f0eb985be4dfc52e974749657215685720c97"
+      }
+    },
+    {
+      "algorithmId": "a2c",
+      "displayName": "A2C",
+      "family": "reinforcement-learning",
+      "strategy": "policy",
+      "summary": "A2C network trained with the solved game as its teacher and as one of its opponents: plays its most likely move, with no lookahead. The goat was then given two short extra lessons, on not leaving goats to be captured and on avoiding the tiger's double threats; the tiger was given a short extra lesson on avoiding late-placement traps, rejecting trap captures, creating double threats and converting winning positions.",
+      "ratings": {
+        "goat": {
+          "elo": 964,
+          "lo": 943,
+          "hi": 989
+        },
+        "tiger": {
+          "elo": 707,
+          "lo": 686,
+          "hi": 729
+        }
+      },
+      "metadata": {
+        "algorithmId": "a2c",
+        "displayName": "A2C",
+        "artifacts": {
+          "goat": "a2c/goat.onnx",
+          "tiger": "a2c/tiger.onnx"
+        },
+        "checksums": {
+          "goat": "c1bb79b67dde75c7d6aff36751b496920c03f472e3bc2406cda0b927990e9d07",
+          "tiger": "e09c4496147d6e4e9ab8aeea70f43f78d00ff131868a0bc5d4e2c99384f6f9ef"
+        },
+        "observationSchema": "baghchal-observation",
+        "actionSchema": "baghchal-action",
+        "training": {
+          "seed": 104,
+          "stepsPerRole": 2000000,
+          "unit": "agent steps",
+          "hyperparameters": {
+            "goat": {
+              "lr": 0.001,
+              "gamma": 0.99,
+              "entropy_coef": 0.01,
+              "value_coef": 0.5,
+              "minibatch": 128
+            },
+            "tiger": {
+              "lr": 0.001,
+              "gamma": 0.99,
+              "entropy_coef": 0.01,
+              "value_coef": 0.5,
+              "minibatch": 128
+            },
+            "reward": "exact-guided"
+          },
+          "status": "ok"
+        },
+        "checkpointRatings": {
+          "goat": {
+            "elo": 964,
+            "lo": 943,
+            "hi": 989
+          },
+          "tiger": {
+            "elo": 707,
+            "lo": 686,
+            "hi": 729
+          }
+        },
+        "selection": "Representative chain: seed 104, the median of 8 seeds by the mean of its goat and tiger rating. The ratings are this network's own: both the goat and the tiger after their extra lessons.",
+        "createdAt": "2026-12-06T03:37:54.442947+00:00",
+        "framework": "pytorch 2.13.0+cpu",
+        "onnxParityMaxDiff": 0.0,
+        "notes": "Trained in the exact-guided arm: rewards, teaching labels and one training opponent come from the exact solution of the game; the network does not consult it when playing. The goat was then given two short extra lessons, on not leaving goats to be captured and on avoiding the tiger's double threats (results in results/exact-guided/goat-lesson2.json); the tiger was given a short extra lesson on avoiding late-placement traps, rejecting trap captures, creating double threats and converting winning positions (results in results/exact-guided/tiger-lesson1.json).",
+        "gitCommit": "230f0eb985be4dfc52e974749657215685720c97"
+      }
+    },
+    {
+      "algorithmId": "alphazero",
+      "displayName": "AlphaZero",
+      "family": "reinforcement-learning",
+      "strategy": "policy",
+      "summary": "The policy head of an AlphaZero network trained with the solved game as its teacher and as one of its opponents: plays its most likely move (the search that trained it is not run in the browser). The goat was then given two short extra lessons, on not leaving goats to be captured and on avoiding the tiger's double threats; the tiger was given a short extra lesson on avoiding late-placement traps, rejecting trap captures, creating double threats and converting winning positions.",
+      "ratings": {
+        "goat": {
+          "elo": 1012,
+          "lo": 989,
+          "hi": 1035
+        },
+        "tiger": {
+          "elo": 770,
+          "lo": 749,
+          "hi": 791
+        }
+      },
+      "metadata": {
+        "algorithmId": "alphazero",
+        "displayName": "AlphaZero",
+        "artifacts": {
+          "goat": "alphazero/goat.onnx",
+          "tiger": "alphazero/tiger.onnx"
+        },
+        "checksums": {
+          "goat": "ee40e1b4cd3ac26ed67af688c27f912c90c32637046e65d1884475ad548e1e4e",
+          "tiger": "86d711a0e8b51b6a82a2a22f720f1a2fbc353ce076b7d6e8de61db33c3958871"
+        },
+        "observationSchema": "baghchal-observation",
+        "actionSchema": "baghchal-action",
+        "training": {
+          "seed": 102,
+          "stepsPerRole": 300109,
+          "unit": "searched decisions",
+          "hyperparameters": {
+            "safe_goat_weight": 0.1,
+            "placement_defense": false,
+            "tactical_board": true,
+            "potential": "exact",
+            "exact_values": {
+              "values_sha256": "7e2cebcb11c01b1a33add3f9d801b16ca02749f53dd9f4e0570392b6186936bd",
+              "exact_from": 14,
+              "scale": 0.9,
+              "tie_weight": 0.1,
+              "dtm_weight": 0.1,
+              "reply": 0.1
+            },
+            "symmetric_training": true,
+            "trap_frac": 0.25,
+            "trap_epsilon": 0.1,
+            "random_frac": 0.2,
+            "sims": 40,
+            "c_puct": 1.5,
+            "dirichlet": [
+              0.3,
+              0.25
+            ],
+            "temp_plies": 30,
+            "reward": "exact-guided",
+            "lr": 0.0003,
+            "weight_decay": 0.0001,
+            "batch_size": 256,
+            "buffer_size": 100000,
+            "hidden": 256
+          },
+          "status": "ok"
+        },
+        "checkpointRatings": {
+          "goat": {
+            "elo": 1012,
+            "lo": 989,
+            "hi": 1035
+          },
+          "tiger": {
+            "elo": 770,
+            "lo": 749,
+            "hi": 791
+          }
+        },
+        "selection": "Representative chain: seed 102, the median of 8 seeds by the mean of its goat and tiger rating. The ratings are this network's own: both the goat and the tiger after their extra lessons.",
+        "createdAt": "2026-12-06T05:32:44.644393+00:00",
+        "framework": "pytorch 2.13.0+cpu",
+        "onnxParityMaxDiff": 1.7211916309652773e-36,
+        "notes": "Trained in the exact-guided arm: search leaf values, teaching labels and one training opponent come from the exact solution of the game; the network does not consult it when playing. The goat was then given two short extra lessons, on not leaving goats to be captured and on avoiding the tiger's double threats (results in results/exact-guided/goat-lesson2.json); the tiger was given a short extra lesson on avoiding late-placement traps, rejecting trap captures, creating double threats and converting winning positions (results in results/exact-guided/tiger-lesson1.json).",
+        "gitCommit": "230f0eb985be4dfc52e974749657215685720c97"
+      }
+    },
+    {
+      "algorithmId": "muzero",
+      "displayName": "MuZero",
+      "family": "reinforcement-learning",
+      "strategy": "policy",
+      "summary": "The policy head of a MuZero network trained with the solved game to value the leaves of its search: plays its most likely move (the model and search that trained it are not run in the browser). The goat was then given two short extra lessons, on not leaving goats to be captured and on avoiding the tiger's double threats; the tiger was given a short extra lesson on avoiding late-placement traps, rejecting trap captures, creating double threats and converting winning positions.",
+      "ratings": {
+        "goat": {
+          "elo": 991,
+          "lo": 967,
+          "hi": 1015
+        },
+        "tiger": {
+          "elo": 713,
+          "lo": 693,
+          "hi": 735
+        }
+      },
+      "metadata": {
+        "algorithmId": "muzero",
+        "displayName": "MuZero",
+        "artifacts": {
+          "goat": "muzero/goat.onnx",
+          "tiger": "muzero/tiger.onnx"
+        },
+        "checksums": {
+          "goat": "f1099c994548c79d7455ad8e9506c4516d2c108598068e4aa2084138f76c2042",
+          "tiger": "286aab028ba61e86ae73d813d9fc8b704a070ad2f1abe12f0929d47f2b67cfa2"
+        },
+        "observationSchema": "baghchal-observation",
+        "actionSchema": "baghchal-action",
+        "training": {
+          "seed": 101,
+          "stepsPerRole": 300109,
+          "unit": "searched decisions",
+          "hyperparameters": {
+            "safe_goat_weight": 0.1,
+            "placement_defense": false,
+            "tactical_board": true,
+            "potential": "exact",
+            "exact_values": {
+              "values_sha256": "7e2cebcb11c01b1a33add3f9d801b16ca02749f53dd9f4e0570392b6186936bd",
+              "exact_from": 14,
+              "scale": 0.9,
+              "tie_weight": 0.1,
+              "dtm_weight": 0.1,
+              "reply": 0.1
+            },
+            "symmetric_training": true,
+            "sims": 40,
+            "c_puct": 1.5,
+            "dirichlet": [
+              0.3,
+              0.25
+            ],
+            "temp_plies": 30,
+            "random_frac": 0.2,
+            "reward": "exact-guided",
+            "lr": 0.0003,
+            "weight_decay": 0.0001,
+            "batch_size": 256,
+            "buffer_size": 100000,
+            "hidden": 256,
+            "unroll_steps": 5
+          },
+          "status": "ok"
+        },
+        "checkpointRatings": {
+          "goat": {
+            "elo": 991,
+            "lo": 967,
+            "hi": 1015
+          },
+          "tiger": {
+            "elo": 713,
+            "lo": 693,
+            "hi": 735
+          }
+        },
+        "selection": "Representative chain: seed 101, the median of 8 seeds by the mean of its goat and tiger rating. The ratings are this network's own: both the goat and the tiger after their extra lessons.",
+        "createdAt": "2026-12-06T15:23:57.124403+00:00",
+        "framework": "pytorch 2.13.0+cpu",
+        "onnxParityMaxDiff": 5.604056227153991e-37,
+        "notes": "Trained in the exact-guided arm: search leaf values come from the exact solution of the game; the network does not consult it when playing. The goat was then given two short extra lessons, on not leaving goats to be captured and on avoiding the tiger's double threats (results in results/exact-guided/goat-lesson2.json); the tiger was given a short extra lesson on avoiding late-placement traps, rejecting trap captures, creating double threats and converting winning positions (results in results/exact-guided/tiger-lesson1.json).",
+        "gitCommit": "230f0eb985be4dfc52e974749657215685720c97"
+      }
+    },
+    {
+      "algorithmId": "alphabeta-1",
+      "displayName": "Alpha-beta, depth 1",
+      "family": "search",
+      "strategy": "alphabeta",
+      "depth": 1,
+      "summary": "Fixed-depth alpha-beta search, 1 ply ahead, with a hand-written evaluation. No learning.",
+      "ratings": {
+        "goat": {
+          "elo": 376,
+          "lo": 344,
+          "hi": 415
+        },
+        "tiger": {
+          "elo": 376,
+          "lo": 344,
+          "hi": 415
+        }
+      }
+    },
+    {
+      "algorithmId": "alphabeta-2",
+      "displayName": "Alpha-beta, depth 2",
+      "family": "search",
+      "strategy": "alphabeta",
+      "depth": 2,
+      "summary": "Fixed-depth alpha-beta search, 2 plies ahead, with a hand-written evaluation. No learning.",
+      "ratings": {
+        "goat": {
+          "elo": 627,
+          "lo": 591,
+          "hi": 665
+        },
+        "tiger": {
+          "elo": 627,
+          "lo": 591,
+          "hi": 665
+        }
+      }
+    },
+    {
+      "algorithmId": "alphabeta-3",
+      "displayName": "Alpha-beta, depth 3",
+      "family": "search",
+      "strategy": "alphabeta",
+      "depth": 3,
+      "summary": "Fixed-depth alpha-beta search, 3 plies ahead, with a hand-written evaluation. No learning.",
+      "ratings": {
+        "goat": {
+          "elo": 649,
+          "lo": 616,
+          "hi": 684
+        },
+        "tiger": {
+          "elo": 649,
+          "lo": 616,
+          "hi": 684
+        }
+      }
+    },
+    {
+      "algorithmId": "alphabeta-4",
+      "displayName": "Alpha-beta, depth 4",
+      "family": "search",
+      "strategy": "alphabeta",
+      "depth": 4,
+      "summary": "Fixed-depth alpha-beta search, 4 plies ahead, with a hand-written evaluation. No learning.",
+      "ratings": {
+        "goat": {
+          "elo": 771,
+          "lo": 737,
+          "hi": 809
+        },
+        "tiger": {
+          "elo": 771,
+          "lo": 737,
+          "hi": 809
+        }
+      }
+    },
+    {
+      "algorithmId": "alphabeta-5",
+      "displayName": "Alpha-beta, depth 5",
+      "family": "search",
+      "strategy": "alphabeta",
+      "depth": 5,
+      "summary": "Fixed-depth alpha-beta search, 5 plies ahead, with a hand-written evaluation. No learning.",
+      "ratings": {
+        "goat": {
+          "elo": 849,
+          "lo": 805,
+          "hi": 892
+        },
+        "tiger": {
+          "elo": 849,
+          "lo": 805,
+          "hi": 892
+        }
+      }
+    },
+    {
+      "algorithmId": "alphabeta-6",
+      "displayName": "Alpha-beta, depth 6",
+      "family": "search",
+      "strategy": "alphabeta",
+      "depth": 6,
+      "summary": "Fixed-depth alpha-beta search, 6 plies ahead, with a hand-written evaluation. No learning.",
+      "ratings": {
+        "goat": {
+          "elo": 894,
+          "lo": 856,
+          "hi": 939
+        },
+        "tiger": {
+          "elo": 894,
+          "lo": 856,
+          "hi": 939
+        }
+      }
+    }
+  ]
+}

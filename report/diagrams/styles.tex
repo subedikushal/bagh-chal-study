@@ -1,0 +1,55 @@
+% Shared styles of the report's concept diagrams; \input after \usetikzlibrary{...,fit,backgrounds,shadows} in each
+% standalone file.
+% Theme (the same as the charts, taken from the website's Documentation page): Inter at 85% scale
+% (\usepackage[sfdefault,scale=0.85,semibold]{inter}, which sets labels within 2% of the Times widths the grids were
+% measured in) and the site's green-grey text (#283930, secondary #59685D). Each diagram (or each part (a), (b)) sits on
+% a tinted panel (#EEF1E9, border #D3D9CE, 0.25 cm inset on every side, 0.3 cm between panels).
+% Colour by kind of element, in the site's saturated colours as in the bar charts: solid fills with white text for the
+% two main actors, tints with a full-colour border and dark text for the rest.
+%   solver (solid green #16835C) and what it supplies (green tint, card "use");
+%   learned networks (solid blue #2F5F9E circles) and network training and outcomes (blue tint, card "netcard");
+%   the game: positions, moves, games (tan, the board's wood, card "game");
+%   fixed programs: search, alpha-beta, the check (purple #8A3D8F tint, card "prog").
+% Arrows are the site's secondary text colour (#59685D), headings its forest green (#294E3D). Names are
+% \footnotesize\bfseries (semibold), arrow labels \footnotesize, notes \footnotesize\itshape in grey. Cards in one row
+% share their height (0.62 cm) and inner padding (0.18 cm).
+\definecolor{solver}{HTML}{16835C}
+\definecolor{solverfill}{HTML}{C5E0D5}
+\definecolor{solvertext}{HTML}{0F5A3F}
+\definecolor{netline}{HTML}{2F5F9E}
+\definecolor{netfill}{HTML}{CCD8E8}
+\definecolor{nettext}{HTML}{1E3D68}
+\definecolor{gameline}{HTML}{9B7A45}
+\definecolor{gamefill}{HTML}{F1DCAE}
+\definecolor{gametext}{HTML}{4F3817}
+\definecolor{progline}{HTML}{8A3D8F}
+\definecolor{progfill}{HTML}{E6D3E7}
+\definecolor{progtext}{HTML}{5C2560}
+\definecolor{edge}{HTML}{9CA898}
+\definecolor{cardfill}{HTML}{FFFFFF}
+\definecolor{line}{HTML}{59685D}
+\definecolor{ink}{HTML}{283930}
+\definecolor{muted}{HTML}{59685D}
+\definecolor{accent}{HTML}{294E3D}
+\definecolor{panelfill}{HTML}{EEF1E9}
+\definecolor{panelline}{HTML}{D3D9CE}
+\tikzset{
+  lift/.style={drop shadow={shadow xshift=0.45pt, shadow yshift=-0.65pt, opacity=0.16, fill=ink}},
+  card/.style={draw=edge, fill=cardfill, rounded corners=3.5pt, line width=0.9pt, minimum height=0.62cm, lift,
+               inner xsep=0.18cm, inner ysep=0.1cm, font=\footnotesize\bfseries, text=ink, align=center},
+  game/.style={card, draw=gameline, fill=gamefill, text=gametext},
+  prog/.style={card, draw=progline, fill=progfill, text=progtext},
+  use/.style={card, draw=solver, fill=solverfill, text=solvertext},
+  netcard/.style={card, draw=netline, fill=netfill, text=nettext},
+  solvercard/.style={card, draw=solver, fill=solver, text=white},
+  net/.style={circle, draw=netline, fill=netline, line width=0.9pt, minimum size=1.55cm, inner sep=0pt, lift,
+              font=\footnotesize\bfseries, text=white, align=center},
+  arr/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.8pt, draw=line},
+  sarr/.style={arr, draw=solver, line width=0.9pt},
+  lab/.style={font=\footnotesize, text=muted, inner sep=1.5pt, fill=none, align=center},
+  slab/.style={lab, text=solvertext},
+  note/.style={font=\footnotesize\itshape, text=muted, inner sep=1pt, align=center},
+  head/.style={font=\footnotesize\bfseries, text=accent, inner sep=0pt},
+  panel/.style={fill=panelfill, draw=panelline, line width=0.6pt, rounded corners=6pt},
+  panelfit/.style={panel, inner sep=0.25cm},
+}

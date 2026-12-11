@@ -1,0 +1,2480 @@
+{
+ "generated_by": "python -m training.goat_lesson2_eval summary",
+ "rule": {
+  "a": "held-out paired goat Elo difference: 95% interval not entirely below 0 and point estimate at least -10",
+  "b": "holds by identity: the tiger is the original network",
+  "c": "hang rate against the capture tiger and against the strongest tigers (pooled) rises by at most 0.5 points",
+  "d": "goat class-drop rate rises by at most 1 point",
+  "e": "score against the exact-score tiger improves: the 95% interval of the paired difference lies above 0"
+ },
+ "protocol": {
+  "heldout": "400 games per anchor, greedy, 4 random opening plies, paired bootstrap over opening seeds",
+  "strongest": "200 games each against ab5, ab6, the exact-score tiger and the exact-guided AlphaZero tiger network",
+  "exact": "500 games against the exact-score tiger (greedy, no random moves), paired bootstrap over games",
+  "campaign": "200 games per anchor, competitive openings, greedy, 7 anchors, 4 random opening plies",
+  "hang_kinds": "costly: the hang gives up the best result class; sacrifice: it keeps the class and no safe move does; avoidable: it keeps the class and a safe move keeps it too"
+ },
+ "algorithms": {
+  "ppo": {
+   "seed": 104,
+   "lesson1": {
+    "results": "results/exact-guided/goat-safety.json",
+    "goat_sha256": "51cd523bfb6b187562df88268185e7dd9b26c1a8ec49c1d035b067d5877cff7f",
+    "run_dir": "runs/exact-guided-lesson1/ppo/seed104"
+   },
+   "runs": [
+    {
+     "name": "lesson 2",
+     "run_dir": "runs/exact-guided-lesson2/ppo/seed104",
+     "manifest": {
+      "path": "runs/exact-guided-lesson2/ppo/seed104/manifest.json",
+      "sha256": "60d8d4a5f248528158d1a5be97d585b513874140278e49731c795135d0015cc5"
+     },
+     "kind": "lesson2-finetune",
+     "command": "python -m training.goat_safety_finetune --lesson forks --algorithm ppo --seed 104 --rng-seed 0 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --hang-weight 4.0 --miss-weight 4.0 --fork-weight 4.0 --opening-plies 0 2 4 --opponents exact-greedy-e0 exact-greedy exact-trap-e0 exact-trap published-ppo published-a2c published-alphazero published-muzero capture random --opponent-weights 0.125 0.125 0.125 0.125 0.0625 0.0625 0.0625 0.0625 0.125 0.125",
+     "git_commit": "06662746c764dc58c51840a3f4fc8fd61061fba0",
+     "settings": {
+      "algorithm": "ppo",
+      "seed": 104,
+      "runs": "runs/exact-guided-published",
+      "out": "runs/exact-guided-lesson2",
+      "rounds": 3,
+      "games_per_round": 4000,
+      "epochs": 30,
+      "lr": 0.001,
+      "batch_size": 256,
+      "hang_weight": 4.0,
+      "tiger_weight": 1.0,
+      "symmetric": true,
+      "margin": 0.02,
+      "epsilon": 0.1,
+      "heldout": 0.1,
+      "max_plies": 600,
+      "rng_seed": 0,
+      "workers": 10,
+      "exact_epsilon": 0.1,
+      "opponents": [
+       "exact-greedy-e0",
+       "exact-greedy",
+       "exact-trap-e0",
+       "exact-trap",
+       "published-ppo",
+       "published-a2c",
+       "published-alphazero",
+       "published-muzero",
+       "capture",
+       "random"
+      ],
+      "published": {
+       "ppo": 104,
+       "a2c": 104,
+       "alphazero": 102,
+       "muzero": 101
+      },
+      "chunk_games": 8,
+      "chunk_states": 128,
+      "lesson": "forks",
+      "opponent_weights": [
+       0.125,
+       0.125,
+       0.125,
+       0.125,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.125,
+       0.125
+      ],
+      "opening_plies": [
+       0,
+       2,
+       4
+      ],
+      "miss_weight": 4.0,
+      "fork_weight": 4.0,
+      "threads": 1
+     },
+     "rounds": 3,
+     "source": {
+      "path": "runs/exact-guided-published/ppo/seed104/checkpoints/goat_step2000000.pt",
+      "sha256": "51cd523bfb6b187562df88268185e7dd9b26c1a8ec49c1d035b067d5877cff7f"
+     },
+     "output": {
+      "path": "runs/exact-guided-lesson2/ppo/seed104/checkpoints/goat_step2000000.pt",
+      "sha256": "d4cadabf531d4430326b551876137a1f06b3b267c86b3d7e237b90ca731c78bb"
+     },
+     "tiger": {
+      "source": "runs/exact-guided-published/ppo/seed104/checkpoints/tiger_step2000000.pt",
+      "source_sha256": "e6fc7f575eb317a85c255987f3dcc826e504273889b46ca0fd8428d5ff520275",
+      "sha256": "e6fc7f575eb317a85c255987f3dcc826e504273889b46ca0fd8428d5ff520275",
+      "unchanged": true
+     },
+     "heldout_metrics": {
+      "states": 22483,
+      "kl_goat": 0.2119,
+      "original_outside_c_rate": 0.0464,
+      "original_outside_c_rate_with_class_choice": 0.1142,
+      "original_fork_rate": 0.1833,
+      "original_fork_rate_with_fork_free_move": 0.0766,
+      "original_outside_t_rate": 0.1751,
+      "original_unsafe_rate": 0.0174,
+      "outside_c_rate": 0.037,
+      "outside_c_rate_with_class_choice": 0.0911,
+      "fork_rate": 0.1563,
+      "fork_rate_with_fork_free_move": 0.0471,
+      "outside_t_rate": 0.1414,
+      "unsafe_rate": 0.0162,
+      "states_with_class_choice": 9133,
+      "states_with_fork_free_move": 19858
+     },
+     "cpu_seconds": 8618.6367,
+     "wall_seconds": 1216.2635
+    }
+   ],
+   "evaluations": [
+    {
+     "candidate": "lesson 2",
+     "verdict": {
+      "path": "runs/exact-guided-lesson2/_eval/ppo-a2c/verdict.json",
+      "sha256": "91ac9fb2ee84b9e95ca2f72a09b303eeb2a5ae5f991f700b28a550ac5ca47b86"
+     },
+     "namespaces": {
+      "heldout": "lesson2-heldout",
+      "strong": "lesson2-strong",
+      "exact": "lesson2-exact"
+     },
+     "rule": {
+      "a": {
+       "pass": true,
+       "difference": 137.2614,
+       "ci_lo": 123.0443,
+       "ci_hi": 151.1736
+      },
+      "b": {
+       "pass": true,
+       "applies": false,
+       "reason": "the tiger files are unchanged"
+      },
+      "c": {
+       "pass": true,
+       "hangs": {
+        "capture": {
+         "before": 0.0068,
+         "after": 0.0027
+        },
+        "strongest (pooled)": {
+         "before": 0.0075,
+         "after": 0.0121
+        }
+       }
+      },
+      "d": {
+       "pass": true,
+       "rise_points": -2.5
+      },
+      "e": {
+       "pass": true,
+       "before": 0.246,
+       "after": 0.396,
+       "difference": 0.15,
+       "ci_lo": 0.125,
+       "ci_hi": 0.176,
+       "games": 500
+      }
+     },
+     "passed": true,
+     "failed": []
+    }
+   ],
+   "decision": {
+    "published": "lesson 2",
+    "by": "the rule"
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/ppo/seed104",
+    "step": 2000000,
+    "goat": {
+     "file": "goat_step2000000.pt",
+     "network": "lesson 2",
+     "sha256": "d4cadabf531d4430326b551876137a1f06b3b267c86b3d7e237b90ca731c78bb"
+    },
+    "tiger": {
+     "file": "tiger_step2000000.pt",
+     "network": "original",
+     "sha256": "e6fc7f575eb317a85c255987f3dcc826e504273889b46ca0fd8428d5ff520275"
+    }
+   },
+   "campaign_goat": {
+    "original": {
+     "elo": 738.2926,
+     "ci_lo": 714.5994,
+     "ci_hi": 763.6992,
+     "saturated": false
+    },
+    "lesson1": {
+     "elo": 843.5955,
+     "ci_lo": 820.4928,
+     "ci_hi": 865.4216,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 960.2464,
+     "ci_lo": 937.4216,
+     "ci_hi": 983.8538,
+     "saturated": false
+    }
+   },
+   "heldout_goat": {
+    "published": {
+     "elo": 831.0648,
+     "ci_lo": 814.137,
+     "ci_hi": 847.672,
+     "saturated": false
+    },
+    "lesson2": {
+     "elo": 968.3262,
+     "ci_lo": 952.5085,
+     "ci_hi": 984.1431,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 137.2614,
+     "ci_lo": 123.0443,
+     "ci_hi": 151.1736
+    }
+   },
+   "exact_tiger": {
+    "lesson1": {
+     "wins": 6,
+     "draws": 234,
+     "losses": 260,
+     "score": 0.246,
+     "captured_per_game": 3.478,
+     "first_blunders": {
+      "lost": 260,
+      "with_class_losing_move": 238,
+      "kind": {
+       "fork": 186,
+       "deeper": 41,
+       "hang": 11
+      },
+      "stage": {
+       "place 14-19": 47,
+       "movement": 53,
+       "place 0-9": 128,
+       "place 10-13": 10
+      }
+     }
+    },
+    "published": {
+     "wins": 3,
+     "draws": 390,
+     "losses": 107,
+     "score": 0.396,
+     "captured_per_game": 2.316,
+     "first_blunders": {
+      "lost": 107,
+      "with_class_losing_move": 82,
+      "kind": {
+       "deeper": 24,
+       "fork": 52,
+       "hang": 6
+      },
+      "stage": {
+       "place 14-19": 6,
+       "place 0-9": 51,
+       "movement": 20,
+       "place 10-13": 5
+      }
+     }
+    },
+    "paired": {
+     "pass": true,
+     "before": 0.246,
+     "after": 0.396,
+     "difference": 0.15,
+     "ci_lo": 0.125,
+     "ci_hi": 0.176,
+     "games": 500
+    }
+   },
+   "strongest_goat": {
+    "published": {
+     "ab5": {
+      "wins": 17,
+      "draws": 85,
+      "losses": 98,
+      "captured_per_game": 3.71,
+      "hangs": 17,
+      "placement_with_safe": 2545,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 0,
+       "avoidable": 16
+      }
+     },
+     "ab6": {
+      "wins": 16,
+      "draws": 106,
+      "losses": 78,
+      "captured_per_game": 3.405,
+      "hangs": 18,
+      "placement_with_safe": 2538,
+      "hang_kinds": {
+       "costly": 3,
+       "sacrifice": 2,
+       "avoidable": 13
+      }
+     },
+     "exact": {
+      "wins": 5,
+      "draws": 104,
+      "losses": 91,
+      "captured_per_game": 3.275,
+      "hangs": 11,
+      "placement_with_safe": 2655,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 0,
+       "avoidable": 10
+      }
+     },
+     "az-net": {
+      "wins": 29,
+      "draws": 81,
+      "losses": 90,
+      "captured_per_game": 3.485,
+      "hangs": 32,
+      "placement_with_safe": 2684,
+      "hang_kinds": {
+       "costly": 2,
+       "sacrifice": 0,
+       "avoidable": 30
+      }
+     }
+    },
+    "lesson2": {
+     "ab5": {
+      "wins": 44,
+      "draws": 116,
+      "losses": 40,
+      "captured_per_game": 2.745,
+      "hangs": 52,
+      "placement_with_safe": 3133,
+      "hang_kinds": {
+       "costly": 4,
+       "sacrifice": 5,
+       "avoidable": 43
+      }
+     },
+     "ab6": {
+      "wins": 24,
+      "draws": 145,
+      "losses": 31,
+      "captured_per_game": 2.63,
+      "hangs": 40,
+      "placement_with_safe": 3104,
+      "hang_kinds": {
+       "costly": 5,
+       "sacrifice": 8,
+       "avoidable": 27
+      }
+     },
+     "exact": {
+      "wins": 3,
+      "draws": 163,
+      "losses": 34,
+      "captured_per_game": 2.14,
+      "hangs": 24,
+      "placement_with_safe": 3152,
+      "hang_kinds": {
+       "costly": 3,
+       "sacrifice": 3,
+       "avoidable": 18
+      }
+     },
+     "az-net": {
+      "wins": 54,
+      "draws": 112,
+      "losses": 34,
+      "captured_per_game": 2.385,
+      "hangs": 37,
+      "placement_with_safe": 3232,
+      "hang_kinds": {
+       "costly": 2,
+       "sacrifice": 5,
+       "avoidable": 30
+      }
+     }
+    }
+   },
+   "hangs": {
+    "capture": {
+     "before": 0.0068,
+     "after": 0.0027
+    },
+    "strongest": {
+     "before": 0.0075,
+     "after": 0.0121
+    },
+    "strongest_kinds": {
+     "published": {
+      "costly": 7,
+      "sacrifice": 2,
+      "avoidable": 69
+     },
+     "lesson2": {
+      "costly": 14,
+      "sacrifice": 21,
+      "avoidable": 118
+     }
+    },
+    "audit": {
+     "capture": {
+      "published": {
+       "hangs": 52,
+       "with_safe": 7632
+      },
+      "lesson2": {
+       "hangs": 21,
+       "with_safe": 7742
+      }
+     },
+     "random": {
+      "published": {
+       "hangs": 48,
+       "with_safe": 7683
+      },
+      "lesson2": {
+       "hangs": 20,
+       "with_safe": 7725
+      }
+     },
+     "ab1": {
+      "published": {
+       "hangs": 2,
+       "with_safe": 7902
+      },
+      "lesson2": {
+       "hangs": 7,
+       "with_safe": 7868
+      }
+     },
+     "ab2": {
+      "published": {
+       "hangs": 0,
+       "with_safe": 7235
+      },
+      "lesson2": {
+       "hangs": 400,
+       "with_safe": 8000
+      }
+     },
+     "ab3": {
+      "published": {
+       "hangs": 26,
+       "with_safe": 7395
+      },
+      "lesson2": {
+       "hangs": 114,
+       "with_safe": 7816
+      }
+     }
+    }
+   },
+   "class_drop_goat": {
+    "original": {
+     "drop": 17.4,
+     "half": 1.2,
+     "stages": {
+      "place 0-9": 11.4,
+      "place 10-15": 13.8,
+      "place 16-19": 21.6,
+      "movement": 22.8
+     }
+    },
+    "lesson1": {
+     "drop": 12.8,
+     "half": 1.0
+    },
+    "published": {
+     "drop": 10.3,
+     "half": 0.9
+    }
+   },
+   "cpu_seconds": 8618.6367
+  },
+  "a2c": {
+   "seed": 104,
+   "lesson1": {
+    "results": "results/exact-guided/goat-safety.json",
+    "goat_sha256": "899c4200d2d261b1b1d7c494b0345a977050ccd2df853cb9045d2f9ba094d33b",
+    "run_dir": "runs/exact-guided-lesson1/a2c/seed104"
+   },
+   "runs": [
+    {
+     "name": "lesson 2",
+     "run_dir": "runs/exact-guided-lesson2/a2c/seed104",
+     "manifest": {
+      "path": "runs/exact-guided-lesson2/a2c/seed104/manifest.json",
+      "sha256": "0a3e09edc632373c2090882a4b946536b35269b657a5c534cff323046eec707e"
+     },
+     "kind": "lesson2-finetune",
+     "command": "python -m training.goat_safety_finetune --lesson forks --algorithm a2c --seed 104 --rng-seed 0 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --hang-weight 4.0 --miss-weight 4.0 --fork-weight 4.0 --opening-plies 0 2 4 --opponents exact-greedy-e0 exact-greedy exact-trap-e0 exact-trap published-ppo published-a2c published-alphazero published-muzero capture random --opponent-weights 0.125 0.125 0.125 0.125 0.0625 0.0625 0.0625 0.0625 0.125 0.125",
+     "git_commit": "06662746c764dc58c51840a3f4fc8fd61061fba0",
+     "settings": {
+      "algorithm": "a2c",
+      "seed": 104,
+      "runs": "runs/exact-guided-published",
+      "out": "runs/exact-guided-lesson2",
+      "rounds": 3,
+      "games_per_round": 4000,
+      "epochs": 30,
+      "lr": 0.001,
+      "batch_size": 256,
+      "hang_weight": 4.0,
+      "tiger_weight": 1.0,
+      "symmetric": true,
+      "margin": 0.02,
+      "epsilon": 0.1,
+      "heldout": 0.1,
+      "max_plies": 600,
+      "rng_seed": 0,
+      "workers": 10,
+      "exact_epsilon": 0.1,
+      "opponents": [
+       "exact-greedy-e0",
+       "exact-greedy",
+       "exact-trap-e0",
+       "exact-trap",
+       "published-ppo",
+       "published-a2c",
+       "published-alphazero",
+       "published-muzero",
+       "capture",
+       "random"
+      ],
+      "published": {
+       "ppo": 104,
+       "a2c": 104,
+       "alphazero": 102,
+       "muzero": 101
+      },
+      "chunk_games": 8,
+      "chunk_states": 128,
+      "lesson": "forks",
+      "opponent_weights": [
+       0.125,
+       0.125,
+       0.125,
+       0.125,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.125,
+       0.125
+      ],
+      "opening_plies": [
+       0,
+       2,
+       4
+      ],
+      "miss_weight": 4.0,
+      "fork_weight": 4.0,
+      "threads": 1
+     },
+     "rounds": 3,
+     "source": {
+      "path": "runs/exact-guided-published/a2c/seed104/checkpoints/goat_step2000000.pt",
+      "sha256": "899c4200d2d261b1b1d7c494b0345a977050ccd2df853cb9045d2f9ba094d33b"
+     },
+     "output": {
+      "path": "runs/exact-guided-lesson2/a2c/seed104/checkpoints/goat_step2000000.pt",
+      "sha256": "8824815bf0830640fbc5bc81c74244ca5ae7c977dbb61b470bd79a19f5a243e3"
+     },
+     "tiger": {
+      "source": "runs/exact-guided-published/a2c/seed104/checkpoints/tiger_step2000000.pt",
+      "source_sha256": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08",
+      "sha256": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08",
+      "unchanged": true
+     },
+     "heldout_metrics": {
+      "states": 22016,
+      "kl_goat": 0.1905,
+      "original_outside_c_rate": 0.0423,
+      "original_outside_c_rate_with_class_choice": 0.1055,
+      "original_fork_rate": 0.1778,
+      "original_fork_rate_with_fork_free_move": 0.0712,
+      "original_outside_t_rate": 0.1632,
+      "original_unsafe_rate": 0.0141,
+      "outside_c_rate": 0.035,
+      "outside_c_rate_with_class_choice": 0.0872,
+      "fork_rate": 0.156,
+      "fork_rate_with_fork_free_move": 0.0474,
+      "outside_t_rate": 0.1378,
+      "unsafe_rate": 0.0172,
+      "states_with_class_choice": 8832,
+      "states_with_fork_free_move": 19471
+     },
+     "cpu_seconds": 8635.8181,
+     "wall_seconds": 1218.9204
+    },
+    {
+     "name": "lesson 2 fix round",
+     "run_dir": "runs/exact-guided-lesson2-fix/a2c/seed104",
+     "manifest": {
+      "path": "runs/exact-guided-lesson2-fix/a2c/seed104/manifest.json",
+      "sha256": "1f8bce5bb1197e09bd2b97fe7be82a569344397772a545653b02ce6c5b2fd5d4"
+     },
+     "kind": "lesson2-finetune",
+     "command": "python -m training.goat_safety_finetune --lesson forks --algorithm a2c --seed 104 --rng-seed 1 --rounds 2 --games-per-round 4000 --epochs 30 --lr 0.0003 --hang-weight 16.0 --runs runs/exact-guided-lesson2 --out runs/exact-guided-lesson2-fix --miss-weight 4.0 --fork-weight 4.0 --weights-from current --opponent-runs runs/exact-guided-published --opening-plies 0 2 4 --opponents exact-greedy-e0 exact-greedy exact-trap-e0 exact-trap published-ppo published-a2c published-alphazero published-muzero capture random --opponent-weights 0.125 0.125 0.125 0.125 0.0625 0.0625 0.0625 0.0625 0.125 0.125",
+     "git_commit": "963be07d10732fab4a6ac831da3ff61388bcb7af",
+     "settings": {
+      "algorithm": "a2c",
+      "seed": 104,
+      "runs": "runs/exact-guided-lesson2",
+      "out": "runs/exact-guided-lesson2-fix",
+      "rounds": 2,
+      "games_per_round": 4000,
+      "epochs": 30,
+      "lr": 0.0003,
+      "batch_size": 256,
+      "hang_weight": 16.0,
+      "tiger_weight": 1.0,
+      "symmetric": true,
+      "margin": 0.02,
+      "epsilon": 0.1,
+      "heldout": 0.1,
+      "max_plies": 600,
+      "rng_seed": 1,
+      "workers": 10,
+      "exact_epsilon": 0.1,
+      "opponents": [
+       "exact-greedy-e0",
+       "exact-greedy",
+       "exact-trap-e0",
+       "exact-trap",
+       "published-ppo",
+       "published-a2c",
+       "published-alphazero",
+       "published-muzero",
+       "capture",
+       "random"
+      ],
+      "published": {
+       "ppo": 104,
+       "a2c": 104,
+       "alphazero": 102,
+       "muzero": 101
+      },
+      "chunk_games": 8,
+      "chunk_states": 128,
+      "lesson": "forks",
+      "opponent_weights": [
+       0.125,
+       0.125,
+       0.125,
+       0.125,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.125,
+       0.125
+      ],
+      "opening_plies": [
+       0,
+       2,
+       4
+      ],
+      "miss_weight": 4.0,
+      "fork_weight": 4.0,
+      "threads": 1,
+      "weights_from": "current",
+      "opponent_runs": "runs/exact-guided-published"
+     },
+     "rounds": 2,
+     "source": {
+      "path": "runs/exact-guided-lesson2/a2c/seed104/checkpoints/goat_step2000000.pt",
+      "sha256": "8824815bf0830640fbc5bc81c74244ca5ae7c977dbb61b470bd79a19f5a243e3"
+     },
+     "output": {
+      "path": "runs/exact-guided-lesson2-fix/a2c/seed104/checkpoints/goat_step2000000.pt",
+      "sha256": "038d6708b702e1a0c0d64200a6842aff9f3e08fab34a81d74afa3596feee8917"
+     },
+     "tiger": {
+      "source": "runs/exact-guided-lesson2/a2c/seed104/checkpoints/tiger_step2000000.pt",
+      "source_sha256": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08",
+      "sha256": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08",
+      "unchanged": true
+     },
+     "heldout_metrics": {
+      "states": 15110,
+      "kl_goat": 0.0568,
+      "original_outside_c_rate": 0.0368,
+      "original_outside_c_rate_with_class_choice": 0.0918,
+      "original_fork_rate": 0.1516,
+      "original_fork_rate_with_fork_free_move": 0.0478,
+      "original_outside_t_rate": 0.1404,
+      "original_unsafe_rate": 0.0175,
+      "outside_c_rate": 0.0334,
+      "outside_c_rate_with_class_choice": 0.0833,
+      "fork_rate": 0.1508,
+      "fork_rate_with_fork_free_move": 0.0464,
+      "outside_t_rate": 0.1308,
+      "unsafe_rate": 0.0104,
+      "states_with_class_choice": 6054,
+      "states_with_fork_free_move": 13433
+     },
+     "cpu_seconds": 4244.1838,
+     "wall_seconds": 579.5906
+    }
+   ],
+   "evaluations": [
+    {
+     "candidate": "lesson 2",
+     "verdict": {
+      "path": "runs/exact-guided-lesson2/_eval/ppo-a2c/verdict.json",
+      "sha256": "91ac9fb2ee84b9e95ca2f72a09b303eeb2a5ae5f991f700b28a550ac5ca47b86"
+     },
+     "namespaces": {
+      "heldout": "lesson2-heldout",
+      "strong": "lesson2-strong",
+      "exact": "lesson2-exact"
+     },
+     "rule": {
+      "a": {
+       "pass": true,
+       "difference": 92.7474,
+       "ci_lo": 79.9626,
+       "ci_hi": 106.1742
+      },
+      "b": {
+       "pass": true,
+       "applies": false,
+       "reason": "the tiger files are unchanged"
+      },
+      "c": {
+       "pass": false,
+       "hangs": {
+        "capture": {
+         "before": 0.0052,
+         "after": 0.0031
+        },
+        "strongest (pooled)": {
+         "before": 0.0063,
+         "after": 0.0137
+        }
+       }
+      },
+      "d": {
+       "pass": true,
+       "rise_points": -1.3
+      },
+      "e": {
+       "pass": true,
+       "before": 0.284,
+       "after": 0.364,
+       "difference": 0.08,
+       "ci_lo": 0.056,
+       "ci_hi": 0.105,
+       "games": 500
+      }
+     },
+     "passed": false,
+     "failed": [
+      "c"
+     ]
+    },
+    {
+     "candidate": "lesson 2 fix round",
+     "verdict": {
+      "path": "runs/exact-guided-lesson2-fix/_eval/a2c/verdict.json",
+      "sha256": "e2b8327110ca1a0e5b97624c0159c79db8bbc75aa6a0b89bfb960ebb5f85b0ee"
+     },
+     "namespaces": {
+      "heldout": "lesson2fix-heldout",
+      "strong": "lesson2fix-strong",
+      "exact": "lesson2fix-exact"
+     },
+     "rule": {
+      "a": {
+       "pass": true,
+       "difference": 99.4536,
+       "ci_lo": 86.9059,
+       "ci_hi": 112.3888
+      },
+      "b": {
+       "pass": true,
+       "applies": false,
+       "reason": "the tiger files are unchanged"
+      },
+      "c": {
+       "pass": true,
+       "hangs": {
+        "capture": {
+         "before": 0.0052,
+         "after": 0.0021
+        },
+        "strongest (pooled)": {
+         "before": 0.0067,
+         "after": 0.0084
+        }
+       }
+      },
+      "d": {
+       "pass": true,
+       "rise_points": -1.8
+      },
+      "e": {
+       "pass": true,
+       "before": 0.285,
+       "after": 0.401,
+       "difference": 0.116,
+       "ci_lo": 0.092,
+       "ci_hi": 0.14,
+       "games": 500
+      }
+     },
+     "passed": true,
+     "failed": []
+    }
+   ],
+   "decision": {
+    "published": "lesson 2 fix round",
+    "by": "the rule"
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/a2c/seed104",
+    "step": 2000000,
+    "goat": {
+     "file": "goat_step2000000.pt",
+     "network": "lesson 2 fix round",
+     "sha256": "038d6708b702e1a0c0d64200a6842aff9f3e08fab34a81d74afa3596feee8917"
+    },
+    "tiger": {
+     "file": "tiger_step2000000.pt",
+     "network": "original",
+     "sha256": "577c365ca16e2a7e6fc73cdd25332fb5510f8aec803f493bf3571c6723d44e08"
+    }
+   },
+   "campaign_goat": {
+    "original": {
+     "elo": 816.3578,
+     "ci_lo": 793.5817,
+     "ci_hi": 839.125,
+     "saturated": false
+    },
+    "lesson1": {
+     "elo": 858.8222,
+     "ci_lo": 836.3478,
+     "ci_hi": 881.4838,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 964.0577,
+     "ci_lo": 943.343,
+     "ci_hi": 988.6075,
+     "saturated": false
+    }
+   },
+   "heldout_goat": {
+    "published": {
+     "elo": 855.1308,
+     "ci_lo": 838.662,
+     "ci_hi": 872.0392,
+     "saturated": false
+    },
+    "lesson2": {
+     "elo": 954.5844,
+     "ci_lo": 939.0601,
+     "ci_hi": 971.225,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 99.4536,
+     "ci_lo": 86.9059,
+     "ci_hi": 112.3888
+    }
+   },
+   "exact_tiger": {
+    "lesson1": {
+     "wins": 9,
+     "draws": 267,
+     "losses": 224,
+     "score": 0.285,
+     "captured_per_game": 3.286,
+     "first_blunders": {
+      "lost": 224,
+      "with_class_losing_move": 209,
+      "kind": {
+       "fork": 174,
+       "hang": 8,
+       "deeper": 27
+      },
+      "stage": {
+       "place 0-9": 113,
+       "place 10-13": 16,
+       "place 14-19": 45,
+       "movement": 35
+      }
+     }
+    },
+    "published": {
+     "wins": 7,
+     "draws": 387,
+     "losses": 106,
+     "score": 0.401,
+     "captured_per_game": 2.36,
+     "first_blunders": {
+      "lost": 106,
+      "with_class_losing_move": 85,
+      "kind": {
+       "fork": 63,
+       "hang": 3,
+       "deeper": 19
+      },
+      "stage": {
+       "place 10-13": 2,
+       "place 0-9": 49,
+       "place 14-19": 8,
+       "movement": 26
+      }
+     }
+    },
+    "paired": {
+     "pass": true,
+     "before": 0.285,
+     "after": 0.401,
+     "difference": 0.116,
+     "ci_lo": 0.092,
+     "ci_hi": 0.14,
+     "games": 500
+    }
+   },
+   "strongest_goat": {
+    "published": {
+     "ab5": {
+      "wins": 19,
+      "draws": 110,
+      "losses": 71,
+      "captured_per_game": 3.595,
+      "hangs": 11,
+      "placement_with_safe": 2552,
+      "hang_kinds": {
+       "costly": 4,
+       "sacrifice": 0,
+       "avoidable": 7
+      }
+     },
+     "ab6": {
+      "wins": 23,
+      "draws": 111,
+      "losses": 66,
+      "captured_per_game": 3.21,
+      "hangs": 14,
+      "placement_with_safe": 2763,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 0,
+       "avoidable": 13
+      }
+     },
+     "exact": {
+      "wins": 4,
+      "draws": 120,
+      "losses": 76,
+      "captured_per_game": 3.085,
+      "hangs": 31,
+      "placement_with_safe": 2751,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 4,
+       "avoidable": 26
+      }
+     },
+     "az-net": {
+      "wins": 16,
+      "draws": 107,
+      "losses": 77,
+      "captured_per_game": 3.585,
+      "hangs": 17,
+      "placement_with_safe": 2767,
+      "hang_kinds": {
+       "costly": 4,
+       "sacrifice": 1,
+       "avoidable": 12
+      }
+     }
+    },
+    "lesson2": {
+     "ab5": {
+      "wins": 49,
+      "draws": 115,
+      "losses": 36,
+      "captured_per_game": 2.615,
+      "hangs": 22,
+      "placement_with_safe": 3101,
+      "hang_kinds": {
+       "costly": 4,
+       "sacrifice": 3,
+       "avoidable": 15
+      }
+     },
+     "ab6": {
+      "wins": 25,
+      "draws": 145,
+      "losses": 30,
+      "captured_per_game": 2.665,
+      "hangs": 40,
+      "placement_with_safe": 3163,
+      "hang_kinds": {
+       "costly": 2,
+       "sacrifice": 6,
+       "avoidable": 32
+      }
+     },
+     "exact": {
+      "wins": 2,
+      "draws": 143,
+      "losses": 55,
+      "captured_per_game": 2.545,
+      "hangs": 17,
+      "placement_with_safe": 3029,
+      "hang_kinds": {
+       "costly": 2,
+       "sacrifice": 2,
+       "avoidable": 13
+      }
+     },
+     "az-net": {
+      "wins": 32,
+      "draws": 134,
+      "losses": 34,
+      "captured_per_game": 2.66,
+      "hangs": 25,
+      "placement_with_safe": 3133,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 4,
+       "avoidable": 20
+      }
+     }
+    }
+   },
+   "hangs": {
+    "capture": {
+     "before": 0.0052,
+     "after": 0.0021
+    },
+    "strongest": {
+     "before": 0.0067,
+     "after": 0.0084
+    },
+    "strongest_kinds": {
+     "published": {
+      "costly": 10,
+      "sacrifice": 5,
+      "avoidable": 58
+     },
+     "lesson2": {
+      "costly": 9,
+      "sacrifice": 15,
+      "avoidable": 80
+     }
+    },
+    "audit": {
+     "capture": {
+      "published": {
+       "hangs": 40,
+       "with_safe": 7736
+      },
+      "lesson2": {
+       "hangs": 16,
+       "with_safe": 7750
+      }
+     },
+     "random": {
+      "published": {
+       "hangs": 43,
+       "with_safe": 7737
+      },
+      "lesson2": {
+       "hangs": 17,
+       "with_safe": 7747
+      }
+     },
+     "ab1": {
+      "published": {
+       "hangs": 0,
+       "with_safe": 7696
+      },
+      "lesson2": {
+       "hangs": 30,
+       "with_safe": 7748
+      }
+     },
+     "ab2": {
+      "published": {
+       "hangs": 0,
+       "with_safe": 7600
+      },
+      "lesson2": {
+       "hangs": 137,
+       "with_safe": 7406
+      }
+     },
+     "ab3": {
+      "published": {
+       "hangs": 33,
+       "with_safe": 7499
+      },
+      "lesson2": {
+       "hangs": 19,
+       "with_safe": 7829
+      }
+     }
+    }
+   },
+   "class_drop_goat": {
+    "original": {
+     "drop": 14.4,
+     "half": 1.1,
+     "stages": {
+      "place 0-9": 10.5,
+      "place 10-15": 12.6,
+      "place 16-19": 19.6,
+      "movement": 14.9
+     }
+    },
+    "lesson1": {
+     "drop": 11.6,
+     "half": 1.0
+    },
+    "published": {
+     "drop": 9.8,
+     "half": 0.9
+    }
+   },
+   "cpu_seconds": 12880.002
+  },
+  "alphazero": {
+   "seed": 102,
+   "lesson1": {
+    "results": "results/exact-guided/goat-safety.json",
+    "goat_sha256": "f8b4d590e1c78ef1272e78e9e94760548f4628fb75d636fe31b583659759800c",
+    "run_dir": "runs/exact-guided-lesson1/alphazero/seed102"
+   },
+   "runs": [
+    {
+     "name": "lesson 2",
+     "run_dir": "runs/exact-guided-lesson2/alphazero/seed102",
+     "manifest": {
+      "path": "runs/exact-guided-lesson2/alphazero/seed102/manifest.json",
+      "sha256": "afd7fc3c1caa35a8e5c29163ec9493073ab49455b9e96f45ba792401103768ef"
+     },
+     "kind": "lesson2-finetune",
+     "command": "python -m training.goat_safety_finetune --lesson forks --algorithm alphazero --seed 102 --rng-seed 0 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --hang-weight 4.0 --miss-weight 4.0 --fork-weight 4.0 --opening-plies 0 2 4 --opponents exact-greedy-e0 exact-greedy exact-trap-e0 exact-trap published-ppo published-a2c published-alphazero published-muzero capture random --opponent-weights 0.125 0.125 0.125 0.125 0.0625 0.0625 0.0625 0.0625 0.125 0.125",
+     "git_commit": "06662746c764dc58c51840a3f4fc8fd61061fba0",
+     "settings": {
+      "algorithm": "alphazero",
+      "seed": 102,
+      "runs": "runs/exact-guided-published",
+      "out": "runs/exact-guided-lesson2",
+      "rounds": 3,
+      "games_per_round": 4000,
+      "epochs": 30,
+      "lr": 0.001,
+      "batch_size": 256,
+      "hang_weight": 4.0,
+      "tiger_weight": 1.0,
+      "symmetric": true,
+      "margin": 0.02,
+      "epsilon": 0.1,
+      "heldout": 0.1,
+      "max_plies": 600,
+      "rng_seed": 0,
+      "workers": 12,
+      "exact_epsilon": 0.1,
+      "opponents": [
+       "exact-greedy-e0",
+       "exact-greedy",
+       "exact-trap-e0",
+       "exact-trap",
+       "published-ppo",
+       "published-a2c",
+       "published-alphazero",
+       "published-muzero",
+       "capture",
+       "random"
+      ],
+      "published": {
+       "ppo": 104,
+       "a2c": 104,
+       "alphazero": 102,
+       "muzero": 101
+      },
+      "chunk_games": 8,
+      "chunk_states": 128,
+      "lesson": "forks",
+      "opponent_weights": [
+       0.125,
+       0.125,
+       0.125,
+       0.125,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.125,
+       0.125
+      ],
+      "opening_plies": [
+       0,
+       2,
+       4
+      ],
+      "miss_weight": 4.0,
+      "fork_weight": 4.0,
+      "threads": 4
+     },
+     "rounds": 3,
+     "source": {
+      "path": "runs/exact-guided-published/alphazero/seed102/checkpoints/goat_step300109.pt",
+      "sha256": "f8b4d590e1c78ef1272e78e9e94760548f4628fb75d636fe31b583659759800c"
+     },
+     "output": {
+      "path": "runs/exact-guided-lesson2/alphazero/seed102/checkpoints/goat_step300109.pt",
+      "sha256": "f051bef9d59af3fe49deb7f455fd65c242f15060783d38c4f2ef25642a9c11ca"
+     },
+     "tiger": {
+      "source": "runs/exact-guided-published/alphazero/seed102/checkpoints/tiger_step300109.pt",
+      "source_sha256": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404",
+      "sha256": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404",
+      "unchanged": true
+     },
+     "heldout_metrics": {
+      "states": 22624,
+      "kl_goat": 0.272,
+      "original_outside_c_rate": 0.033,
+      "original_outside_c_rate_with_class_choice": 0.0822,
+      "original_fork_rate": 0.1734,
+      "original_fork_rate_with_fork_free_move": 0.0631,
+      "original_outside_t_rate": 0.1362,
+      "original_unsafe_rate": 0.0051,
+      "outside_c_rate": 0.0259,
+      "outside_c_rate_with_class_choice": 0.0645,
+      "fork_rate": 0.1513,
+      "fork_rate_with_fork_free_move": 0.0391,
+      "outside_t_rate": 0.1097,
+      "unsafe_rate": 0.0119,
+      "states_with_class_choice": 9086,
+      "states_with_fork_free_move": 19939
+     },
+     "cpu_seconds": 12954.511,
+     "wall_seconds": 1872.8094
+    },
+    {
+     "name": "lesson 2 fix round",
+     "run_dir": "runs/exact-guided-lesson2-fix/alphazero/seed102",
+     "manifest": {
+      "path": "runs/exact-guided-lesson2-fix/alphazero/seed102/manifest.json",
+      "sha256": "bd12324042cfbca01e4a1c12a87a0d3a6f8aaf9a80772575635ba8f83fa824d0"
+     },
+     "kind": "lesson2-finetune",
+     "command": "python -m training.goat_safety_finetune --lesson forks --algorithm alphazero --seed 102 --rng-seed 1 --rounds 2 --games-per-round 4000 --epochs 30 --lr 0.0003 --hang-weight 16.0 --runs runs/exact-guided-lesson2 --out runs/exact-guided-lesson2-fix --miss-weight 4.0 --fork-weight 4.0 --weights-from current --opponent-runs runs/exact-guided-published --opening-plies 0 2 4 --opponents exact-greedy-e0 exact-greedy exact-trap-e0 exact-trap published-ppo published-a2c published-alphazero published-muzero capture random --opponent-weights 0.125 0.125 0.125 0.125 0.0625 0.0625 0.0625 0.0625 0.125 0.125",
+     "git_commit": "963be07d10732fab4a6ac831da3ff61388bcb7af",
+     "settings": {
+      "algorithm": "alphazero",
+      "seed": 102,
+      "runs": "runs/exact-guided-lesson2",
+      "out": "runs/exact-guided-lesson2-fix",
+      "rounds": 2,
+      "games_per_round": 4000,
+      "epochs": 30,
+      "lr": 0.0003,
+      "batch_size": 256,
+      "hang_weight": 16.0,
+      "tiger_weight": 1.0,
+      "symmetric": true,
+      "margin": 0.02,
+      "epsilon": 0.1,
+      "heldout": 0.1,
+      "max_plies": 600,
+      "rng_seed": 1,
+      "workers": 12,
+      "exact_epsilon": 0.1,
+      "opponents": [
+       "exact-greedy-e0",
+       "exact-greedy",
+       "exact-trap-e0",
+       "exact-trap",
+       "published-ppo",
+       "published-a2c",
+       "published-alphazero",
+       "published-muzero",
+       "capture",
+       "random"
+      ],
+      "published": {
+       "ppo": 104,
+       "a2c": 104,
+       "alphazero": 102,
+       "muzero": 101
+      },
+      "chunk_games": 8,
+      "chunk_states": 128,
+      "lesson": "forks",
+      "opponent_weights": [
+       0.125,
+       0.125,
+       0.125,
+       0.125,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.125,
+       0.125
+      ],
+      "opening_plies": [
+       0,
+       2,
+       4
+      ],
+      "miss_weight": 4.0,
+      "fork_weight": 4.0,
+      "threads": 4,
+      "weights_from": "current",
+      "opponent_runs": "runs/exact-guided-published"
+     },
+     "rounds": 2,
+     "source": {
+      "path": "runs/exact-guided-lesson2/alphazero/seed102/checkpoints/goat_step300109.pt",
+      "sha256": "f051bef9d59af3fe49deb7f455fd65c242f15060783d38c4f2ef25642a9c11ca"
+     },
+     "output": {
+      "path": "runs/exact-guided-lesson2-fix/alphazero/seed102/checkpoints/goat_step300109.pt",
+      "sha256": "eedb91187553f18b03bb4c1bfc84b732f0b1cc1fc15fec6f6c74e9c31b704ff1"
+     },
+     "tiger": {
+      "source": "runs/exact-guided-lesson2/alphazero/seed102/checkpoints/tiger_step300109.pt",
+      "source_sha256": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404",
+      "sha256": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404",
+      "unchanged": true
+     },
+     "heldout_metrics": {
+      "states": 15386,
+      "kl_goat": 0.0989,
+      "original_outside_c_rate": 0.0257,
+      "original_outside_c_rate_with_class_choice": 0.062,
+      "original_fork_rate": 0.144,
+      "original_fork_rate_with_fork_free_move": 0.0387,
+      "original_outside_t_rate": 0.1082,
+      "original_unsafe_rate": 0.0094,
+      "outside_c_rate": 0.0228,
+      "outside_c_rate_with_class_choice": 0.0551,
+      "fork_rate": 0.1433,
+      "fork_rate_with_fork_free_move": 0.0377,
+      "outside_t_rate": 0.0978,
+      "unsafe_rate": 0.0079,
+      "states_with_class_choice": 6375,
+      "states_with_fork_free_move": 13671
+     },
+     "cpu_seconds": 6199.1402,
+     "wall_seconds": 839.8148
+    }
+   ],
+   "evaluations": [
+    {
+     "candidate": "lesson 2",
+     "verdict": {
+      "path": "runs/exact-guided-lesson2/_eval/alphazero/verdict.json",
+      "sha256": "42c0d31633456ccbe18ec2d52411f04fab03d7a0972de3366a8cb09b308e9fbd"
+     },
+     "namespaces": {
+      "heldout": "lesson2-heldout",
+      "strong": "lesson2-strong",
+      "exact": "lesson2-exact"
+     },
+     "rule": {
+      "a": {
+       "pass": true,
+       "difference": 69.5054,
+       "ci_lo": 58.0385,
+       "ci_hi": 81.6253
+      },
+      "b": {
+       "pass": true,
+       "applies": false,
+       "reason": "the tiger files are unchanged"
+      },
+      "c": {
+       "pass": false,
+       "hangs": {
+        "capture": {
+         "before": 0.0009,
+         "after": 0.0015
+        },
+        "strongest (pooled)": {
+         "before": 0.0025,
+         "after": 0.0082
+        }
+       }
+      },
+      "d": {
+       "pass": true,
+       "rise_points": -1.4
+      },
+      "e": {
+       "pass": true,
+       "before": 0.329,
+       "after": 0.417,
+       "difference": 0.088,
+       "ci_lo": 0.063,
+       "ci_hi": 0.115,
+       "games": 500
+      }
+     },
+     "passed": false,
+     "failed": [
+      "c"
+     ]
+    },
+    {
+     "candidate": "lesson 2 fix round",
+     "verdict": {
+      "path": "runs/exact-guided-lesson2-fix/_eval/alphazero/verdict.json",
+      "sha256": "edc22dfa7286752655480c27494fa3e4a70671d72222f82e9623405127e6e525"
+     },
+     "namespaces": {
+      "heldout": "lesson2fix-heldout",
+      "strong": "lesson2fix-strong",
+      "exact": "lesson2fix-exact"
+     },
+     "rule": {
+      "a": {
+       "pass": true,
+       "difference": 88.3414,
+       "ci_lo": 76.1646,
+       "ci_hi": 100.8379
+      },
+      "b": {
+       "pass": true,
+       "applies": false,
+       "reason": "the tiger files are unchanged"
+      },
+      "c": {
+       "pass": false,
+       "hangs": {
+        "capture": {
+         "before": 0.0009,
+         "after": 0.0009
+        },
+        "strongest (pooled)": {
+         "before": 0.0018,
+         "after": 0.0077
+        }
+       }
+      },
+      "d": {
+       "pass": true,
+       "rise_points": -2.2
+      },
+      "e": {
+       "pass": true,
+       "before": 0.321,
+       "after": 0.435,
+       "difference": 0.114,
+       "ci_lo": 0.09,
+       "ci_hi": 0.138,
+       "games": 500
+      }
+     },
+     "passed": false,
+     "failed": [
+      "c"
+     ]
+    }
+   ],
+   "decision": {
+    "published": "lesson 2 fix round",
+    "by": "the user's decision",
+    "failed": [
+     "c"
+    ],
+    "note": "The fix-round network failed only (c): its hang rate against the strongest tigers rose by 0.59 points, above the 0.5-point limit, and the fallback fixed in advance would have kept the lesson-1 goat. The user decided, after seeing the results, to keep the network whose overall performance improved: its held-out goat Elo, its score against the exact-score tiger and its move quality all improved, it lost fewer goats per game against the strongest tigers, and its hangs that gave up the result did not rise."
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/alphazero/seed102",
+    "step": 300109,
+    "goat": {
+     "file": "goat_step300109.pt",
+     "network": "lesson 2 fix round",
+     "sha256": "eedb91187553f18b03bb4c1bfc84b732f0b1cc1fc15fec6f6c74e9c31b704ff1"
+    },
+    "tiger": {
+     "file": "tiger_step300109.pt",
+     "network": "original",
+     "sha256": "93d114f5022c8f7b6bf500783d1072d4891f6485fa6da9898a905a7918948404"
+    }
+   },
+   "campaign_goat": {
+    "original": {
+     "elo": 861.5988,
+     "ci_lo": 839.1077,
+     "ci_hi": 884.9946,
+     "saturated": false
+    },
+    "lesson1": {
+     "elo": 934.8443,
+     "ci_lo": 911.9706,
+     "ci_hi": 958.3676,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 1012.1868,
+     "ci_lo": 988.6075,
+     "ci_hi": 1035.2209,
+     "saturated": false
+    }
+   },
+   "heldout_goat": {
+    "published": {
+     "elo": 915.1251,
+     "ci_lo": 898.1128,
+     "ci_hi": 930.9595,
+     "saturated": false
+    },
+    "lesson2": {
+     "elo": 1003.4664,
+     "ci_lo": 986.1151,
+     "ci_hi": 1020.5593,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 88.3414,
+     "ci_lo": 76.1646,
+     "ci_hi": 100.8379
+    }
+   },
+   "exact_tiger": {
+    "lesson1": {
+     "wins": 6,
+     "draws": 309,
+     "losses": 185,
+     "score": 0.321,
+     "captured_per_game": 3.16,
+     "first_blunders": {
+      "lost": 185,
+      "with_class_losing_move": 167,
+      "kind": {
+       "fork": 108,
+       "deeper": 56,
+       "hang": 3
+      },
+      "stage": {
+       "place 0-9": 83,
+       "movement": 27,
+       "place 14-19": 50,
+       "place 10-13": 7
+      }
+     }
+    },
+    "published": {
+     "wins": 5,
+     "draws": 425,
+     "losses": 70,
+     "score": 0.435,
+     "captured_per_game": 2.072,
+     "first_blunders": {
+      "lost": 70,
+      "with_class_losing_move": 57,
+      "kind": {
+       "fork": 28,
+       "deeper": 28,
+       "hang": 1
+      },
+      "stage": {
+       "place 0-9": 21,
+       "movement": 21,
+       "place 10-13": 2,
+       "place 14-19": 13
+      }
+     }
+    },
+    "paired": {
+     "pass": true,
+     "before": 0.321,
+     "after": 0.435,
+     "difference": 0.114,
+     "ci_lo": 0.09,
+     "ci_hi": 0.138,
+     "games": 500
+    }
+   },
+   "strongest_goat": {
+    "published": {
+     "ab5": {
+      "wins": 43,
+      "draws": 130,
+      "losses": 27,
+      "captured_per_game": 2.895,
+      "hangs": 7,
+      "placement_with_safe": 2972,
+      "hang_kinds": {
+       "costly": 3,
+       "sacrifice": 0,
+       "avoidable": 4
+      }
+     },
+     "ab6": {
+      "wins": 31,
+      "draws": 137,
+      "losses": 32,
+      "captured_per_game": 2.85,
+      "hangs": 6,
+      "placement_with_safe": 3083,
+      "hang_kinds": {
+       "costly": 0,
+       "sacrifice": 0,
+       "avoidable": 6
+      }
+     },
+     "exact": {
+      "wins": 3,
+      "draws": 124,
+      "losses": 73,
+      "captured_per_game": 3.175,
+      "hangs": 5,
+      "placement_with_safe": 2856,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 1,
+       "avoidable": 3
+      }
+     },
+     "az-net": {
+      "wins": 36,
+      "draws": 138,
+      "losses": 26,
+      "captured_per_game": 2.805,
+      "hangs": 4,
+      "placement_with_safe": 3052,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 1,
+       "avoidable": 2
+      }
+     }
+    },
+    "lesson2": {
+     "ab5": {
+      "wins": 48,
+      "draws": 135,
+      "losses": 17,
+      "captured_per_game": 2.545,
+      "hangs": 18,
+      "placement_with_safe": 3168,
+      "hang_kinds": {
+       "costly": 2,
+       "sacrifice": 4,
+       "avoidable": 12
+      }
+     },
+     "ab6": {
+      "wins": 53,
+      "draws": 131,
+      "losses": 16,
+      "captured_per_game": 2.205,
+      "hangs": 31,
+      "placement_with_safe": 3234,
+      "hang_kinds": {
+       "costly": 0,
+       "sacrifice": 6,
+       "avoidable": 25
+      }
+     },
+     "exact": {
+      "wins": 2,
+      "draws": 179,
+      "losses": 19,
+      "captured_per_game": 1.955,
+      "hangs": 24,
+      "placement_with_safe": 3235,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 8,
+       "avoidable": 15
+      }
+     },
+     "az-net": {
+      "wins": 55,
+      "draws": 133,
+      "losses": 12,
+      "captured_per_game": 2.255,
+      "hangs": 26,
+      "placement_with_safe": 3262,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 7,
+       "avoidable": 18
+      }
+     }
+    }
+   },
+   "hangs": {
+    "capture": {
+     "before": 0.0009,
+     "after": 0.0009
+    },
+    "strongest": {
+     "before": 0.0018,
+     "after": 0.0077
+    },
+    "strongest_kinds": {
+     "published": {
+      "costly": 5,
+      "sacrifice": 2,
+      "avoidable": 15
+     },
+     "lesson2": {
+      "costly": 4,
+      "sacrifice": 25,
+      "avoidable": 70
+     }
+    },
+    "audit": {
+     "capture": {
+      "published": {
+       "hangs": 7,
+       "with_safe": 7696
+      },
+      "lesson2": {
+       "hangs": 7,
+       "with_safe": 7761
+      }
+     },
+     "random": {
+      "published": {
+       "hangs": 7,
+       "with_safe": 7692
+      },
+      "lesson2": {
+       "hangs": 7,
+       "with_safe": 7759
+      }
+     },
+     "ab1": {
+      "published": {
+       "hangs": 0,
+       "with_safe": 7920
+      },
+      "lesson2": {
+       "hangs": 0,
+       "with_safe": 7848
+      }
+     },
+     "ab2": {
+      "published": {
+       "hangs": 0,
+       "with_safe": 6848
+      },
+      "lesson2": {
+       "hangs": 0,
+       "with_safe": 7632
+      }
+     },
+     "ab3": {
+      "published": {
+       "hangs": 0,
+       "with_safe": 7503
+      },
+      "lesson2": {
+       "hangs": 11,
+       "with_safe": 7793
+      }
+     }
+    }
+   },
+   "class_drop_goat": {
+    "original": {
+     "drop": 11.3,
+     "half": 1.0,
+     "stages": {
+      "place 0-9": 7.7,
+      "place 10-15": 9.5,
+      "place 16-19": 16.7,
+      "movement": 11.4
+     }
+    },
+    "lesson1": {
+     "drop": 9.7,
+     "half": 0.9
+    },
+    "published": {
+     "drop": 7.5,
+     "half": 0.8
+    }
+   },
+   "cpu_seconds": 19153.6511
+  },
+  "muzero": {
+   "seed": 101,
+   "lesson1": {
+    "results": "results/exact-guided/goat-safety.json",
+    "goat_sha256": "b575d068ab9f4d6b63d3b6245f4b2b9c7f742171713acf44da4c6afebc25c7db",
+    "run_dir": "runs/exact-guided-lesson1/muzero/seed101"
+   },
+   "runs": [
+    {
+     "name": "lesson 2",
+     "run_dir": "runs/exact-guided-lesson2/muzero/seed101",
+     "manifest": {
+      "path": "runs/exact-guided-lesson2/muzero/seed101/manifest.json",
+      "sha256": "a8b62d7478e8435e0b7c37d5c464f46fcfee27fb7848e863dee68400282fdef0"
+     },
+     "kind": "lesson2-finetune",
+     "command": "python -m training.goat_safety_finetune --lesson forks --algorithm muzero --seed 101 --rng-seed 0 --rounds 3 --games-per-round 4000 --epochs 30 --lr 0.001 --hang-weight 4.0 --miss-weight 4.0 --fork-weight 4.0 --opening-plies 0 2 4 --opponents exact-greedy-e0 exact-greedy exact-trap-e0 exact-trap published-ppo published-a2c published-alphazero published-muzero capture random --opponent-weights 0.125 0.125 0.125 0.125 0.0625 0.0625 0.0625 0.0625 0.125 0.125",
+     "git_commit": "963be07d10732fab4a6ac831da3ff61388bcb7af",
+     "settings": {
+      "algorithm": "muzero",
+      "seed": 101,
+      "runs": "runs/exact-guided-published",
+      "out": "runs/exact-guided-lesson2",
+      "rounds": 3,
+      "games_per_round": 4000,
+      "epochs": 30,
+      "lr": 0.001,
+      "batch_size": 256,
+      "hang_weight": 4.0,
+      "tiger_weight": 1.0,
+      "symmetric": true,
+      "margin": 0.02,
+      "epsilon": 0.1,
+      "heldout": 0.1,
+      "max_plies": 600,
+      "rng_seed": 0,
+      "workers": 12,
+      "exact_epsilon": 0.1,
+      "opponents": [
+       "exact-greedy-e0",
+       "exact-greedy",
+       "exact-trap-e0",
+       "exact-trap",
+       "published-ppo",
+       "published-a2c",
+       "published-alphazero",
+       "published-muzero",
+       "capture",
+       "random"
+      ],
+      "published": {
+       "ppo": 104,
+       "a2c": 104,
+       "alphazero": 102,
+       "muzero": 101
+      },
+      "chunk_games": 8,
+      "chunk_states": 128,
+      "lesson": "forks",
+      "opponent_weights": [
+       0.125,
+       0.125,
+       0.125,
+       0.125,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.125,
+       0.125
+      ],
+      "opening_plies": [
+       0,
+       2,
+       4
+      ],
+      "miss_weight": 4.0,
+      "fork_weight": 4.0,
+      "threads": 6
+     },
+     "rounds": 3,
+     "source": {
+      "path": "runs/exact-guided-published/muzero/seed101/checkpoints/goat_step300109.pt",
+      "sha256": "b575d068ab9f4d6b63d3b6245f4b2b9c7f742171713acf44da4c6afebc25c7db"
+     },
+     "output": {
+      "path": "runs/exact-guided-lesson2/muzero/seed101/checkpoints/goat_step300109.pt",
+      "sha256": "4ee84d4ef323012036d7703856ac39dfdbfd054c34b0b5cf957cbcd282da5253"
+     },
+     "tiger": {
+      "source": "runs/exact-guided-published/muzero/seed101/checkpoints/tiger_step300109.pt",
+      "source_sha256": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9",
+      "sha256": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9",
+      "unchanged": true
+     },
+     "heldout_metrics": {
+      "states": 21996,
+      "kl_goat": 0.1702,
+      "original_outside_c_rate": 0.0363,
+      "original_outside_c_rate_with_class_choice": 0.0911,
+      "original_fork_rate": 0.1801,
+      "original_fork_rate_with_fork_free_move": 0.0724,
+      "original_outside_t_rate": 0.1461,
+      "original_unsafe_rate": 0.0016,
+      "outside_c_rate": 0.0278,
+      "outside_c_rate_with_class_choice": 0.0698,
+      "fork_rate": 0.1543,
+      "fork_rate_with_fork_free_move": 0.0437,
+      "outside_t_rate": 0.114,
+      "unsafe_rate": 0.0083,
+      "states_with_class_choice": 8771,
+      "states_with_fork_free_move": 19420
+     },
+     "cpu_seconds": 27108.264,
+     "wall_seconds": 3959.0316
+    },
+    {
+     "name": "lesson 2 fix round",
+     "run_dir": "runs/exact-guided-lesson2-fix/muzero/seed101",
+     "manifest": {
+      "path": "runs/exact-guided-lesson2-fix/muzero/seed101/manifest.json",
+      "sha256": "8d55aa77b2deb0065c9fea7a25a3a45b6b47f1197edfa83b17957d03cc7151df"
+     },
+     "kind": "lesson2-finetune",
+     "command": "python -m training.goat_safety_finetune --lesson forks --algorithm muzero --seed 101 --rng-seed 1 --rounds 2 --games-per-round 4000 --epochs 30 --lr 0.0003 --hang-weight 16.0 --runs runs/exact-guided-lesson2 --out runs/exact-guided-lesson2-fix --miss-weight 4.0 --fork-weight 4.0 --weights-from current --opponent-runs runs/exact-guided-published --opening-plies 0 2 4 --opponents exact-greedy-e0 exact-greedy exact-trap-e0 exact-trap published-ppo published-a2c published-alphazero published-muzero capture random --opponent-weights 0.125 0.125 0.125 0.125 0.0625 0.0625 0.0625 0.0625 0.125 0.125",
+     "git_commit": "963be07d10732fab4a6ac831da3ff61388bcb7af",
+     "settings": {
+      "algorithm": "muzero",
+      "seed": 101,
+      "runs": "runs/exact-guided-lesson2",
+      "out": "runs/exact-guided-lesson2-fix",
+      "rounds": 2,
+      "games_per_round": 4000,
+      "epochs": 30,
+      "lr": 0.0003,
+      "batch_size": 256,
+      "hang_weight": 16.0,
+      "tiger_weight": 1.0,
+      "symmetric": true,
+      "margin": 0.02,
+      "epsilon": 0.1,
+      "heldout": 0.1,
+      "max_plies": 600,
+      "rng_seed": 1,
+      "workers": 12,
+      "exact_epsilon": 0.1,
+      "opponents": [
+       "exact-greedy-e0",
+       "exact-greedy",
+       "exact-trap-e0",
+       "exact-trap",
+       "published-ppo",
+       "published-a2c",
+       "published-alphazero",
+       "published-muzero",
+       "capture",
+       "random"
+      ],
+      "published": {
+       "ppo": 104,
+       "a2c": 104,
+       "alphazero": 102,
+       "muzero": 101
+      },
+      "chunk_games": 8,
+      "chunk_states": 128,
+      "lesson": "forks",
+      "opponent_weights": [
+       0.125,
+       0.125,
+       0.125,
+       0.125,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.0625,
+       0.125,
+       0.125
+      ],
+      "opening_plies": [
+       0,
+       2,
+       4
+      ],
+      "miss_weight": 4.0,
+      "fork_weight": 4.0,
+      "threads": 6,
+      "weights_from": "current",
+      "opponent_runs": "runs/exact-guided-published"
+     },
+     "rounds": 2,
+     "source": {
+      "path": "runs/exact-guided-lesson2/muzero/seed101/checkpoints/goat_step300109.pt",
+      "sha256": "4ee84d4ef323012036d7703856ac39dfdbfd054c34b0b5cf957cbcd282da5253"
+     },
+     "output": {
+      "path": "runs/exact-guided-lesson2-fix/muzero/seed101/checkpoints/goat_step300109.pt",
+      "sha256": "dce60ba91bf42d6b204c5435be1d982a486e6f33bd65e27b6353b1086213c047"
+     },
+     "tiger": {
+      "source": "runs/exact-guided-lesson2/muzero/seed101/checkpoints/tiger_step300109.pt",
+      "source_sha256": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9",
+      "sha256": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9",
+      "unchanged": true
+     },
+     "heldout_metrics": {
+      "states": 15208,
+      "kl_goat": 0.0473,
+      "original_outside_c_rate": 0.0274,
+      "original_outside_c_rate_with_class_choice": 0.0688,
+      "original_fork_rate": 0.1434,
+      "original_fork_rate_with_fork_free_move": 0.0429,
+      "original_outside_t_rate": 0.1183,
+      "original_unsafe_rate": 0.0072,
+      "outside_c_rate": 0.0246,
+      "outside_c_rate_with_class_choice": 0.0617,
+      "fork_rate": 0.1416,
+      "fork_rate_with_fork_free_move": 0.0411,
+      "outside_t_rate": 0.1094,
+      "unsafe_rate": 0.0046,
+      "states_with_class_choice": 6059,
+      "states_with_fork_free_move": 13580
+     },
+     "cpu_seconds": 11825.1036,
+     "wall_seconds": 1692.2538
+    }
+   ],
+   "evaluations": [
+    {
+     "candidate": "lesson 2",
+     "verdict": {
+      "path": "runs/exact-guided-lesson2/_eval/muzero/verdict.json",
+      "sha256": "eae9db8b40be6511e973d460b322d039596ca3803ed1ec9637cae5b989c81f51"
+     },
+     "namespaces": {
+      "heldout": "lesson2-heldout",
+      "strong": "lesson2-strong",
+      "exact": "lesson2-exact"
+     },
+     "rule": {
+      "a": {
+       "pass": true,
+       "difference": 119.6878,
+       "ci_lo": 106.7063,
+       "ci_hi": 132.7009
+      },
+      "b": {
+       "pass": true,
+       "applies": false,
+       "reason": "the tiger files are unchanged"
+      },
+      "c": {
+       "pass": false,
+       "hangs": {
+        "capture": {
+         "before": 0.0016,
+         "after": 0.0013
+        },
+        "strongest (pooled)": {
+         "before": 0.0008,
+         "after": 0.0081
+        }
+       }
+      },
+      "d": {
+       "pass": true,
+       "rise_points": -2.8
+      },
+      "e": {
+       "pass": true,
+       "before": 0.299,
+       "after": 0.417,
+       "difference": 0.118,
+       "ci_lo": 0.093,
+       "ci_hi": 0.143,
+       "games": 500
+      }
+     },
+     "passed": false,
+     "failed": [
+      "c"
+     ]
+    },
+    {
+     "candidate": "lesson 2 fix round",
+     "verdict": {
+      "path": "runs/exact-guided-lesson2-fix/_eval/muzero/verdict.json",
+      "sha256": "a6348fa16a202db5391c0691e03d792ffdc8309c7069b70cb1125cab3dc3485a"
+     },
+     "namespaces": {
+      "heldout": "lesson2fix-heldout",
+      "strong": "lesson2fix-strong",
+      "exact": "lesson2fix-exact"
+     },
+     "rule": {
+      "a": {
+       "pass": true,
+       "difference": 129.2581,
+       "ci_lo": 115.6022,
+       "ci_hi": 142.8182
+      },
+      "b": {
+       "pass": true,
+       "applies": false,
+       "reason": "the tiger files are unchanged"
+      },
+      "c": {
+       "pass": true,
+       "hangs": {
+        "capture": {
+         "before": 0.0016,
+         "after": 0.0003
+        },
+        "strongest (pooled)": {
+         "before": 0.0007,
+         "after": 0.0043
+        }
+       }
+      },
+      "d": {
+       "pass": true,
+       "rise_points": -2.9
+      },
+      "e": {
+       "pass": true,
+       "before": 0.296,
+       "after": 0.43,
+       "difference": 0.134,
+       "ci_lo": 0.11,
+       "ci_hi": 0.157,
+       "games": 500
+      }
+     },
+     "passed": true,
+     "failed": []
+    }
+   ],
+   "decision": {
+    "published": "lesson 2 fix round",
+    "by": "the rule"
+   },
+   "published": {
+    "run_dir": "runs/exact-guided-published/muzero/seed101",
+    "step": 300109,
+    "goat": {
+     "file": "goat_step300109.pt",
+     "network": "lesson 2 fix round",
+     "sha256": "dce60ba91bf42d6b204c5435be1d982a486e6f33bd65e27b6353b1086213c047"
+    },
+    "tiger": {
+     "file": "tiger_step300109.pt",
+     "network": "original",
+     "sha256": "ca648a1062d51f5b26405d4331f4278122795ce83cd1736967362954410479b9"
+    }
+   },
+   "campaign_goat": {
+    "original": {
+     "elo": 784.5778,
+     "ci_lo": 760.1612,
+     "ci_hi": 807.3947,
+     "saturated": false
+    },
+    "lesson1": {
+     "elo": 835.658,
+     "ci_lo": 811.5324,
+     "ci_hi": 857.7817,
+     "saturated": false
+    },
+    "finetuned": {
+     "elo": 991.399,
+     "ci_lo": 966.7385,
+     "ci_hi": 1014.7099,
+     "saturated": false
+    }
+   },
+   "heldout_goat": {
+    "published": {
+     "elo": 845.0737,
+     "ci_lo": 829.6739,
+     "ci_hi": 861.9201,
+     "saturated": false
+    },
+    "lesson2": {
+     "elo": 974.3318,
+     "ci_lo": 957.4248,
+     "ci_hi": 990.9097,
+     "saturated": false
+    },
+    "paired": {
+     "difference": 129.2581,
+     "ci_lo": 115.6022,
+     "ci_hi": 142.8182
+    }
+   },
+   "exact_tiger": {
+    "lesson1": {
+     "wins": 6,
+     "draws": 284,
+     "losses": 210,
+     "score": 0.296,
+     "captured_per_game": 3.27,
+     "first_blunders": {
+      "lost": 210,
+      "with_class_losing_move": 191,
+      "kind": {
+       "fork": 146,
+       "deeper": 44,
+       "hang": 1
+      },
+      "stage": {
+       "place 0-9": 79,
+       "place 10-13": 16,
+       "movement": 36,
+       "place 14-19": 60
+      }
+     }
+    },
+    "published": {
+     "wins": 8,
+     "draws": 414,
+     "losses": 78,
+     "score": 0.43,
+     "captured_per_game": 2.126,
+     "first_blunders": {
+      "lost": 78,
+      "with_class_losing_move": 59,
+      "kind": {
+       "fork": 40,
+       "deeper": 18,
+       "hang": 1
+      },
+      "stage": {
+       "place 0-9": 35,
+       "movement": 19,
+       "place 14-19": 3,
+       "place 10-13": 2
+      }
+     }
+    },
+    "paired": {
+     "pass": true,
+     "before": 0.296,
+     "after": 0.43,
+     "difference": 0.134,
+     "ci_lo": 0.11,
+     "ci_hi": 0.157,
+     "games": 500
+    }
+   },
+   "strongest_goat": {
+    "published": {
+     "ab5": {
+      "wins": 27,
+      "draws": 106,
+      "losses": 67,
+      "captured_per_game": 3.35,
+      "hangs": 2,
+      "placement_with_safe": 2629,
+      "hang_kinds": {
+       "costly": 0,
+       "sacrifice": 2,
+       "avoidable": 0
+      }
+     },
+     "ab6": {
+      "wins": 35,
+      "draws": 109,
+      "losses": 56,
+      "captured_per_game": 3.035,
+      "hangs": 2,
+      "placement_with_safe": 2822,
+      "hang_kinds": {
+       "costly": 0,
+       "sacrifice": 0,
+       "avoidable": 2
+      }
+     },
+     "exact": {
+      "wins": 0,
+      "draws": 108,
+      "losses": 92,
+      "captured_per_game": 3.365,
+      "hangs": 2,
+      "placement_with_safe": 2656,
+      "hang_kinds": {
+       "costly": 0,
+       "sacrifice": 0,
+       "avoidable": 2
+      }
+     },
+     "az-net": {
+      "wins": 32,
+      "draws": 117,
+      "losses": 51,
+      "captured_per_game": 2.92,
+      "hangs": 2,
+      "placement_with_safe": 2893,
+      "hang_kinds": {
+       "costly": 0,
+       "sacrifice": 0,
+       "avoidable": 2
+      }
+     }
+    },
+    "lesson2": {
+     "ab5": {
+      "wins": 48,
+      "draws": 138,
+      "losses": 14,
+      "captured_per_game": 2.32,
+      "hangs": 15,
+      "placement_with_safe": 3157,
+      "hang_kinds": {
+       "costly": 0,
+       "sacrifice": 3,
+       "avoidable": 12
+      }
+     },
+     "ab6": {
+      "wins": 43,
+      "draws": 137,
+      "losses": 20,
+      "captured_per_game": 2.39,
+      "hangs": 20,
+      "placement_with_safe": 3254,
+      "hang_kinds": {
+       "costly": 0,
+       "sacrifice": 4,
+       "avoidable": 16
+      }
+     },
+     "exact": {
+      "wins": 4,
+      "draws": 161,
+      "losses": 35,
+      "captured_per_game": 2.16,
+      "hangs": 12,
+      "placement_with_safe": 3188,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 4,
+       "avoidable": 7
+      }
+     },
+     "az-net": {
+      "wins": 44,
+      "draws": 138,
+      "losses": 18,
+      "captured_per_game": 2.175,
+      "hangs": 8,
+      "placement_with_safe": 3196,
+      "hang_kinds": {
+       "costly": 1,
+       "sacrifice": 3,
+       "avoidable": 4
+      }
+     }
+    }
+   },
+   "hangs": {
+    "capture": {
+     "before": 0.0016,
+     "after": 0.0003
+    },
+    "strongest": {
+     "before": 0.0007,
+     "after": 0.0043
+    },
+    "strongest_kinds": {
+     "published": {
+      "costly": 0,
+      "sacrifice": 2,
+      "avoidable": 6
+     },
+     "lesson2": {
+      "costly": 2,
+      "sacrifice": 14,
+      "avoidable": 39
+     }
+    },
+    "audit": {
+     "capture": {
+      "published": {
+       "hangs": 12,
+       "with_safe": 7688
+      },
+      "lesson2": {
+       "hangs": 2,
+       "with_safe": 7732
+      }
+     },
+     "random": {
+      "published": {
+       "hangs": 10,
+       "with_safe": 7713
+      },
+      "lesson2": {
+       "hangs": 2,
+       "with_safe": 7727
+      }
+     },
+     "ab1": {
+      "published": {
+       "hangs": 0,
+       "with_safe": 7783
+      },
+      "lesson2": {
+       "hangs": 0,
+       "with_safe": 7856
+      }
+     },
+     "ab2": {
+      "published": {
+       "hangs": 0,
+       "with_safe": 7566
+      },
+      "lesson2": {
+       "hangs": 0,
+       "with_safe": 7624
+      }
+     },
+     "ab3": {
+      "published": {
+       "hangs": 0,
+       "with_safe": 7225
+      },
+      "lesson2": {
+       "hangs": 53,
+       "with_safe": 7755
+      }
+     }
+    }
+   },
+   "class_drop_goat": {
+    "original": {
+     "drop": 13.2,
+     "half": 1.0,
+     "stages": {
+      "place 0-9": 8.0,
+      "place 10-15": 11.2,
+      "place 16-19": 19.7,
+      "movement": 13.9
+     }
+    },
+    "lesson1": {
+     "drop": 10.8,
+     "half": 1.0
+    },
+    "published": {
+     "drop": 7.9,
+     "half": 0.8
+    }
+   },
+   "cpu_seconds": 38933.3676
+  }
+ }
+}

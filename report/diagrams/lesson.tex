@@ -1,0 +1,34 @@
+% An extra lesson: the trained network plays, the solver marks the allowed moves in the positions it reached, the
+% network trains on them for a few rounds, and a check fixed in advance compares the new network with the starting one.
+% Grid: spine at y 0. Network circle centre 0.775; games card 1.95-3.35; solver 4.75-6.15; training 8.3-9.9; check
+% 11.9-13.3; outcome cards (2.0 wide) 13.8-15.8 at y 0.5 / -0.5. Arrow gaps are at least the label width + 0.2 cm
+% (measured). One panel around everything (styles.tex: 0.25 cm inset).
+% The starting network reaches the check over an arc at y 1.15; the loop back runs at y -0.9.
+\documentclass[11pt,tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,scale=0.85,semibold]{inter}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shadows}
+\begin{document}
+\begin{tikzpicture}
+\input{styles}
+\tikzset{lstep/.style={card, minimum width=1.4cm}}
+\node[net] (n) at (0.775,0) {Network};
+\node[lstep, game] (g) at (2.65,0) {Games};
+\node[solvercard, minimum width=1.4cm] (s) at (5.45,0) {Solver};
+\node[lstep, netcard, minimum width=1.6cm] (t) at (9.1,0) {Training};
+\node[lstep, prog] (c) at (12.6,0) {Check};
+\node[netcard, minimum width=2.0cm] (k) at (14.8,0.5) {Publish new};
+\node[netcard, minimum width=2.0cm] (d) at (14.8,-0.5) {Keep old};
+\draw[arr] (n) -- (g);
+\draw[arr] (g) -- node[lab, above=2.5pt] {positions} (s);
+\draw[sarr] (s) -- node[slab, above=2.5pt] {allowed moves} (t);
+\draw[arr] (t) -- node[lab, above=2.5pt] {new network} (c);
+\draw[arr] (c.east) -- (k.west);
+\draw[arr] (c.east) -- (d.west);
+\draw[arr] (t.south) -- ++(0,-0.6) -| (g.south);
+\node[lab, anchor=north] (ul) at ($(t.south)!0.5!(t.south-|g.south)+(0,-0.67)$) {updated network};
+\draw[arr] (n.north) -- ++(0,0.4) -| (c.north);
+\node[lab, anchor=south] (sl) at ($(n.north)!0.5!(n.north-|c.north)+(0,0.47)$) {starting network};
+\begin{scope}[on background layer]\node[panelfit, fit=(n)(k)(d)(ul)(sl)] {};\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,2871 @@
+{
+ "config": {
+  "actionCount": 650,
+  "cPuct": 1.5,
+  "clip": 0.2,
+  "epochs": 4,
+  "hidden": {
+   "modelFree": 128,
+   "search": 256
+  },
+  "horizon": 512,
+  "observationSize": 54,
+  "randomFraction": 0.2,
+  "sims": 40,
+  "tempPlies": 30,
+  "unroll": 5
+ },
+ "cost": {
+  "machine": {
+   "cpu": "Intel(R) Xeon(R) w7-2595X",
+   "onnxruntime": "1.28.0",
+   "positions": 300,
+   "threads": 1
+  },
+  "oneTime": {
+   "answerBook": {
+    "cpuSeconds": 643.4,
+    "threads": 32,
+    "wallSeconds": 210.4
+   },
+   "valueFit": {
+    "cpuRecorded": false,
+    "threads": 8,
+    "wallSeconds": 2903.3
+   }
+  },
+  "play": [
+   {
+    "algorithm": "PPO",
+    "id": "ppo",
+    "multiplyAdds": 106496,
+    "parameters": 107402,
+    "roles": {
+     "goat": {
+      "multiplyAdds": 106496,
+      "parameters": 107402,
+      "publishedMs": 0.007834
+     },
+     "tiger": {
+      "multiplyAdds": 106496,
+      "parameters": 107402,
+      "publishedMs": 0.007912
+     }
+    },
+    "searchFactor": null,
+    "searchMultiplyAdds": null,
+    "tries": null
+   },
+   {
+    "algorithm": "A2C",
+    "id": "a2c",
+    "multiplyAdds": 106496,
+    "parameters": 107402,
+    "roles": {
+     "goat": {
+      "multiplyAdds": 106496,
+      "parameters": 107402,
+      "publishedMs": 0.007871
+     },
+     "tiger": {
+      "multiplyAdds": 106496,
+      "parameters": 107402,
+      "publishedMs": 0.007882
+     }
+    },
+    "searchFactor": null,
+    "searchMultiplyAdds": null,
+    "tries": null
+   },
+   {
+    "algorithm": "AlphaZero",
+    "id": "alphazero",
+    "multiplyAdds": 311296,
+    "parameters": 312714,
+    "roles": {
+     "goat": {
+      "multiplyAdds": 311296,
+      "parameters": 312714,
+      "publishedMs": 0.017835
+     },
+     "tiger": {
+      "multiplyAdds": 311296,
+      "parameters": 312714,
+      "publishedMs": 0.01945
+     }
+    },
+    "searchFactor": 48.453947,
+    "searchMultiplyAdds": 15083520,
+    "tries": 40
+   },
+   {
+    "algorithm": "MuZero",
+    "id": "muzero",
+    "multiplyAdds": 245760,
+    "parameters": 246922,
+    "roles": {
+     "goat": {
+      "multiplyAdds": 245760,
+      "parameters": 246922,
+      "publishedMs": 0.015345
+     },
+     "tiger": {
+      "multiplyAdds": 245760,
+      "parameters": 246922,
+      "publishedMs": 0.015339
+     }
+    },
+    "searchFactor": 87.517708,
+    "searchMultiplyAdds": 21508352,
+    "tries": 40
+   }
+  ],
+  "summary": {
+   "perHour": {
+    "competitive": {
+     "goat": [
+      {
+       "algorithm": "PPO",
+       "eloPerHour": 378.767401,
+       "id": "ppo"
+      },
+      {
+       "algorithm": "AlphaZero",
+       "eloPerHour": 211.089188,
+       "id": "alphazero"
+      },
+      {
+       "algorithm": "A2C",
+       "eloPerHour": 139.943168,
+       "id": "a2c"
+      },
+      {
+       "algorithm": "MuZero",
+       "eloPerHour": 11.788795,
+       "id": "muzero"
+      }
+     ],
+     "tiger": [
+      {
+       "algorithm": "A2C",
+       "eloPerHour": 754.648012,
+       "id": "a2c"
+      },
+      {
+       "algorithm": "PPO",
+       "eloPerHour": 654.385591,
+       "id": "ppo"
+      },
+      {
+       "algorithm": "AlphaZero",
+       "eloPerHour": 219.357569,
+       "id": "alphazero"
+      },
+      {
+       "algorithm": "MuZero",
+       "eloPerHour": 41.437126,
+       "id": "muzero"
+      }
+     ]
+    },
+    "exact-guided": {
+     "goat": [
+      {
+       "algorithm": "A2C",
+       "eloPerHour": 766.787783,
+       "id": "a2c"
+      },
+      {
+       "algorithm": "PPO",
+       "eloPerHour": 667.379654,
+       "id": "ppo"
+      },
+      {
+       "algorithm": "AlphaZero",
+       "eloPerHour": 254.085517,
+       "id": "alphazero"
+      },
+      {
+       "algorithm": "MuZero",
+       "eloPerHour": 92.866588,
+       "id": "muzero"
+      }
+     ],
+     "tiger": [
+      {
+       "algorithm": "A2C",
+       "eloPerHour": 570.963731,
+       "id": "a2c"
+      },
+      {
+       "algorithm": "PPO",
+       "eloPerHour": 493.159526,
+       "id": "ppo"
+      },
+      {
+       "algorithm": "AlphaZero",
+       "eloPerHour": 212.794039,
+       "id": "alphazero"
+      },
+      {
+       "algorithm": "MuZero",
+       "eloPerHour": 71.407753,
+       "id": "muzero"
+      }
+     ]
+    }
+   },
+   "strongest": {
+    "competitive": {
+     "goat": {
+      "algorithm": "AlphaZero",
+      "cpuHours": 2.80898,
+      "eloOverBestPerHour": 422,
+      "id": "alphazero",
+      "median": 592.945327
+     },
+     "tiger": {
+      "algorithm": "AlphaZero",
+      "cpuHours": 2.632417,
+      "eloOverBestPerHour": 302,
+      "id": "alphazero",
+      "median": 577.440696
+     }
+    },
+    "exact-guided": {
+     "goat": {
+      "algorithm": "AlphaZero",
+      "cpuHours": 3.406721,
+      "eloOverBestPerHour": 52,
+      "id": "alphazero",
+      "median": 865.598447
+     },
+     "tiger": {
+      "algorithm": "A2C",
+      "cpuHours": 1.181637,
+      "eloOverBestPerHour": 0,
+      "id": "a2c",
+      "median": 674.671607
+     }
+    }
+   },
+   "totalCpuHours": {
+    "competitive": 30.450459,
+    "exact-guided": 27.323845
+   }
+  },
+  "training": [
+   {
+    "algorithm": "PPO",
+    "competitive": {
+     "baselineHours": 0.8198,
+     "cpuHours": 0.864952,
+     "ratio": 1.055077
+    },
+    "exact-guided": {
+     "baselineHours": 2.319503,
+     "cpuHours": 2.392809,
+     "ratio": 1.031604
+    },
+    "id": "ppo",
+    "work": {
+     "networkEvaluations": 1,
+     "simulations": null
+    }
+   },
+   {
+    "algorithm": "A2C",
+    "competitive": {
+     "baselineHours": 0.8198,
+     "cpuHours": 0.774648,
+     "ratio": 0.944923
+    },
+    "exact-guided": {
+     "baselineHours": 2.319503,
+     "cpuHours": 2.246198,
+     "ratio": 0.968396
+    },
+    "id": "a2c",
+    "work": {
+     "networkEvaluations": 1,
+     "simulations": null
+    }
+   },
+   {
+    "algorithm": "AlphaZero",
+    "competitive": {
+     "baselineHours": 0.8198,
+     "cpuHours": 5.441398,
+     "ratio": 6.637467
+    },
+    "exact-guided": {
+     "baselineHours": 2.319503,
+     "cpuHours": 6.508898,
+     "ratio": 2.80616
+    },
+    "id": "alphazero",
+    "work": {
+     "networkEvaluations": 40,
+     "simulations": 40
+    }
+   },
+   {
+    "algorithm": "MuZero",
+    "competitive": {
+     "baselineHours": 0.8198,
+     "cpuHours": 23.36946,
+     "ratio": 28.506283
+    },
+    "exact-guided": {
+     "baselineHours": 2.319503,
+     "cpuHours": 16.175941,
+     "ratio": 6.973881
+    },
+    "id": "muzero",
+    "work": {
+     "networkEvaluations": 40,
+     "simulations": 40
+    }
+   }
+  ]
+ },
+ "exactTeaching": {
+  "actions": [
+   2,
+   26
+  ],
+  "algorithms": {
+   "neither": [
+    "MuZero"
+   ],
+   "opponent": [
+    "PPO",
+    "A2C"
+   ],
+   "searchValue": [
+    "AlphaZero",
+    "MuZero"
+   ],
+   "shaped": [
+    "PPO",
+    "A2C"
+   ],
+   "taught": [
+    "PPO",
+    "A2C",
+    "AlphaZero"
+   ],
+   "trap": [
+    "AlphaZero"
+   ]
+  },
+  "mover": "goat",
+  "moves": [
+   {
+    "action": 0,
+    "result": "draw",
+    "score": -0.011,
+    "taught": false
+   },
+   {
+    "action": 3,
+    "result": "draw",
+    "score": 0.053,
+    "taught": true
+   },
+   {
+    "action": 5,
+    "result": "draw",
+    "score": -0.012,
+    "taught": false
+   },
+   {
+    "action": 6,
+    "result": "draw",
+    "score": -0.033,
+    "taught": false
+   },
+   {
+    "action": 7,
+    "result": "draw",
+    "score": -0.047,
+    "taught": false
+   },
+   {
+    "action": 8,
+    "result": "draw",
+    "score": -0.046,
+    "taught": false
+   },
+   {
+    "action": 9,
+    "result": "draw",
+    "score": -0.016,
+    "taught": false
+   },
+   {
+    "action": 10,
+    "result": "draw",
+    "score": -0.014,
+    "taught": false
+   },
+   {
+    "action": 11,
+    "result": "draw",
+    "score": -0.044,
+    "taught": false
+   },
+   {
+    "action": 12,
+    "result": "draw",
+    "score": -0.059,
+    "taught": false
+   },
+   {
+    "action": 13,
+    "result": "draw",
+    "score": -0.041,
+    "taught": false
+   },
+   {
+    "action": 14,
+    "result": "draw",
+    "score": -0.013,
+    "taught": false
+   },
+   {
+    "action": 15,
+    "result": "draw",
+    "score": -0.02,
+    "taught": false
+   },
+   {
+    "action": 16,
+    "result": "draw",
+    "score": -0.047,
+    "taught": false
+   },
+   {
+    "action": 17,
+    "result": "draw",
+    "score": -0.046,
+    "taught": false
+   },
+   {
+    "action": 18,
+    "result": "draw",
+    "score": -0.043,
+    "taught": false
+   },
+   {
+    "action": 19,
+    "result": "draw",
+    "score": -0.014,
+    "taught": false
+   },
+   {
+    "action": 21,
+    "result": "draw",
+    "score": -0.016,
+    "taught": false
+   },
+   {
+    "action": 22,
+    "result": "draw",
+    "score": -0.012,
+    "taught": false
+   },
+   {
+    "action": 23,
+    "result": "draw",
+    "score": -0.016,
+    "taught": false
+   }
+  ],
+  "settings": {
+   "exactFrom": 14,
+   "margin": 0.02,
+   "opponentRandom": 0.1,
+   "opponentShare": 0.25,
+   "trapRandom": 0.1,
+   "trapShare": 0.25
+  }
+ },
+ "exactTraining": {
+  "candidates": {
+   "candidates": [
+    {
+     "algorithm": "PPO",
+     "id": "wide-ppo",
+     "included": false,
+     "label": "512-wide networks"
+    },
+    {
+     "algorithm": "A2C",
+     "id": "wide-a2c",
+     "included": false,
+     "label": "512-wide networks"
+    },
+    {
+     "algorithm": "PPO",
+     "id": "trap-ppo",
+     "included": false,
+     "label": "Trap-setting pool opponent"
+    },
+    {
+     "algorithm": "A2C",
+     "id": "trap-a2c",
+     "included": false,
+     "label": "Trap-setting pool opponent"
+    },
+    {
+     "algorithm": "AlphaZero",
+     "id": "trap-selfplay-alphazero",
+     "included": true,
+     "label": "Trap player in some of its games"
+    },
+    {
+     "algorithm": "AlphaZero",
+     "id": "symmetric-teaching-alphazero",
+     "included": false,
+     "label": "Symmetric teaching"
+    },
+    {
+     "algorithm": "MuZero",
+     "id": "teaching-muzero",
+     "included": false,
+     "label": "Exact teaching"
+    }
+   ],
+   "rule": "A candidate is included if at least one role's 95% paired interval lies above zero and no role's interval lies entirely below zero.",
+   "seeds": [
+    100,
+    101,
+    102,
+    103
+   ]
+  },
+  "opponents": {
+   "algorithms": [
+    {
+     "algorithm": "PPO",
+     "bars": [
+      {
+       "key": "latest",
+       "label": "The other side\u2019s newest network",
+       "share": 0.375
+      },
+      {
+       "key": "snapshot",
+       "label": "Earlier saved copies of that network",
+       "share": 0.225
+      },
+      {
+       "key": "random",
+       "label": "Random play",
+       "share": 0.15
+      },
+      {
+       "key": "exact",
+       "label": "A player that follows the exact score",
+       "share": 0.25
+      }
+     ],
+     "searches": false
+    },
+    {
+     "algorithm": "A2C",
+     "bars": [
+      {
+       "key": "latest",
+       "label": "The other side\u2019s newest network",
+       "share": 0.375
+      },
+      {
+       "key": "snapshot",
+       "label": "Earlier saved copies of that network",
+       "share": 0.225
+      },
+      {
+       "key": "random",
+       "label": "Random play",
+       "share": 0.15
+      },
+      {
+       "key": "exact",
+       "label": "A player that follows the exact score",
+       "share": 0.25
+      }
+     ],
+     "searches": false
+    },
+    {
+     "algorithm": "AlphaZero",
+     "bars": [
+      {
+       "key": "self",
+       "label": "Games against itself",
+       "share": 0.55
+      },
+      {
+       "key": "random",
+       "label": "One side plays at random",
+       "share": 0.2
+      },
+      {
+       "key": "trap",
+       "label": "Against the trap player",
+       "share": 0.25
+      }
+     ],
+     "searches": true
+    },
+    {
+     "algorithm": "MuZero",
+     "bars": [
+      {
+       "key": "self",
+       "label": "Games against itself",
+       "share": 0.8
+      },
+      {
+       "key": "random",
+       "label": "One side plays at random",
+       "share": 0.2
+      }
+     ],
+     "searches": true
+    }
+   ],
+   "anchors": [
+    "ab1",
+    "ab2",
+    "ab3",
+    "ab4",
+    "ab5",
+    "ab6"
+   ],
+   "exactRandom": 0.1,
+   "trapRandom": 0.1
+  },
+  "schedule": {
+   "modelFree": {
+    "algorithms": [
+     {
+      "learningRate": 0.001,
+      "name": "PPO"
+     },
+     {
+      "learningRate": 0.001,
+      "name": "A2C"
+     }
+    ],
+    "horizon": 512,
+    "order": [
+     "goat",
+     "tiger"
+    ],
+    "phaseSteps": 50000,
+    "phases": 40,
+    "stepsPerRole": 2000000
+   },
+   "search": {
+    "algorithms": [
+     {
+      "learningRate": 0.0003,
+      "name": "AlphaZero"
+     },
+     {
+      "learningRate": 0.0003,
+      "name": "MuZero"
+     }
+    ],
+    "checkpointSteps": 15000,
+    "checkpoints": 20,
+    "sims": 40,
+    "stepsPerRole": 300000
+   },
+   "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107
+   ]
+  },
+  "source": {
+   "exactFrom": 14,
+   "layers": [
+    {
+     "agreement": null,
+     "layer": 0,
+     "positions": 1,
+     "source": "backup through layer 1"
+    },
+    {
+     "agreement": 1.0,
+     "layer": 1,
+     "positions": 252,
+     "source": "backup through layer 2"
+    },
+    {
+     "agreement": 1.0,
+     "layer": 2,
+     "positions": 16495,
+     "source": "backup through layer 3"
+    },
+    {
+     "agreement": 0.995191,
+     "layer": 3,
+     "positions": 91504,
+     "source": "backup through layer 4"
+    },
+    {
+     "agreement": 0.982655,
+     "layer": 4,
+     "positions": 172974,
+     "source": "backup through layer 5"
+    },
+    {
+     "agreement": 0.969634,
+     "layer": 5,
+     "positions": 192329,
+     "source": "backup through layer 6"
+    },
+    {
+     "agreement": 0.963057,
+     "layer": 6,
+     "positions": 196530,
+     "source": "backup through layer 7"
+    },
+    {
+     "agreement": 0.96248,
+     "layer": 7,
+     "positions": 196168,
+     "source": "backup through layer 8"
+    },
+    {
+     "agreement": 0.951483,
+     "layer": 8,
+     "positions": 190877,
+     "source": "backup through layer 9"
+    },
+    {
+     "agreement": 0.948404,
+     "layer": 9,
+     "positions": 182976,
+     "source": "backup through layer 10"
+    },
+    {
+     "agreement": 0.949392,
+     "layer": 10,
+     "positions": 174288,
+     "source": "backup through layer 11"
+    },
+    {
+     "agreement": 0.937772,
+     "layer": 11,
+     "positions": 165528,
+     "source": "backup through layer 12"
+    },
+    {
+     "agreement": 0.943134,
+     "layer": 12,
+     "positions": 156872,
+     "source": "backup through layer 13"
+    },
+    {
+     "agreement": 0.919801,
+     "layer": 13,
+     "positions": 148389,
+     "source": "exact search"
+    }
+   ],
+   "totalGoats": 20
+  },
+  "symmetry": {
+   "symmetricTeaching": [
+    "PPO",
+    "A2C"
+   ],
+   "symmetricTraining": [
+    "AlphaZero",
+    "MuZero"
+   ]
+  }
+ },
+ "goatSafety": {
+  "algorithms": [
+   {
+    "algorithm": "PPO",
+    "cpuHours": 2.71943,
+    "elo": {
+     "after": {
+      "high": 983.8538,
+      "low": 937.4216,
+      "rating": 960.2464
+     },
+     "before": {
+      "high": 763.6992,
+      "low": 714.5994,
+      "rating": 738.2926
+     },
+     "lesson1": {
+      "high": 865.4216,
+      "low": 820.4928,
+      "rating": 843.5955
+     },
+     "rule": {
+      "high": 898.4118,
+      "low": 853.6235,
+      "rating": 876.2312
+     }
+    },
+    "exact": {
+     "after": {
+      "forks": 52,
+      "losses": 107,
+      "score": 0.396
+     },
+     "before": {
+      "forks": 186,
+      "losses": 260,
+      "score": 0.246
+     },
+     "games": 500
+    },
+    "hangs": {
+     "capture": {
+      "after": 0.0031,
+      "before": 0.0685
+     },
+     "strongest": {
+      "after": 0.009,
+      "before": 0.1084
+     }
+    },
+    "id": "ppo",
+    "lessonHours": {
+     "first": 0.325365,
+     "second": 2.394066
+    },
+    "quality": {
+     "goatAfter": {
+      "drop": 10.3,
+      "half": 0.9
+     },
+     "goatBefore": {
+      "drop": 17.4,
+      "half": 1.2
+     },
+     "goatLesson1": {
+      "drop": 12.8,
+      "half": 1.0
+     },
+     "tiger": {
+      "drop": 15.1,
+      "half": 1.1
+     },
+     "tigerBefore": {
+      "drop": 19.8,
+      "half": 1.2
+     }
+    },
+    "second": {
+     "byRule": true,
+     "hangs": {
+      "after": 0.0121,
+      "before": 0.0075
+     },
+     "network": "lesson 2"
+    },
+    "seed": 104
+   },
+   {
+    "algorithm": "A2C",
+    "cpuHours": 3.90483,
+    "elo": {
+     "after": {
+      "high": 988.6075,
+      "low": 943.343,
+      "rating": 964.0577
+     },
+     "before": {
+      "high": 839.125,
+      "low": 793.5817,
+      "rating": 816.3578
+     },
+     "lesson1": {
+      "high": 881.4838,
+      "low": 836.3478,
+      "rating": 858.8222
+     },
+     "rule": {
+      "high": 913.4073,
+      "low": 868.1884,
+      "rating": 891.3343
+     }
+    },
+    "exact": {
+     "after": {
+      "forks": 63,
+      "losses": 106,
+      "score": 0.401
+     },
+     "before": {
+      "forks": 174,
+      "losses": 224,
+      "score": 0.285
+     },
+     "games": 500
+    },
+    "hangs": {
+     "capture": {
+      "after": 0.0067,
+      "before": 0.0669
+     },
+     "strongest": {
+      "after": 0.0078,
+      "before": 0.0849
+     }
+    },
+    "id": "a2c",
+    "lessonHours": {
+     "first": 0.327052,
+     "second": 3.577778
+    },
+    "quality": {
+     "goatAfter": {
+      "drop": 9.8,
+      "half": 0.9
+     },
+     "goatBefore": {
+      "drop": 14.4,
+      "half": 1.1
+     },
+     "goatLesson1": {
+      "drop": 11.6,
+      "half": 1.0
+     },
+     "tiger": {
+      "drop": 14.5,
+      "half": 1.1
+     },
+     "tigerBefore": {
+      "drop": 17.4,
+      "half": 1.2
+     }
+    },
+    "second": {
+     "byRule": true,
+     "hangs": {
+      "after": 0.0084,
+      "before": 0.0067
+     },
+     "network": "lesson 2 fix round"
+    },
+    "seed": 104
+   },
+   {
+    "algorithm": "AlphaZero",
+    "cpuHours": 7.775548,
+    "elo": {
+     "after": {
+      "high": 1035.2209,
+      "low": 988.6075,
+      "rating": 1012.1868
+     },
+     "before": {
+      "high": 884.9946,
+      "low": 839.1077,
+      "rating": 861.5988
+     },
+     "lesson1": {
+      "high": 958.3676,
+      "low": 911.9706,
+      "rating": 934.8443
+     },
+     "rule": {
+      "high": 930.0965,
+      "low": 885.6802,
+      "rating": 907.3143
+     }
+    },
+    "exact": {
+     "after": {
+      "forks": 28,
+      "losses": 70,
+      "score": 0.435
+     },
+     "before": {
+      "forks": 108,
+      "losses": 185,
+      "score": 0.321
+     },
+     "games": 500
+    },
+    "hangs": {
+     "capture": {
+      "after": 0.0005,
+      "before": 0.0067
+     },
+     "strongest": {
+      "after": 0.0021,
+      "before": 0.0601
+     }
+    },
+    "id": "alphazero",
+    "lessonHours": {
+     "first": 2.45509,
+     "second": 5.320459
+    },
+    "quality": {
+     "goatAfter": {
+      "drop": 7.5,
+      "half": 0.8
+     },
+     "goatBefore": {
+      "drop": 11.3,
+      "half": 1.0
+     },
+     "goatLesson1": {
+      "drop": 9.7,
+      "half": 0.9
+     },
+     "tiger": {
+      "drop": 12.8,
+      "half": 1.0
+     },
+     "tigerBefore": {
+      "drop": 18.2,
+      "half": 1.2
+     }
+    },
+    "second": {
+     "byRule": false,
+     "hangs": {
+      "after": 0.0077,
+      "before": 0.0018
+     },
+     "network": "lesson 2 fix round"
+    },
+    "seed": 102
+   },
+   {
+    "algorithm": "MuZero",
+    "cpuHours": 16.809123,
+    "elo": {
+     "after": {
+      "high": 1014.7099,
+      "low": 966.7385,
+      "rating": 991.399
+     },
+     "before": {
+      "high": 807.3947,
+      "low": 760.1612,
+      "rating": 784.5778
+     },
+     "lesson1": {
+      "high": 857.7817,
+      "low": 811.5324,
+      "rating": 835.658
+     },
+     "rule": {
+      "high": 852.9483,
+      "low": 805.3077,
+      "rating": 829.7969
+     }
+    },
+    "exact": {
+     "after": {
+      "forks": 40,
+      "losses": 78,
+      "score": 0.43
+     },
+     "before": {
+      "forks": 146,
+      "losses": 210,
+      "score": 0.296
+     },
+     "games": 500
+    },
+    "hangs": {
+     "capture": {
+      "after": 0.0031,
+      "before": 0.048
+     },
+     "strongest": {
+      "after": 0.0011,
+      "before": 0.0615
+     }
+    },
+    "id": "muzero",
+    "lessonHours": {
+     "first": 5.994299,
+     "second": 10.814824
+    },
+    "quality": {
+     "goatAfter": {
+      "drop": 7.9,
+      "half": 0.8
+     },
+     "goatBefore": {
+      "drop": 13.2,
+      "half": 1.0
+     },
+     "goatLesson1": {
+      "drop": 10.8,
+      "half": 1.0
+     },
+     "tiger": {
+      "drop": 14.4,
+      "half": 1.1
+     },
+     "tigerBefore": {
+      "drop": 22.9,
+      "half": 1.3
+     }
+    },
+    "second": {
+     "byRule": true,
+     "hangs": {
+      "after": 0.0043,
+      "before": 0.0007
+     },
+     "network": "lesson 2 fix round"
+    },
+    "seed": 101
+   }
+  ],
+  "strongest": [
+   "ab5",
+   "ab6",
+   "exact",
+   "az-net"
+  ]
+ },
+ "headToHead": {
+  "algorithms": [
+   {
+    "id": "ppo",
+    "name": "PPO"
+   },
+   {
+    "id": "a2c",
+    "name": "A2C"
+   },
+   {
+    "id": "alphazero",
+    "name": "AlphaZero"
+   },
+   {
+    "id": "muzero",
+    "name": "MuZero"
+   }
+  ],
+  "gamesPerCell": 200,
+  "maxPlies": 600,
+  "openingPlies": 4,
+  "rows": [
+   {
+    "cells": [
+     {
+      "draws": 161,
+      "games": 200,
+      "goatScore": 0.4525,
+      "goatWins": 10,
+      "tiger": "PPO",
+      "tigerId": "ppo",
+      "tigerScore": 0.5475,
+      "tigerWins": 29
+     },
+     {
+      "draws": 146,
+      "games": 200,
+      "goatScore": 0.515,
+      "goatWins": 30,
+      "tiger": "A2C",
+      "tigerId": "a2c",
+      "tigerScore": 0.485,
+      "tigerWins": 24
+     },
+     {
+      "draws": 162,
+      "games": 200,
+      "goatScore": 0.455,
+      "goatWins": 10,
+      "tiger": "AlphaZero",
+      "tigerId": "alphazero",
+      "tigerScore": 0.545,
+      "tigerWins": 28
+     },
+     {
+      "draws": 151,
+      "games": 200,
+      "goatScore": 0.4975,
+      "goatWins": 24,
+      "tiger": "MuZero",
+      "tigerId": "muzero",
+      "tigerScore": 0.5025,
+      "tigerWins": 25
+     }
+    ],
+    "goat": "PPO",
+    "goatId": "ppo",
+    "meanScore": 0.48
+   },
+   {
+    "cells": [
+     {
+      "draws": 152,
+      "games": 200,
+      "goatScore": 0.52,
+      "goatWins": 28,
+      "tiger": "PPO",
+      "tigerId": "ppo",
+      "tigerScore": 0.48,
+      "tigerWins": 20
+     },
+     {
+      "draws": 135,
+      "games": 200,
+      "goatScore": 0.4875,
+      "goatWins": 30,
+      "tiger": "A2C",
+      "tigerId": "a2c",
+      "tigerScore": 0.5125,
+      "tigerWins": 35
+     },
+     {
+      "draws": 138,
+      "games": 200,
+      "goatScore": 0.425,
+      "goatWins": 16,
+      "tiger": "AlphaZero",
+      "tigerId": "alphazero",
+      "tigerScore": 0.575,
+      "tigerWins": 46
+     },
+     {
+      "draws": 131,
+      "games": 200,
+      "goatScore": 0.5175,
+      "goatWins": 38,
+      "tiger": "MuZero",
+      "tigerId": "muzero",
+      "tigerScore": 0.4825,
+      "tigerWins": 31
+     }
+    ],
+    "goat": "A2C",
+    "goatId": "a2c",
+    "meanScore": 0.4875
+   },
+   {
+    "cells": [
+     {
+      "draws": 151,
+      "games": 200,
+      "goatScore": 0.5575,
+      "goatWins": 36,
+      "tiger": "PPO",
+      "tigerId": "ppo",
+      "tigerScore": 0.4425,
+      "tigerWins": 13
+     },
+     {
+      "draws": 167,
+      "games": 200,
+      "goatScore": 0.5525,
+      "goatWins": 27,
+      "tiger": "A2C",
+      "tigerId": "a2c",
+      "tigerScore": 0.4475,
+      "tigerWins": 6
+     },
+     {
+      "draws": 163,
+      "games": 200,
+      "goatScore": 0.4825,
+      "goatWins": 15,
+      "tiger": "AlphaZero",
+      "tigerId": "alphazero",
+      "tigerScore": 0.5175,
+      "tigerWins": 22
+     },
+     {
+      "draws": 147,
+      "games": 200,
+      "goatScore": 0.5675,
+      "goatWins": 40,
+      "tiger": "MuZero",
+      "tigerId": "muzero",
+      "tigerScore": 0.4325,
+      "tigerWins": 13
+     }
+    ],
+    "goat": "AlphaZero",
+    "goatId": "alphazero",
+    "meanScore": 0.54
+   },
+   {
+    "cells": [
+     {
+      "draws": 145,
+      "games": 200,
+      "goatScore": 0.5775,
+      "goatWins": 43,
+      "tiger": "PPO",
+      "tigerId": "ppo",
+      "tigerScore": 0.4225,
+      "tigerWins": 12
+     },
+     {
+      "draws": 140,
+      "games": 200,
+      "goatScore": 0.565,
+      "goatWins": 43,
+      "tiger": "A2C",
+      "tigerId": "a2c",
+      "tigerScore": 0.435,
+      "tigerWins": 17
+     },
+     {
+      "draws": 161,
+      "games": 200,
+      "goatScore": 0.4875,
+      "goatWins": 17,
+      "tiger": "AlphaZero",
+      "tigerId": "alphazero",
+      "tigerScore": 0.5125,
+      "tigerWins": 22
+     },
+     {
+      "draws": 138,
+      "games": 200,
+      "goatScore": 0.575,
+      "goatWins": 46,
+      "tiger": "MuZero",
+      "tigerId": "muzero",
+      "tigerScore": 0.425,
+      "tigerWins": 16
+     }
+    ],
+    "goat": "MuZero",
+    "goatId": "muzero",
+    "meanScore": 0.55125
+   }
+  ]
+ },
+ "muzero": {
+  "actions": [
+   2,
+   26
+  ],
+  "plies": [
+   {
+    "action": 3,
+    "mover": "goat"
+   },
+   {
+    "action": 541,
+    "mover": "tiger"
+   },
+   {
+    "action": 10,
+    "mover": "goat"
+   },
+   {
+    "action": 56,
+    "mover": "tiger"
+   },
+   {
+    "action": 11,
+    "mover": "goat"
+   }
+  ]
+ },
+ "policies": [
+  {
+   "algorithmId": "ppo",
+   "checksum": "8e076f2bab2dd2d7f54eca3f98c7b78cc6723332e1e59e7b6f418facf8eab251",
+   "displayName": "PPO",
+   "pick": 3,
+   "probabilities": {
+    "0": 0.000165,
+    "10": 1.2e-05,
+    "11": 0.0,
+    "12": 1e-06,
+    "13": 0.0,
+    "14": 4.2e-05,
+    "15": 0.0,
+    "16": 0.0,
+    "17": 0.0,
+    "18": 0.0,
+    "19": 0.0,
+    "21": 0.0,
+    "22": 2.7e-05,
+    "23": 0.0,
+    "3": 0.999751,
+    "5": 1e-06,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 1e-06
+   }
+  },
+  {
+   "algorithmId": "a2c",
+   "checksum": "c1bb79b67dde75c7d6aff36751b496920c03f472e3bc2406cda0b927990e9d07",
+   "displayName": "A2C",
+   "pick": 3,
+   "probabilities": {
+    "0": 6e-05,
+    "10": 1e-06,
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0,
+    "15": 0.0,
+    "16": 0.0,
+    "17": 0.0,
+    "18": 0.0,
+    "19": 0.0,
+    "21": 0.0,
+    "22": 1e-06,
+    "23": 0.0,
+    "3": 0.999938,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+   }
+  },
+  {
+   "algorithmId": "alphazero",
+   "checksum": "ee40e1b4cd3ac26ed67af688c27f912c90c32637046e65d1884475ad548e1e4e",
+   "displayName": "AlphaZero",
+   "pick": 3,
+   "probabilities": {
+    "0": 1.2e-05,
+    "10": 0.0,
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0,
+    "15": 0.0,
+    "16": 0.0,
+    "17": 0.0,
+    "18": 0.0,
+    "19": 0.0,
+    "21": 0.0,
+    "22": 0.0,
+    "23": 0.0,
+    "3": 0.999987,
+    "5": 0.0,
+    "6": 0.0,
+    "7": 0.0,
+    "8": 0.0,
+    "9": 0.0
+   }
+  },
+  {
+   "algorithmId": "muzero",
+   "checksum": "f1099c994548c79d7455ad8e9506c4516d2c108598068e4aa2084138f76c2042",
+   "displayName": "MuZero",
+   "pick": 3,
+   "probabilities": {
+    "0": 0.002913,
+    "10": 0.000535,
+    "11": 0.0,
+    "12": 1e-06,
+    "13": 0.0,
+    "14": 0.000545,
+    "15": 1e-06,
+    "16": 1e-06,
+    "17": 0.0,
+    "18": 0.0,
+    "19": 0.0,
+    "21": 2e-06,
+    "22": 0.000778,
+    "23": 0.0,
+    "3": 0.995215,
+    "5": 6e-06,
+    "6": 0.0,
+    "7": 1e-06,
+    "8": 0.0,
+    "9": 1e-06
+   }
+  }
+ ],
+ "search": {
+  "actions": [
+   2,
+   26
+  ],
+  "best": 3,
+  "children": [
+   {
+    "action": 3,
+    "prior": 0.05,
+    "q": 0.148808,
+    "visits": 13
+   },
+   {
+    "action": 0,
+    "prior": 0.05,
+    "q": -0.050563,
+    "visits": 2
+   },
+   {
+    "action": 5,
+    "prior": 0.05,
+    "q": 0.00475,
+    "visits": 2
+   },
+   {
+    "action": 7,
+    "prior": 0.05,
+    "q": 0.03475,
+    "visits": 2
+   },
+   {
+    "action": 10,
+    "prior": 0.05,
+    "q": 0.03475,
+    "visits": 2
+   },
+   {
+    "action": 11,
+    "prior": 0.05,
+    "q": 0.03475,
+    "visits": 2
+   },
+   {
+    "action": 12,
+    "prior": 0.05,
+    "q": 0.03475,
+    "visits": 2
+   },
+   {
+    "action": 13,
+    "prior": 0.05,
+    "q": 0.03475,
+    "visits": 2
+   },
+   {
+    "action": 14,
+    "prior": 0.05,
+    "q": 0.03475,
+    "visits": 2
+   },
+   {
+    "action": 6,
+    "prior": 0.05,
+    "q": -0.04525,
+    "visits": 1
+   },
+   {
+    "action": 8,
+    "prior": 0.05,
+    "q": -0.04525,
+    "visits": 1
+   },
+   {
+    "action": 9,
+    "prior": 0.05,
+    "q": -0.04525,
+    "visits": 1
+   },
+   {
+    "action": 15,
+    "prior": 0.05,
+    "q": -0.04525,
+    "visits": 1
+   },
+   {
+    "action": 16,
+    "prior": 0.05,
+    "q": -0.04525,
+    "visits": 1
+   },
+   {
+    "action": 17,
+    "prior": 0.05,
+    "q": -0.03525,
+    "visits": 1
+   },
+   {
+    "action": 18,
+    "prior": 0.05,
+    "q": -0.04525,
+    "visits": 1
+   },
+   {
+    "action": 19,
+    "prior": 0.05,
+    "q": -0.04525,
+    "visits": 1
+   },
+   {
+    "action": 21,
+    "prior": 0.05,
+    "q": -0.04525,
+    "visits": 1
+   },
+   {
+    "action": 22,
+    "prior": 0.05,
+    "q": -0.03525,
+    "visits": 1
+   },
+   {
+    "action": 23,
+    "prior": 0.05,
+    "q": -0.04525,
+    "visits": 1
+   }
+  ],
+  "legal": 20,
+  "marks": {
+   "exits": [
+    {
+     "tiger": 1,
+     "to": [
+      0,
+      3,
+      6
+     ]
+    },
+    {
+     "tiger": 4,
+     "to": [
+      3,
+      8,
+      9
+     ]
+    },
+    {
+     "tiger": 20,
+     "to": [
+      15,
+      16,
+      21
+     ]
+    },
+    {
+     "tiger": 24,
+     "to": [
+      18,
+      19,
+      23
+     ]
+    }
+   ],
+   "jumps": [
+    {
+     "goat": 2,
+     "landing": 3,
+     "tiger": 1
+    }
+   ],
+   "safe": [],
+   "threatened": [
+    2
+   ],
+   "trapped": []
+  },
+  "replies": [
+   {
+    "action": 56,
+    "prior": 0.1,
+    "q": -0.094375,
+    "visits": 2
+   },
+   {
+    "action": 541,
+    "prior": 0.1,
+    "q": -0.097187,
+    "visits": 2
+   },
+   {
+    "action": 50,
+    "prior": 0.1,
+    "q": -0.141875,
+    "visits": 1
+   },
+   {
+    "action": 133,
+    "prior": 0.1,
+    "q": -0.095,
+    "visits": 1
+   },
+   {
+    "action": 134,
+    "prior": 0.1,
+    "q": -0.141875,
+    "visits": 1
+   },
+   {
+    "action": 540,
+    "prior": 0.1,
+    "q": -0.155,
+    "visits": 1
+   },
+   {
+    "action": 546,
+    "prior": 0.1,
+    "q": -0.155,
+    "visits": 1
+   },
+   {
+    "action": 643,
+    "prior": 0.1,
+    "q": -0.085625,
+    "visits": 1
+   },
+   {
+    "action": 644,
+    "prior": 0.1,
+    "q": -0.155,
+    "visits": 1
+   },
+   {
+    "action": 648,
+    "prior": 0.1,
+    "q": -0.155,
+    "visits": 1
+   }
+  ],
+  "rootValue": 0.044899,
+  "sims": 40
+ },
+ "strength": {
+  "anchors": [
+   {
+    "depth": 0,
+    "high": 0.0,
+    "id": "random",
+    "low": 0.0,
+    "rating": 0.0
+   },
+   {
+    "depth": 1,
+    "high": 414.882404,
+    "id": "ab1",
+    "low": 344.22873,
+    "rating": 375.506927
+   },
+   {
+    "depth": 2,
+    "high": 664.526389,
+    "id": "ab2",
+    "low": 590.642402,
+    "rating": 626.677429
+   },
+   {
+    "depth": 3,
+    "high": 683.926473,
+    "id": "ab3",
+    "low": 616.334648,
+    "rating": 648.989647
+   },
+   {
+    "depth": 4,
+    "high": 808.530422,
+    "id": "ab4",
+    "low": 736.791989,
+    "rating": 770.805737
+   },
+   {
+    "depth": 5,
+    "high": 891.688819,
+    "id": "ab5",
+    "low": 805.458256,
+    "rating": 848.762396
+   },
+   {
+    "depth": 6,
+    "high": 939.441055,
+    "id": "ab6",
+    "low": 855.580193,
+    "rating": 893.956473
+   }
+  ],
+  "roleOffset": -102.180138,
+  "roles": {
+   "goat": [
+    {
+     "algorithm": "PPO",
+     "change": 569.711143,
+     "competitive": {
+      "median": 171.245156,
+      "medianCpuHours": 0.452112,
+      "seeds": [
+       {
+        "cpuHours": 0.448721,
+        "rating": 204.596253,
+        "seed": 100
+       },
+       {
+        "cpuHours": 0.424483,
+        "rating": 150.275189,
+        "seed": 101
+       },
+       {
+        "cpuHours": 0.455503,
+        "rating": 172.617973,
+        "seed": 102
+       },
+       {
+        "cpuHours": 0.473197,
+        "rating": 154.060519,
+        "seed": 103
+       },
+       {
+        "cpuHours": 0.427537,
+        "rating": 173.530295,
+        "seed": 104
+       },
+       {
+        "cpuHours": 0.442408,
+        "rating": 169.872339,
+        "seed": 105
+       },
+       {
+        "cpuHours": 0.456399,
+        "rating": 173.530295,
+        "seed": 106
+       },
+       {
+        "cpuHours": 0.560137,
+        "rating": 160.624423,
+        "seed": 107
+       }
+      ]
+     },
+     "exact-guided": {
+      "median": 740.956299,
+      "medianCpuHours": 1.110247,
+      "seeds": [
+       {
+        "cpuHours": 1.09835,
+        "rating": 764.381502,
+        "seed": 100
+       },
+       {
+        "cpuHours": 1.124322,
+        "rating": 742.553532,
+        "seed": 101
+       },
+       {
+        "cpuHours": 1.100145,
+        "rating": 767.876798,
+        "seed": 102
+       },
+       {
+        "cpuHours": 1.110555,
+        "rating": 739.359065,
+        "seed": 103
+       },
+       {
+        "cpuHours": 1.109939,
+        "rating": 738.292608,
+        "seed": 104
+       },
+       {
+        "cpuHours": 1.100918,
+        "rating": 705.494205,
+        "seed": 105
+       },
+       {
+        "cpuHours": 1.6477,
+        "rating": 701.829535,
+        "seed": 106
+       },
+       {
+        "cpuHours": 1.410904,
+        "rating": 748.5683,
+        "seed": 107
+       }
+      ]
+     },
+     "id": "ppo",
+     "published": {
+      "armRating": 738.292608,
+      "extraLesson": true,
+      "high": 984,
+      "level": [],
+      "low": 937,
+      "next": null,
+      "passed": "ab6",
+      "seed": 104,
+      "shown": 960
+     },
+     "separated": true
+    },
+    {
+     "algorithm": "A2C",
+     "change": 756.61676,
+     "competitive": {
+      "median": 57.500708,
+      "medianCpuHours": 0.410886,
+      "seeds": [
+       {
+        "cpuHours": 0.405459,
+        "rating": 52.357484,
+        "seed": 100
+       },
+       {
+        "cpuHours": 0.37743,
+        "rating": 135.846559,
+        "seed": 101
+       },
+       {
+        "cpuHours": 0.453899,
+        "rating": 199.385848,
+        "seed": 102
+       },
+       {
+        "cpuHours": 0.447366,
+        "rating": -19.683897,
+        "seed": 103
+       },
+       {
+        "cpuHours": 0.399624,
+        "rating": 62.643931,
+        "seed": 104
+       },
+       {
+        "cpuHours": 0.373957,
+        "rating": 131.934025,
+        "seed": 105
+       },
+       {
+        "cpuHours": 0.416313,
+        "rating": 24.876455,
+        "seed": 106
+       },
+       {
+        "cpuHours": 0.453792,
+        "rating": -22.485784,
+        "seed": 107
+       }
+      ]
+     },
+     "exact-guided": {
+      "median": 814.117468,
+      "medianCpuHours": 1.061725,
+      "seeds": [
+       {
+        "cpuHours": 1.056067,
+        "rating": 817.046982,
+        "seed": 100
+       },
+       {
+        "cpuHours": 1.043501,
+        "rating": 829.107547,
+        "seed": 101
+       },
+       {
+        "cpuHours": 1.047696,
+        "rating": 823.249309,
+        "seed": 102
+       },
+       {
+        "cpuHours": 1.067383,
+        "rating": 811.877165,
+        "seed": 103
+       },
+       {
+        "cpuHours": 1.080619,
+        "rating": 816.35777,
+        "seed": 104
+       },
+       {
+        "cpuHours": 1.041868,
+        "rating": 804.979965,
+        "seed": 105
+       },
+       {
+        "cpuHours": 1.562513,
+        "rating": 766.828854,
+        "seed": 106
+       },
+       {
+        "cpuHours": 1.359421,
+        "rating": 790.121535,
+        "seed": 107
+       }
+      ]
+     },
+     "id": "a2c",
+     "published": {
+      "armRating": 816.35777,
+      "extraLesson": true,
+      "high": 989,
+      "level": [],
+      "low": 943,
+      "next": null,
+      "passed": "ab6",
+      "seed": 104,
+      "shown": 964
+     },
+     "separated": true
+    },
+    {
+     "algorithm": "AlphaZero",
+     "change": 272.65312,
+     "competitive": {
+      "median": 592.945327,
+      "medianCpuHours": 2.80898,
+      "seeds": [
+       {
+        "cpuHours": 2.832863,
+        "rating": 594.431942,
+        "seed": 100
+       },
+       {
+        "cpuHours": 2.806043,
+        "rating": 541.285237,
+        "seed": 101
+       },
+       {
+        "cpuHours": 2.810629,
+        "rating": 608.261831,
+        "seed": 102
+       },
+       {
+        "cpuHours": 2.779894,
+        "rating": 575.497739,
+        "seed": 103
+       },
+       {
+        "cpuHours": 2.845763,
+        "rating": 611.157333,
+        "seed": 104
+       },
+       {
+        "cpuHours": 2.807691,
+        "rating": 606.185638,
+        "seed": 105
+       },
+       {
+        "cpuHours": 2.810269,
+        "rating": 567.132803,
+        "seed": 106
+       },
+       {
+        "cpuHours": 2.742072,
+        "rating": 591.458712,
+        "seed": 107
+       }
+      ]
+     },
+     "exact-guided": {
+      "median": 865.598447,
+      "medianCpuHours": 3.406721,
+      "seeds": [
+       {
+        "cpuHours": 3.513623,
+        "rating": 860.557224,
+        "seed": 100
+       },
+       {
+        "cpuHours": 3.255197,
+        "rating": 877.28047,
+        "seed": 101
+       },
+       {
+        "cpuHours": 3.339699,
+        "rating": 861.598792,
+        "seed": 102
+       },
+       {
+        "cpuHours": 3.344368,
+        "rating": 884.994633,
+        "seed": 103
+       },
+       {
+        "cpuHours": 3.641557,
+        "rating": 860.210128,
+        "seed": 104
+       },
+       {
+        "cpuHours": 3.485835,
+        "rating": 861.946076,
+        "seed": 105
+       },
+       {
+        "cpuHours": 3.469074,
+        "rating": 870.993618,
+        "seed": 106
+       },
+       {
+        "cpuHours": 3.188717,
+        "rating": 869.250817,
+        "seed": 107
+       }
+      ]
+     },
+     "id": "alphazero",
+     "published": {
+      "armRating": 861.598792,
+      "extraLesson": true,
+      "high": 1035,
+      "level": [],
+      "low": 989,
+      "next": null,
+      "passed": "ab6",
+      "seed": 102,
+      "shown": 1012
+     },
+     "separated": true
+    },
+    {
+     "algorithm": "MuZero",
+     "change": 632.267564,
+     "competitive": {
+      "median": 146.925353,
+      "medianCpuHours": 12.463136,
+      "seeds": [
+       {
+        "cpuHours": 12.461254,
+        "rating": 76.001507,
+        "seed": 100
+       },
+       {
+        "cpuHours": 12.465017,
+        "rating": 127.992977,
+        "seed": 101
+       },
+       {
+        "cpuHours": 12.641243,
+        "rating": 151.223914,
+        "seed": 102
+       },
+       {
+        "cpuHours": 12.316817,
+        "rating": 138.762633,
+        "seed": 103
+       },
+       {
+        "cpuHours": 13.347487,
+        "rating": 156.882931,
+        "seed": 104
+       },
+       {
+        "cpuHours": 11.950392,
+        "rating": 182.575576,
+        "seed": 105
+       },
+       {
+        "cpuHours": 13.02973,
+        "rating": 195.008446,
+        "seed": 106
+       },
+       {
+        "cpuHours": 11.579348,
+        "rating": 142.626791,
+        "seed": 107
+       }
+      ]
+     },
+     "exact-guided": {
+      "median": 779.192916,
+      "medianCpuHours": 8.390455,
+      "seeds": [
+       {
+        "cpuHours": 8.441831,
+        "rating": 784.230981,
+        "seed": 100
+       },
+       {
+        "cpuHours": 8.411067,
+        "rating": 784.5778,
+        "seed": 101
+       },
+       {
+        "cpuHours": 8.544035,
+        "rating": 767.527543,
+        "seed": 102
+       },
+       {
+        "cpuHours": 8.436764,
+        "rating": 774.501712,
+        "seed": 103
+       },
+       {
+        "cpuHours": 8.35139,
+        "rating": 773.80529,
+        "seed": 104
+       },
+       {
+        "cpuHours": 8.369842,
+        "rating": 783.884121,
+        "seed": 105
+       },
+       {
+        "cpuHours": 8.332236,
+        "rating": 770.668712,
+        "seed": 106
+       },
+       {
+        "cpuHours": 8.004258,
+        "rating": 787.350893,
+        "seed": 107
+       }
+      ]
+     },
+     "id": "muzero",
+     "published": {
+      "armRating": 784.5778,
+      "extraLesson": true,
+      "high": 1015,
+      "level": [],
+      "low": 967,
+      "next": null,
+      "passed": "ab6",
+      "seed": 101,
+      "shown": 991
+     },
+     "separated": true
+    }
+   ],
+   "tiger": [
+    {
+     "algorithm": "PPO",
+     "change": 364.57372,
+     "competitive": {
+      "median": 270.349051,
+      "medianCpuHours": 0.413134,
+      "seeds": [
+       {
+        "cpuHours": 0.410359,
+        "rating": 300.476069,
+        "seed": 100
+       },
+       {
+        "cpuHours": 0.406573,
+        "rating": 294.488515,
+        "seed": 101
+       },
+       {
+        "cpuHours": 0.415323,
+        "rating": 310.795098,
+        "seed": 102
+       },
+       {
+        "cpuHours": 0.417005,
+        "rating": 257.052977,
+        "seed": 103
+       },
+       {
+        "cpuHours": 0.410946,
+        "rating": 266.667384,
+        "seed": 104
+       },
+       {
+        "cpuHours": 0.410088,
+        "rating": 267.196315,
+        "seed": 105
+       },
+       {
+        "cpuHours": 0.425925,
+        "rating": 273.501787,
+        "seed": 106
+       },
+       {
+        "cpuHours": 0.468454,
+        "rating": 257.052977,
+        "seed": 107
+       }
+      ]
+     },
+     "exact-guided": {
+      "median": 634.922772,
+      "medianCpuHours": 1.287459,
+      "seeds": [
+       {
+        "cpuHours": 1.278161,
+        "rating": 629.228651,
+        "seed": 100
+       },
+       {
+        "cpuHours": 1.293908,
+        "rating": 647.878415,
+        "seed": 101
+       },
+       {
+        "cpuHours": 1.290527,
+        "rating": 626.81537,
+        "seed": 102
+       },
+       {
+        "cpuHours": 1.284391,
+        "rating": 614.40965,
+        "seed": 103
+       },
+       {
+        "cpuHours": 1.268857,
+        "rating": 640.616892,
+        "seed": 104
+       },
+       {
+        "cpuHours": 1.263391,
+        "rating": 642.690223,
+        "seed": 105
+       },
+       {
+        "cpuHours": 1.885159,
+        "rating": 645.802248,
+        "seed": 106
+       },
+       {
+        "cpuHours": 1.587062,
+        "rating": 623.368714,
+        "seed": 107
+       }
+      ]
+     },
+     "id": "ppo",
+     "published": {
+      "armRating": 640.616892,
+      "extraLesson": true,
+      "high": 762,
+      "level": [],
+      "low": 718,
+      "next": "ab4",
+      "passed": "ab3",
+      "seed": 104,
+      "shown": 739
+     },
+     "separated": true
+    },
+    {
+     "algorithm": "A2C",
+     "change": 400.132827,
+     "competitive": {
+      "median": 274.53878,
+      "medianCpuHours": 0.363797,
+      "seeds": [
+       {
+        "cpuHours": 0.357701,
+        "rating": 342.924518,
+        "seed": 100
+       },
+       {
+        "cpuHours": 0.354196,
+        "rating": 271.93258,
+        "seed": 101
+       },
+       {
+        "cpuHours": 0.374489,
+        "rating": 313.70731,
+        "seed": 102
+       },
+       {
+        "cpuHours": 0.365129,
+        "rating": 253.265139,
+        "seed": 103
+       },
+       {
+        "cpuHours": 0.362465,
+        "rating": 271.408457,
+        "seed": 104
+       },
+       {
+        "cpuHours": 0.357949,
+        "rating": 296.991548,
+        "seed": 105
+       },
+       {
+        "cpuHours": 0.369824,
+        "rating": 267.724707,
+        "seed": 106
+       },
+       {
+        "cpuHours": 0.398782,
+        "rating": 277.14498,
+        "seed": 107
+       }
+      ]
+     },
+     "exact-guided": {
+      "median": 674.671607,
+      "medianCpuHours": 1.181637,
+      "seeds": [
+       {
+        "cpuHours": 1.184517,
+        "rating": 682.744607,
+        "seed": 100
+       },
+       {
+        "cpuHours": 1.165975,
+        "rating": 672.570372,
+        "seed": 101
+       },
+       {
+        "cpuHours": 1.167397,
+        "rating": 676.772842,
+        "seed": 102
+       },
+       {
+        "cpuHours": 1.184429,
+        "rating": 668.377635,
+        "seed": 103
+       },
+       {
+        "cpuHours": 1.178844,
+        "rating": 665.238985,
+        "seed": 104
+       },
+       {
+        "cpuHours": 1.168534,
+        "rating": 682.040869,
+        "seed": 105
+       },
+       {
+        "cpuHours": 1.805043,
+        "rating": 665.238985,
+        "seed": 106
+       },
+       {
+        "cpuHours": 1.472502,
+        "rating": 681.689121,
+        "seed": 107
+       }
+      ]
+     },
+     "id": "a2c",
+     "published": {
+      "armRating": 665.238985,
+      "extraLesson": true,
+      "high": 729,
+      "level": [],
+      "low": 686,
+      "next": "ab4",
+      "passed": "ab3",
+      "seed": 104,
+      "shown": 707
+     },
+     "separated": true
+    },
+    {
+     "algorithm": "AlphaZero",
+     "change": 81.534825,
+     "competitive": {
+      "median": 577.440696,
+      "medianCpuHours": 2.632417,
+      "seeds": [
+       {
+        "cpuHours": 2.679396,
+        "rating": 547.030257,
+        "seed": 100
+       },
+       {
+        "cpuHours": 2.625645,
+        "rating": 564.563928,
+        "seed": 101
+       },
+       {
+        "cpuHours": 2.663344,
+        "rating": 584.376233,
+        "seed": 102
+       },
+       {
+        "cpuHours": 2.626065,
+        "rating": 575.010686,
+        "seed": 103
+       },
+       {
+        "cpuHours": 2.656647,
+        "rating": 584.029885,
+        "seed": 104
+       },
+       {
+        "cpuHours": 2.628402,
+        "rating": 562.468578,
+        "seed": 105
+       },
+       {
+        "cpuHours": 2.636433,
+        "rating": 595.096661,
+        "seed": 106
+       },
+       {
+        "cpuHours": 2.565664,
+        "rating": 579.870705,
+        "seed": 107
+       }
+      ]
+     },
+     "exact-guided": {
+      "median": 658.97552,
+      "medianCpuHours": 3.096776,
+      "seeds": [
+       {
+        "cpuHours": 3.144885,
+        "rating": 659.670528,
+        "seed": 100
+       },
+       {
+        "cpuHours": 2.970108,
+        "rating": 658.280513,
+        "seed": 101
+       },
+       {
+        "cpuHours": 3.041396,
+        "rating": 666.284664,
+        "seed": 102
+       },
+       {
+        "cpuHours": 3.048668,
+        "rating": 647.5323,
+        "seed": 103
+       },
+       {
+        "cpuHours": 3.251068,
+        "rating": 676.772842,
+        "seed": 104
+       },
+       {
+        "cpuHours": 3.184934,
+        "rating": 636.127906,
+        "seed": 105
+       },
+       {
+        "cpuHours": 3.155686,
+        "rating": 665.587486,
+        "seed": 106
+       },
+       {
+        "cpuHours": 2.903026,
+        "rating": 656.89128,
+        "seed": 107
+       }
+      ]
+     },
+     "id": "alphazero",
+     "published": {
+      "armRating": 666.284664,
+      "extraLesson": true,
+      "high": 791,
+      "level": [],
+      "low": 749,
+      "next": "ab4",
+      "passed": "ab3",
+      "seed": 102,
+      "shown": 770
+     },
+     "separated": true
+    },
+    {
+     "algorithm": "MuZero",
+     "change": 102.747399,
+     "competitive": {
+      "median": 453.06981,
+      "medianCpuHours": 10.93391,
+      "seeds": [
+       {
+        "cpuHours": 10.938357,
+        "rating": 450.751001,
+        "seed": 100
+       },
+       {
+        "cpuHours": 10.874292,
+        "rating": 444.132369,
+        "seed": 101
+       },
+       {
+        "cpuHours": 10.973933,
+        "rating": 455.388618,
+        "seed": 102
+       },
+       {
+        "cpuHours": 10.929464,
+        "rating": 460.381827,
+        "seed": 103
+       },
+       {
+        "cpuHours": 11.632102,
+        "rating": 472.543073,
+        "seed": 104
+       },
+       {
+        "cpuHours": 10.674494,
+        "rating": 456.928359,
+        "seed": 105
+       },
+       {
+        "cpuHours": 11.168394,
+        "rating": 448.032713,
+        "seed": 106
+       },
+       {
+        "cpuHours": 10.139906,
+        "rating": 435.08255,
+        "seed": 107
+       }
+      ]
+     },
+     "exact-guided": {
+      "median": 555.817208,
+      "medianCpuHours": 7.78371,
+      "seeds": [
+       {
+        "cpuHours": 7.812657,
+        "rating": 608.895698,
+        "seed": 100
+       },
+       {
+        "cpuHours": 7.816209,
+        "rating": 550.551042,
+        "seed": 101
+       },
+       {
+        "cpuHours": 7.894956,
+        "rating": 549.495603,
+        "seed": 102
+       },
+       {
+        "cpuHours": 7.825985,
+        "rating": 553.713397,
+        "seed": 103
+       },
+       {
+        "cpuHours": 7.663785,
+        "rating": 535.709303,
+        "seed": 104
+       },
+       {
+        "cpuHours": 7.754762,
+        "rating": 603.034408,
+        "seed": 105
+       },
+       {
+        "cpuHours": 7.660288,
+        "rating": 557.921019,
+        "seed": 106
+       },
+       {
+        "cpuHours": 7.373345,
+        "rating": 568.399981,
+        "seed": 107
+       }
+      ]
+     },
+     "id": "muzero",
+     "published": {
+      "armRating": 550.551042,
+      "extraLesson": true,
+      "high": 735,
+      "level": [],
+      "low": 693,
+      "next": "ab4",
+      "passed": "ab3",
+      "seed": 101,
+      "shown": 713
+     },
+     "separated": true
+    }
+   ]
+  }
+ },
+ "tigerLesson": {
+  "algorithms": [
+   {
+    "algorithm": "PPO",
+    "cpuHours": 0.490418,
+    "elo": {
+     "after": {
+      "high": 762.3782,
+      "low": 718.4345,
+      "rating": 738.6114
+     },
+     "before": {
+      "high": 663.863,
+      "low": 619.5782,
+      "rating": 640.6169
+     }
+    },
+    "headline": {
+     "after": {
+      "losses": 99,
+      "score": 0.435,
+      "trapped": 68,
+      "wins": 34
+     },
+     "before": {
+      "losses": 223,
+      "score": 0.288,
+      "trapped": 131,
+      "wins": 11
+     },
+     "games": 500
+    },
+    "id": "ppo",
+    "quality": {
+     "after": {
+      "drop": 15.1,
+      "half": 1.1
+     },
+     "before": {
+      "drop": 19.8,
+      "half": 1.2
+     }
+    },
+    "seed": 104,
+    "strongScore": {
+     "after": 0.4575,
+     "before": 0.3319
+    }
+   },
+   {
+    "algorithm": "A2C",
+    "cpuHours": 0.480882,
+    "elo": {
+     "after": {
+      "high": 729.3819,
+      "low": 685.5629,
+      "rating": 707.2514
+     },
+     "before": {
+      "high": 686.2683,
+      "low": 645.785,
+      "rating": 665.239
+     }
+    },
+    "headline": {
+     "after": {
+      "losses": 66,
+      "score": 0.459,
+      "trapped": 40,
+      "wins": 25
+     },
+     "before": {
+      "losses": 133,
+      "score": 0.383,
+      "trapped": 65,
+      "wins": 16
+     },
+     "games": 500
+    },
+    "id": "a2c",
+    "quality": {
+     "after": {
+      "drop": 14.5,
+      "half": 1.1
+     },
+     "before": {
+      "drop": 17.4,
+      "half": 1.2
+     }
+    },
+    "seed": 104,
+    "strongScore": {
+     "after": 0.4425,
+     "before": 0.3919
+    }
+   },
+   {
+    "algorithm": "AlphaZero",
+    "cpuHours": 1.60911,
+    "elo": {
+     "after": {
+      "high": 791.474,
+      "low": 748.6828,
+      "rating": 770.4879
+     },
+     "before": {
+      "high": 686.974,
+      "low": 645.1105,
+      "rating": 666.2847
+     }
+    },
+    "headline": {
+     "after": {
+      "losses": 50,
+      "score": 0.501,
+      "trapped": 31,
+      "wins": 51
+     },
+     "before": {
+      "losses": 149,
+      "score": 0.362,
+      "trapped": 94,
+      "wins": 11
+     },
+     "games": 500
+    },
+    "id": "alphazero",
+    "quality": {
+     "after": {
+      "drop": 12.8,
+      "half": 1.0
+     },
+     "before": {
+      "drop": 18.2,
+      "half": 1.2
+     }
+    },
+    "seed": 102,
+    "strongScore": {
+     "after": 0.4788,
+     "before": 0.3862
+    }
+   },
+   {
+    "algorithm": "MuZero",
+    "cpuHours": 4.223971,
+    "elo": {
+     "after": {
+      "high": 734.5377,
+      "low": 693.3244,
+      "rating": 713.008
+     },
+     "before": {
+      "high": 570.4896,
+      "low": 528.2302,
+      "rating": 550.551
+     }
+    },
+    "headline": {
+     "after": {
+      "losses": 124,
+      "score": 0.391,
+      "trapped": 50,
+      "wins": 15
+     },
+     "before": {
+      "losses": 257,
+      "score": 0.265,
+      "trapped": 93,
+      "wins": 22
+     },
+     "games": 500
+    },
+    "id": "muzero",
+    "quality": {
+     "after": {
+      "drop": 14.4,
+      "half": 1.1
+     },
+     "before": {
+      "drop": 22.9,
+      "half": 1.3
+     }
+    },
+    "seed": 101,
+    "strongScore": {
+     "after": 0.4631,
+     "before": 0.2431
+    }
+   }
+  ]
+ }
+}

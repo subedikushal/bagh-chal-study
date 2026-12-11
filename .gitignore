@@ -1,0 +1,51 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+.env
+.env.*
+*.local
+.vercel/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Local scratch and assistant state
+.tmp/
+.claude/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?
+
+# Training outputs (checkpoints, event logs, raw evaluation rows, the movement-phase table) are regenerable;
+# the compact results that the report's numbers derive from are tracked in results/
+/runs
+runs/
+native/*.so
+native/libplacement.so
+native/tb_build
+
+# LaTeX build files of the report and its diagrams
+report/**/*.aux
+report/**/*.fls
+report/**/*.fdb_latexmk
+report/**/*.blg
+report/**/*.bbl
+report/**/*.out
+report/**/*.synctex.gz

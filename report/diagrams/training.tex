@@ -1,0 +1,53 @@
+% How the solver is used: three ways during training, none during play.
+% Grid: training: solver card (2.0 wide) at (5.05, 3.3); use cards at y 1.75 over x 0.25-3.15 / 3.6-6.5 / 6.95-10.05
+% (gaps 0.45); network circle at (3.4, 0.2), games card (2.0 wide) at (8.5, 0.2). Play: one column at x 13.6: note
+% y 3.55, position y 2.75, network y 1.2, move y -0.3. Titles are each panel's top-left element, 0.25 cm above the
+% solver card's labels. Two panels (styles.tex: 0.25 cm inset) share their top and bottom; the 1.6 cm between them holds
+% the "trained network" label. Solver labels sit at the middle of their horizontal runs.
+\documentclass[11pt,tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,scale=0.85,semibold]{inter}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shadows}
+\begin{document}
+\begin{tikzpicture}
+\input{styles}
+\tikzset{usebox/.style={use, minimum width=2.9cm}}
+% training
+\node[solvercard, minimum width=2.0cm] (sv) at (5.05,3.3) {Solver};
+\node[usebox] (rw) at (1.7,1.75) {Reward};
+\node[usebox] (te) at (5.05,1.75) {Teacher};
+\node[usebox, minimum width=3.1cm] (op) at (8.5,1.75) {Practice opponent};
+\draw[sarr] (sv.west) -| (rw.north);
+\node[slab, anchor=south] (ps) at ($(sv.west)!0.5!(sv.west-|rw.north)+(0,0.07)$) {position scores};
+\draw[sarr] (sv.south) -- node[slab, right=1pt] {good moves} (te.north);
+\draw[sarr] (sv.east) -| (op.north);
+\node[slab, anchor=south] at ($(sv.east)!0.5!(sv.east-|op.north)+(0,0.07)$) {best moves};
+\node[net] (nw) at (3.4,0.2) {Network};
+\node[game, minimum width=2.0cm] (gm) at (8.5,0.2) {Games};
+\draw[arr] (rw.south) |- (nw.171);
+\node[lab, anchor=east] at (1.6,0.88) {how much\\better};
+\draw[arr] (te.south) |- (nw.9);
+\node[lab, anchor=west] at (5.15,0.88) {moves to\\prefer};
+\draw[arr] (nw.-13) -- node[lab, below=1pt] (mvl) {moves} (nw.-13 -| gm.west);
+\draw[arr] (op.south) -- node[lab, right=1pt] {replies} (gm.north);
+\node[head, anchor=south west] (t1) at ($(rw.west |- ps.north)+(0,0.25)$) {During training};
+% play
+\node[note] (nt) at (13.6,3.55) {no solver, no search};
+\node[game, minimum width=1.8cm] (pp) at (13.6,2.75) {Position};
+\node[net] (pn) at (13.6,1.2) {Network};
+\node[game, minimum width=1.8cm] (mv) at (13.6,-0.3) {Move};
+\draw[arr] (pp) -- (pn);
+\draw[arr] (pn) -- (mv);
+\node[head, anchor=south west] (t2) at (t1.south -| nt.west) {During play};
+% panels: one box for the shared top and bottom, then each panel's own sides
+\node[fit=(t1)(t2)(nw)(mvl)(mv), inner sep=0.25cm] (all) {};
+\begin{scope}[on background layer]
+  \draw[panel] ($(all.south -| rw.west)+(-0.25,0)$) rectangle ($(all.north -| op.east)+(0.25,0)$);
+  \draw[panel] ($(all.south -| nt.west)+(-0.25,0)$) rectangle ($(all.north -| nt.east)+(0.25,0)$);
+\end{scope}
+% the trained network crosses from training to play
+\coordinate (tl) at ($(op.east)+(0.25,0)$);
+\draw[arr, line width=0.9pt] (tl |- pn) -- (pn.west);
+\node[lab] at ($(tl |- pn)!0.5!(nt.west |- pn)+(0,0.42)$) {trained\\network};
+\end{tikzpicture}
+\end{document}

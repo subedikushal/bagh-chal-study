@@ -1,0 +1,39 @@
+% The rating ladder: the seven reference players on one Elo scale (values from the anchor fit), and what a gap of 100
+% and 400 points means. Grid: 1 cm = 70 Elo points from x 0 (Elo 0); the scale is a track (0.16 cm high) at y 0 with
+% the players as filled rungs on it; rung labels in one row above the track (close pairs ab2/ab3 and ab5/ab6 set right-
+% and left-aligned at their rungs); gap arrows start at Elo 0, y -1.45 / -1.95. One panel around everything
+% (styles.tex: 0.25 cm inset).
+\documentclass[11pt,tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,scale=0.85,semibold]{inter}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shadows}
+\begin{document}
+\begin{tikzpicture}
+\input{styles}
+\def\ex#1{#1/70}
+\definecolor{track}{HTML}{D6DDD0}
+\fill[track, rounded corners=0.8mm] (\ex{0},-0.08) rectangle (\ex{1000},0.08);
+\foreach \v in {0,200,...,1000} {\draw[line width=0.6pt, draw=line] (\ex{\v},-0.08) -- (\ex{\v},-0.2); \node[font=\footnotesize, text=muted, below] at (\ex{\v},-0.2) {\v};}
+\node[font=\footnotesize, text=muted, anchor=north] (axis) at (\ex{500},-0.7) {Elo (random play = 0)};
+\tikzset{rung/.style={circle, fill=progline, draw=white, line width=0.9pt, minimum size=3.2mm, inner sep=0pt, lift},
+         rl/.style={font=\footnotesize\bfseries, text=progtext, inner sep=0pt}}
+\foreach \n/\e in {random/0, ab1/375.5, ab2/626.7, ab3/649.0, ab4/770.8, ab5/848.8, ab6/894.0} {\node[rung] (\n) at (\ex{\e},0) {};}
+\node[rung, fill=line] at (random) {};
+\node[rl, text=ink, anchor=south] (lr) at ($(random)+(0,0.22)$) {random};
+\node[rl, anchor=south] at ($(ab1)+(0,0.22)$) {ab1};
+\node[rl, anchor=south east] at ($(ab2)+(0.05,0.22)$) {ab2};
+\node[rl, anchor=south west] at ($(ab3)+(-0.05,0.22)$) {ab3};
+\node[rl, anchor=south] at ($(ab4)+(0,0.22)$) {ab4};
+\node[rl, anchor=south east] at ($(ab5)+(0.05,0.22)$) {ab5};
+\node[rl, anchor=south west] at ($(ab6)+(-0.05,0.22)$) {ab6};
+\node[note, anchor=south west, inner sep=0pt] (top) at ($(lr.north west)+(0,0.25)$) {Reference players: random moves, and alpha-beta search looking 1 to 6 moves ahead (ab1--ab6)};
+\tikzset{gap/.style={{Stealth[length=2mm,width=1.6mm]}-{Stealth[length=2mm,width=1.6mm]}, line width=1.1pt, draw=progline},
+         gl/.style={font=\footnotesize, text=ink, anchor=west, inner sep=0pt}}
+\draw[gap] (\ex{0},-1.45) -- (\ex{100},-1.45);
+\node[gl] at (\ex{107},-1.45) {100 points apart: the stronger player scores about 64\%};
+\draw[gap] (\ex{0},-1.95) -- (\ex{400},-1.95);
+\node[gl] (g4) at (\ex{407},-1.95) {400 points apart: about 91\%};
+\node[font=\footnotesize, below, opacity=0] (tend) at (\ex{1000},-0.2) {1000};
+\begin{scope}[on background layer]\node[panelfit, fit=(top)(lr)(axis)(g4)(ab6)(tend)] {};\end{scope}
+\end{tikzpicture}
+\end{document}

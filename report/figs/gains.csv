@@ -1,0 +1,9 @@
+algorithm,role,gain,ci_lo,ci_hi
+PPO,goat,568.7,546.1,591.2
+PPO,tiger,355.4,336.9,374.0
+A2C,goat,736.8,670.0,803.6
+A2C,tiger,387.4,362.7,412.2
+AlphaZero,goat,281.4,260.7,302.1
+AlphaZero,tiger,84.3,69.4,99.3
+MuZero,goat,631.9,601.5,662.4
+MuZero,tiger,113.1,90.3,135.8
