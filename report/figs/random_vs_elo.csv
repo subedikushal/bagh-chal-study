@@ -1,9 +1,0 @@
-algorithm,arm,tiger_wins_vs_random,games,win_rate_pct,elo_mean,elo_ci_lo,elo_ci_hi
-PPO,competitive,1597,1600,99.81,278.4,261.1,295.7
-PPO,exact-guided,1600,1600,100.0,633.9,623.7,644.0
-A2C,competitive,1599,1600,99.94,286.9,262.4,311.4
-A2C,exact-guided,1600,1600,100.0,674.3,668.1,680.6
-AlphaZero,competitive,1600,1600,100.0,574.1,561.3,586.8
-AlphaZero,exact-guided,1600,1600,100.0,658.4,648.1,668.7
-MuZero,competitive,1600,1600,100.0,452.9,443.5,462.3
-MuZero,exact-guided,1600,1600,100.0,566.0,543.9,588.0

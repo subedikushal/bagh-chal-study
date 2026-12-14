@@ -36,7 +36,7 @@ fixtures:       ## regenerate the cross-language fixtures
 	npm run fixtures
 	$(PY) scripts/generate_alphabeta_fixtures.py
 
-DIAGRAMS := board solver learners ladder training teacher lesson
+DIAGRAMS := board solver training teacher
 
 diagrams:       ## build the report's TikZ diagrams (report/diagrams/*.pdf)
 	cd report/diagrams && for name in $(DIAGRAMS); do pdflatex -interaction=nonstopmode -halt-on-error $$name.tex >/dev/null || exit 1; done

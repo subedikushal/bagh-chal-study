@@ -21,6 +21,7 @@ from pathlib import Path
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
+from matplotlib.transforms import offset_copy
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "report"
@@ -31,7 +32,7 @@ COST = json.loads((ROOT / "results/compute/cost.json").read_text())
 ALGS = [("ppo", "PPO"), ("a2c", "A2C"), ("alphazero", "AlphaZero"), ("muzero", "MuZero")]
 ARMS = [("competitive", "without the solver"), ("exact-guided", "with the solver")]
 ROLES = ("goat", "tiger")
-TEXT_WIDTH = 6.5  # inches: article, 11 pt, 1 in margins
+COL_WIDTH = 3.48  # inches: one column of the IEEE conference format (252 pt)
 
 # One theme for every figure and diagram of the report, taken from the website's Documentation page (src/index.css,
 # src/guide/guide.css, src/guide/results.ts): its text green-greys, grid colour and arm and role colours. Without the
@@ -211,10 +212,11 @@ def title(ax, text):
     ax.text(0.0, 1.03, text, transform=ax.transAxes, fontweight="semibold", color=INK, ha="left", va="bottom", fontsize=8.5)
 
 
-def legend(fig, items, *, y=1.06, ncol=None):
+def legend(fig, items, *, y=1.0, ncol=1):
+    """The figure's legend above its panels, one entry per row so that it fits a column."""
     handles = [Patch(linewidth=0.8, label=label, **st) for st, label in items]
-    fig.legend(handles=handles, loc="upper center", ncol=ncol or len(items), bbox_to_anchor=(0.5, y), handlelength=1.4,
-               handleheight=0.9, handletextpad=0.5, columnspacing=1.8)
+    fig.legend(handles=handles, loc="lower center", ncol=ncol, bbox_to_anchor=(0.5, y), handlelength=1.4,
+               handleheight=0.9, handletextpad=0.5, columnspacing=1.8, borderaxespad=0.0, labelspacing=0.3)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -351,8 +353,9 @@ ARM_LEGEND = [(ARM_STYLE["competitive"], "trained without the solver"),
 
 
 def fig_headline() -> None:
-    """Goat and tiger Elo of each learner, trained without and with the solver: eight-run means with 95% intervals."""
-    fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 2.6), sharey=True)
+    """Goat and tiger Elo of each learner, trained without and with the solver: eight-run means with 95% intervals.
+    Goats above tigers, so that the figure fits one column."""
+    fig, axes = plt.subplots(2, 1, figsize=(COL_WIDTH, 3.6), sharey=True)
     rows, w = [], 0.38
     for ax, role in zip(axes, ROLES):
         frame(ax, ylim=(0, 980), groups=[n for _, n in ALGS])
@@ -365,42 +368,16 @@ def fig_headline() -> None:
                 rows.append({"role": role, "algorithm": name, "arm": arm, "mean": round(m, 1), "ci_lo": round(lo, 1),
                              "ci_hi": round(hi, 1)})
         title(ax, "Goats" if role == "goat" else "Tigers")
-    axes[0].set_ylabel("Elo (random play = 0)")
-    legend(fig, ARM_LEGEND)
-    fig.subplots_adjust(wspace=0.2)
-    save(fig, "headline", rows, TEXT_WIDTH)
-
-
-def fig_random() -> None:
-    """Tigers: win rate against random play (a) next to Elo (b), for both arms."""
-    fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 2.25))
-    rows, w = [], 0.38
-    frame(axes[0], ylim=(0, 104), ylabel="Wins against a random goat (%)", groups=[n for _, n in ALGS])
-    frame(axes[1], ylim=(0, 760), ylabel="Tiger Elo", groups=[n for _, n in ALGS])
-    axes[0].set_yticks([0, 20, 40, 60, 80, 100])
-    for i, (alg, name) in enumerate(ALGS):
-        for j, (arm, _) in enumerate(ARMS):
-            wins, games = random_rate(arm, alg, "tiger")
-            p = 100 * wins / games
-            bar(axes[0], i + (j - 0.5) * w, p, w, ARM_STYLE[arm])
-            # The rates all sit near 100%, so they are written inside the bars, turned upright.
-            axes[0].text(i + (j - 0.5) * w, p - 4, f"{p:.1f}", rotation=90, ha="center", va="top", fontsize=6.8, zorder=5,
-                         fontweight="semibold", color="white" if arm == "exact-guided" else INK)
-            m, lo, hi = mean_ci(seeds(arm, alg, "tiger"))
-            bar(axes[1], i + (j - 0.5) * w, m, w, ARM_STYLE[arm], (lo, hi), value=m)
-            rows.append({"algorithm": name, "arm": arm, "tiger_wins_vs_random": wins, "games": games,
-                         "win_rate_pct": round(p, 2), "elo_mean": round(m, 1), "elo_ci_lo": round(lo, 1),
-                         "elo_ci_hi": round(hi, 1)})
-    for ax, letter in zip(axes, "ab"):
-        title(ax, f"({letter})")
-    legend(fig, ARM_LEGEND, y=1.08)
-    fig.subplots_adjust(wspace=0.3)
-    save(fig, "random_vs_elo", rows, TEXT_WIDTH)
+    for ax in axes:
+        ax.set_ylabel("Elo (random play = 0)")
+    fig.subplots_adjust(hspace=0.38, top=0.9)
+    legend(fig, ARM_LEGEND, y=0.94)
+    save(fig, "headline", rows, COL_WIDTH)
 
 
 def fig_gains() -> None:
     """Elo gained by training with the solver, per learner and role, with Welch 95% intervals."""
-    fig, ax = plt.subplots(figsize=(4.4, 2.25))
+    fig, ax = plt.subplots(figsize=(COL_WIDTH, 1.95))
     rows, w = [], 0.38
     frame(ax, ylim=(0, 880), ylabel="Elo gained with the solver", groups=[n for _, n in ALGS])
     for i, (alg, name) in enumerate(ALGS):
@@ -408,13 +385,13 @@ def fig_gains() -> None:
             d, lo, hi = welch(seeds("competitive", alg, role), seeds("exact-guided", alg, role))
             bar(ax, i + (j - 0.5) * w, d, w, ROLE_STYLE[role], (lo, hi), value=d, fmt="+{:,.0f}")
             rows.append({"algorithm": name, "role": role, "gain": round(d, 1), "ci_lo": round(lo, 1), "ci_hi": round(hi, 1)})
-    legend(fig, [(ROLE_STYLE["goat"], "goats"), (ROLE_STYLE["tiger"], "tigers")], y=1.08)
-    save(fig, "gains", rows, 4.4)
+    legend(fig, [(ROLE_STYLE["goat"], "goats"), (ROLE_STYLE["tiger"], "tigers")], y=0.9, ncol=2)
+    save(fig, "gains", rows, COL_WIDTH)
 
 
 def fig_cost() -> None:
     """CPU hours of one training run (both roles), median of eight with the range of the eight."""
-    fig, ax = plt.subplots(figsize=(4.4, 2.25))
+    fig, ax = plt.subplots(figsize=(COL_WIDTH, 1.95))
     rows, w = [], 0.38
     frame(ax, ylim=(0, 28), ylabel="CPU hours per training run", groups=[n for _, n in ALGS])
     for i, (alg, name) in enumerate(ALGS):
@@ -424,20 +401,20 @@ def fig_cost() -> None:
             bar(ax, i + (j - 0.5) * w, med, w, ARM_STYLE[arm], (min(h), max(h)), value=med, fmt="{:.1f}")
             rows.append({"algorithm": name, "arm": arm, "median_cpu_hours": round(med, 3), "min": round(min(h), 3),
                          "max": round(max(h), 3)})
-    legend(fig, [(ARM_STYLE["competitive"], "trained without the solver"), (ARM_STYLE["exact-guided"], "trained with the solver")],
-           y=1.08)
-    save(fig, "cost", rows, 4.4)
+    legend(fig, [(ARM_STYLE["competitive"], "trained without the solver"), (ARM_STYLE["exact-guided"], "trained with the solver")], y=0.86)
+    save(fig, "cost", rows, COL_WIDTH)
 
 
 def fig_lessons() -> None:
     """The published networks before and after their extra lessons: campaign Elo with 95% intervals. Each role has its
-    own colour (goats green, tigers orange), lighter before the lessons and full after them, and its own legend."""
-    fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 2.75), sharey=True)
+    own colour (goats green, tigers orange), lighter before the lessons and full after them, and its own legend. Goats
+    above tigers, so that the figure fits one column."""
+    fig, axes = plt.subplots(2, 1, figsize=(COL_WIDTH, 3.7), sharey=True)
     rows, w = [], 0.38
     lessons = {"goat": {l["id"]: l for l in GUIDE["goatSafety"]["algorithms"]},
                "tiger": {l["id"]: l for l in GUIDE["tigerLesson"]["algorithms"]}}
     for ax, role in zip(axes, ROLES):
-        frame(ax, ylim=(0, 1110), groups=[n for _, n in ALGS])
+        frame(ax, ylim=(0, 1170), groups=[n for _, n in ALGS])
         for k in ("ab2", "ab4", "ab6"):
             ref_line(ax, ANCHORS[k], k, len(ALGS) - 0.36)
         for i, (alg, name) in enumerate(ALGS):
@@ -447,15 +424,17 @@ def fig_lessons() -> None:
                     value=e["rating"])
                 rows.append({"role": role, "algorithm": name, "stage": stage, "elo": round(e["rating"], 1),
                              "ci_lo": round(e["low"], 1), "ci_hi": round(e["high"], 1)})
-        ax.text(0.0, 1.11, "Goats" if role == "goat" else "Tigers", transform=ax.transAxes, fontweight="semibold",
-                color=INK, ha="left", va="bottom", fontsize=8.5)
+        # The role's name sits a fixed 15 pt above the panel, clear of the legend whatever the panel's height.
+        ax.text(0.0, 1.0, "Goats" if role == "goat" else "Tigers", fontweight="semibold", color=INK, ha="left",
+                va="bottom", fontsize=8.5, transform=offset_copy(ax.transAxes, fig=fig, y=15, units="points"))
         handles = [Patch(linewidth=0.8, label=label, **stage_style(role, stage))
                    for stage, label in (("before", "before the lessons"), ("after", "after the lessons"))]
         ax.legend(handles=handles, loc="lower left", bbox_to_anchor=(-0.01, 1.0), ncol=2, handlelength=1.4,
                   handleheight=0.9, handletextpad=0.5, columnspacing=1.4, borderaxespad=0.2, borderpad=0.1)
-    axes[0].set_ylabel("Elo (random play = 0)")
-    fig.subplots_adjust(wspace=0.2)
-    save(fig, "lessons", rows, TEXT_WIDTH)
+    for ax in axes:
+        ax.set_ylabel("Elo (random play = 0)")
+    fig.subplots_adjust(hspace=0.62)
+    save(fig, "lessons", rows, COL_WIDTH)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -598,7 +577,6 @@ if __name__ == "__main__":
     setup_numbers()
     candidates_table()
     fig_headline()
-    fig_random()
     fig_gains()
     fig_cost()
     fig_lessons()

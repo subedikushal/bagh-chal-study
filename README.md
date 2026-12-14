@@ -126,8 +126,8 @@ If you use this codebase, models, or evaluation dataset in your research, please
 
 ```bibtex
 @misc{subedi2026baghchal,
-  author = {Subedi, Kushal},
-  title  = {The Training Signal Matters More Than the Learner: Four Algorithms Trained With and Without a Solved Game in Bagh-Chal},
+  author = {Subedi, Kushal and Adhikari, Manoj},
+  title  = {Optimizing Players of a Game of Unequal Roles with Training Signals: A Study of Bagh-Chal},
   year   = {2026},
   url    = {https://github.com/subedikushal/bagh-chal-study}
 }
