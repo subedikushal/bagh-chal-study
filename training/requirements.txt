@@ -5,5 +5,5 @@ gymnasium>=1.4.0
 numpy>=1.26
 onnx>=1.15
 onnxruntime>=1.17
-pytest>=8.0
+pytest>=9.2.0
 matplotlib>=3.8  # analysis figures only, not training
