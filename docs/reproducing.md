@@ -19,7 +19,13 @@ npm ci                                                   # Node.js 22.22.2+, 24.
 python3.12 -m venv .venv && .venv/bin/pip install -r training/requirements.txt   # Python 3.12
 ```
 
-The results were produced with Python 3.12.3, PyTorch 2.13.0 (CPU), gymnasium 1.3.0, numpy 2.5.2, ONNX 1.22.0, ONNX Runtime 1.28.0 and g++ 13.3 on one machine (Intel Xeon w7-2595X, 26 cores, 125 GB RAM, no GPU). The C++ core (`native/baghchal.cpp`) builds itself on first use. Building the report also needs a TeX installation with `latexmk`, `pdflatex` and TikZ.
+The results were produced with Python 3.12.16, PyTorch 2.13.0 (CPU), gymnasium 1.3.0, numpy 2.5.2, ONNX 1.22.0, ONNX Runtime 1.28.0 and g++ 13.3 (15.2 for the placement search, `native/placement.cpp`) on one Linux machine (Intel Xeon w7-2595X, 26 cores, 125 GB RAM, no GPU). The C++ core (`native/baghchal.cpp`) builds itself on first use. Building the report also needs a TeX installation with `latexmk`, `pdflatex` and TikZ.
+
+`training/requirements.txt` holds the current package versions, which are newer than these. To repeat the study with the versions it used, install `training/requirements-study.txt` instead; it lists the exact version of every Python package, for Linux on x86-64:
+
+```bash
+python3.12 -m venv .venv && .venv/bin/pip install -r training/requirements-study.txt
+```
 
 ## Level 1: check the code
 

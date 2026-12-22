@@ -11,6 +11,8 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    exclude-paths:
+      - "requirements-study.txt"  # the versions the study used; they must not change
 
   - package-ecosystem: "github-actions"
     directory: "/"

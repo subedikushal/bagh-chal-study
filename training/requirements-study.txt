@@ -1,0 +1,39 @@
+# The exact versions behind the study's results (Python 3.12.16, Linux x86-64, CPU only).
+# Install these to repeat the study. requirements.txt holds the current versions, which are newer.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.13.0+cpu
+gymnasium==1.3.0
+numpy==2.5.2
+onnx==1.22.0
+onnxruntime==1.28.0
+pytest==9.1.1
+matplotlib==3.11.2
+
+# Installed by the packages above.
+cloudpickle==3.1.2
+contourpy==1.4.0
+cycler==0.12.1
+farama-notifications==0.0.6
+filelock==3.32.3
+flatbuffers==25.12.19
+fonttools==4.65.0
+fsspec==2026.7.0
+iniconfig==2.3.0
+jinja2==3.1.6
+kiwisolver==1.5.1
+markupsafe==3.0.3
+ml-dtypes==0.6.0
+mpmath==1.3.0
+networkx==3.6.1
+packaging==26.3
+pillow==12.3.0
+pluggy==1.6.0
+protobuf==7.35.1
+pygments==2.20.0
+pyparsing==3.3.3
+python-dateutil==2.9.0.post0
+setuptools==78.1.0
+six==1.17.0
+sympy==1.14.0
+typing-extensions==4.16.0
