@@ -2,7 +2,7 @@
 # The CPU build of torch is sufficient; training is CPU-bound at this scale.
 torch>=2.16.0
 gymnasium>=1.4.0
-numpy>=1.26
+numpy>=2.5.5
 onnx>=1.15
 onnxruntime>=1.32.0
 pytest>=9.2.0
