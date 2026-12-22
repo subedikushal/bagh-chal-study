@@ -49,3 +49,6 @@ report/**/*.blg
 report/**/*.bbl
 report/**/*.out
 report/**/*.synctex.gz
+
+# Local instructions for coding agents
+/AGENTS.md
