@@ -81,5 +81,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    // Tests that play a whole game take about 1 s, but over 5 s (the default limit) on a slow CI machine.
+    testTimeout: 20_000,
   },
 })
