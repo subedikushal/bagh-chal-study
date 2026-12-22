@@ -6,8 +6,31 @@
 
 A browser-based implementation of **Bagh-Chal**—the traditional Nepali strategy game of four tigers against twenty goats—and the code, results and report of a study that trains **PPO**, **A2C**, **AlphaZero** and **MuZero** on it twice, without and with an exact solver of the game, and rates every goat and tiger on a calibrated, role-aware Elo ladder. The report is [`report/report.pdf`](report/report.pdf).
 
+**Authors:** Kushal Subedi and Manoj Adhikari, Kennesaw State University
+
 - **Play online:** [bagh-chal-rho.vercel.app](https://bagh-chal-rho.vercel.app/)
 - **Interactive documentation (`/guide/`):** [bagh-chal-rho.vercel.app/guide/](https://bagh-chal-rho.vercel.app/guide/)
+
+<p align="center">
+  <a href="https://bagh-chal-rho.vercel.app/"><img src="docs/images/gameplay.gif" width="850" alt="Animation of a full Bagh-Chal game on the website: goats fill the board, tigers jump over five of them, and the tigers win."></a>
+  <br>
+  <em>A full game on the website, with AlphaZero choosing the moves of both sides. The tigers win by capturing five goats.</em>
+</p>
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/new-game.webp" alt="New game form: play a friend or the computer, choose a side, and pick an opponent by its Elo rating."><br><em>Choose a side and an opponent, listed by its Elo rating for the side it plays</em></td>
+    <td width="50%" align="center"><img src="docs/images/capture-hint.webp" alt="A selected tiger on B2 with green dots on the points it can move to and a red ring on B4, where it lands if it jumps the goat on B3."><br><em>A selected tiger: green dots are moves, the red ring is a capture</em></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/goats-win.webp" alt="A finished game in which the goats have trapped all four tigers; the trapped tigers are dimmed with a dashed outline."><br><em>The goats win by trapping all four tigers</em></td>
+    <td width="50%" align="center"><img src="docs/images/phone.webp" alt="The new game form and a game in progress on a phone screen."><br><em>The same game on a phone</em></td>
+  </tr>
+</table>
 
 ---
 
@@ -25,7 +48,11 @@ A browser-based implementation of **Bagh-Chal**—the traditional Nepali strateg
 
 ## Published Computer Opponents
 
-The browser ships with the representative networks from the exact-guided arm (`public/models/`). At play time, every network selects the masked argmax move directly in one forward pass in your browser—**without** consulting the solver or tree search.
+The browser ships with the representative networks from the exact-guided arm (`public/models/`). At play time, every network selects the masked argmax move directly in one forward pass in your browser—**without** consulting the solver or tree search. A position goes in as 54 numbers, 650 move scores come out, and the rules strike out the illegal moves:
+
+<p align="center">
+  <a href="https://bagh-chal-rho.vercel.app/guide/#game-modeling"><img src="docs/images/guide-board-to-network.png" width="800" alt="A board position, the 54 numbers that describe it to a network, and the 650 move scores the network returns, with the 20 legal moves marked in green."></a>
+</p>
 
 | Opponent | Exported Seed | Published Goat Elo (95% CI) | Published Tiger Elo (95% CI) | Head-to-Head Goat Avg | Head-to-Head Tiger Avg |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -35,6 +62,20 @@ The browser ships with the representative networks from the exact-guided arm (`p
 | **PPO** | 104 | 960 (937–984) | 739 (718–762) | 0.48 | 0.47 |
 
 Elo values come from [`public/models/registry.json`](public/models/registry.json); head-to-head scores come from 3,200 seeded games (200 per Goat × Tiger pair) recorded in [`results/exact-guided/head-to-head.json`](results/exact-guided/head-to-head.json). Alpha-beta search players at depths `1–6` are also registered.
+
+Every goat against every tiger, 200 games per pair:
+
+<p align="center">
+  <a href="https://bagh-chal-rho.vercel.app/guide/#head-to-head"><img src="docs/images/guide-head-to-head.png" width="800" alt="Table of the four goats against the four tigers. Each cell gives the goat's mean score and its wins, draws and losses over 200 games; most games are draws."></a>
+</p>
+
+Published Elo against the processor time each player took to train:
+
+<p align="center">
+  <a href="https://bagh-chal-rho.vercel.app/guide/#analysis-cost"><img src="docs/images/guide-cost-vs-strength.png" width="800" alt="Two scatter plots, one for goats and one for tigers, of Elo against total CPU hours. AlphaZero is rated highest in both roles; PPO and A2C take the fewest hours."></a>
+</p>
+
+The pictures come from the [interactive documentation](https://bagh-chal-rho.vercel.app/guide/), which explains each of them.
 
 ---
 
