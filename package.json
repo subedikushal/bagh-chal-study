@@ -15,7 +15,7 @@
     "fixtures": "vite build --ssr scripts/generate-fixtures.ts --outDir .tmp/fixtures-build --emptyOutDir --logLevel warn && node .tmp/fixtures-build/generate-fixtures.js"
   },
   "dependencies": {
-    "@fontsource-variable/google-sans-flex": "^5.3.5",
+    "@fontsource-variable/google-sans-flex": "^6.0.1",
     "onnxruntime-web": "^1.31.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
